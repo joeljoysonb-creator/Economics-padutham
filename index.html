@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>UCHUT346 Economics Hub — Neo-Brutalist Study UI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg-grid: #fcfbf7;
+    --grid-line: rgba(15, 23, 42, 0.065);
+    --ink: #090d16;
+    --yellow: #ffd426;
+    --cyan: #38bdf8;
+    --mint: #4ade80;
+    --pink: #ff6b9d;
+    --purple: #a78bfa;
+    --white: #ffffff;
+    --shadow: 4px 4px 0px #090d16;
+    --shadow-sm: 2.5px 2.5px 0px #090d16;
+    --shadow-lg: 6px 6px 0px #090d16;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background-color: var(--bg-grid);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    overflow: hidden;
+  }
+
+  /* 3-SECOND NEO-BRUTALIST SPLASH / LOADING SCREEN */
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: var(--bg-grid);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 18px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .splash-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .splash-card {
+    background: var(--yellow);
+    border: 3.5px solid var(--ink);
+    box-shadow: var(--shadow-lg);
+    border-radius: 14px;
+    padding: 24px 22px;
+    max-width: 390px;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-ui);
+  }
+
+  .splash-tag {
+    display: inline-block;
+    background: var(--cyan);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 950;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: var(--font-ui);
+  }
+
+  .splash-brand {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    padding: 14px 12px;
+    font-size: 22px;
+    font-weight: 950;
+    letter-spacing: 0.6px;
+    color: var(--ink);
+    line-height: 1.15;
+    font-family: var(--font-ui);
+  }
+
+  .splash-bar-track {
+    margin-top: 16px;
+    height: 12px;
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .splash-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--mint);
+    border-right: 2px solid var(--ink);
+    animation: fill3s 3s linear forwards;
+  }
+
+  @keyframes fill3s {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  .splash-sub {
+    margin-top: 9px;
+    font-size: 11px;
+    font-weight: 850;
+    color: var(--ink);
+    font-family: var(--font-ui);
+  }
+
+  .app {
+    display: flex; flex-direction: column;
+    height: 100%; max-width: 920px; margin: 0 auto;
+    overflow: hidden;
+    font-family: var(--font-ui);
+  }
+
+  /* BRUTALIST TOP NAVBAR */
+  .topbar {
+    padding: 10px 12px;
+    background: var(--yellow);
+    border-bottom: 3px solid var(--ink);
+    box-shadow: 0 4px 0 var(--ink);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .nav-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .brand-box {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--cyan);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-weight: 950; font-size: 13.5px; letter-spacing: 0.3px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-actions {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 11px; font-weight: 900;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    font-family: var(--font-ui);
+  }
+  .pill-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .pill-btn.cyan { background: var(--cyan); }
+  .pill-btn.pink { background: var(--pink); color: #fff; }
+  .pill-btn.mint { background: var(--mint); }
+
+  /* HERO / SEARCH DOCK */
+  .hero-dock {
+    padding: 12px 12px 8px;
+    flex-shrink: 0;
+  }
+
+  .hero-banner {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .sticker {
+    width: 38px; height: 38px;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 950; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .sticker.s1 { background: var(--cyan); transform: rotate(-7deg); }
+  .sticker.s2 { background: var(--yellow); transform: rotate(7deg); }
+
+  .hero-logo {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    padding: 6px 14px;
+    text-align: center;
+  }
+  .hero-logo-top {
+    font-size: 20px; font-weight: 950; letter-spacing: 0.5px; line-height: 1.05;
+  }
+  .hero-logo-top span.y { background: var(--yellow); padding: 0 4px; border: 1.5px solid var(--ink); border-radius: 4px; }
+  .hero-logo-top span.c { background: var(--cyan); padding: 0 4px; border: 1.5px solid var(--ink); border-radius: 4px; }
+  .hero-logo-sub {
+    margin-top: 3px;
+    background: var(--ink); color: var(--white);
+    font-size: 9.5px; font-weight: 900; letter-spacing: 1px;
+    padding: 2px 7px; border-radius: 4px; display: inline-block;
+  }
+
+  /* BRUTALIST SEARCH BAR */
+  .search-group {
+    display: flex;
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .search-icon-cell {
+    background: var(--yellow);
+    border-right: 3px solid var(--ink);
+    padding: 0 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900;
+  }
+  .search-input {
+    flex: 1;
+    border: none; outline: none;
+    background: var(--white);
+    color: var(--ink);
+    padding: 9px 11px;
+    font-size: 13px; font-weight: 700;
+    font-family: var(--font-ui);
+  }
+  .search-input::placeholder { color: #64748b; font-weight: 600; }
+
+  /* SECTION SWITCHER + MODULE PILLS */
+  .controls-strip {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin-top: 9px;
+  }
+  .sec-btn {
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 11.5px; font-weight: 900;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--ink);
+    transition: transform 0.08s ease;
+    font-family: var(--font-ui);
+  }
+  .sec-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+  .sec-btn.active.s1-tab { background: var(--cyan); }
+  .sec-btn.active.s2-tab { background: var(--yellow); }
+
+  .mod-pills {
+    display: flex; gap: 6px; overflow-x: auto;
+    margin-top: 8px; padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+  .mod-pills::-webkit-scrollbar { display: none; }
+  .m-pill {
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px; font-weight: 900;
+    background: var(--white); color: var(--ink);
+    cursor: pointer; white-space: nowrap;
+    font-family: var(--font-ui);
+  }
+  .m-pill.active { background: var(--mint); }
+
+  /* SCROLLABLE TOPIC FEED */
+  .feed {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 4px 12px 48px;
+  }
+
+  .info-strip {
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    font-size: 11.5px; font-weight: 700; line-height: 1.42;
+  }
+  .info-strip b {
+    background: var(--yellow);
+    padding: 0 4px; border: 1.5px solid var(--ink); border-radius: 4px;
+  }
+
+  .mod-header {
+    margin: 12px 0 8px;
+    background: var(--ink); color: var(--white);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px; font-weight: 900;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .mod-header span.cnt {
+    background: var(--yellow); color: var(--ink);
+    padding: 1px 7px; border-radius: 999px; font-size: 10.5px;
+  }
+
+  /* BRUTALIST TOPIC CARDS */
+  .card {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    margin-bottom: 11px;
+    overflow: hidden;
+  }
+
+  .card-head {
+    padding: 11px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; user-select: none;
+  }
+  .card-head:hover { background: #fffbeb; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+  .badge {
+    font-size: 10px; font-weight: 950;
+    padding: 2px 7px; border-radius: 5px;
+    border: 1.8px solid var(--ink);
+  }
+  .b-mark { background: var(--mint); }
+  .b-imp { background: var(--yellow); }
+  .b-graph { background: var(--cyan); }
+
+  .c-title { font-size: 14px; font-weight: 950; line-height: 1.28; color: var(--ink); }
+  .c-sub { font-size: 11.5px; font-weight: 600; color: #475569; margin-top: 2px; }
+
+  .chev {
+    width: 28px; height: 28px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 950;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  .card.open .chev { transform: rotate(180deg); background: var(--cyan); }
+
+  .card-body {
+    display: none;
+    padding: 0 12px 12px;
+    border-top: 2.5px solid var(--ink);
+    background: #fcfbf7;
+  }
+  .card.open .card-body { display: block; }
+
+  .box {
+    margin-top: 9px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 9px;
+    padding: 9px 10px;
+  }
+  .box-title {
+    display: inline-block;
+    font-size: 10.5px; font-weight: 950; text-transform: uppercase;
+    padding: 2px 7px; border: 1.5px solid var(--ink); border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .bt-theory { background: var(--cyan); }
+  .bt-eq { background: var(--mint); }
+  .bt-diag { background: var(--purple); color: #fff; }
+  .bt-pts { background: var(--yellow); }
+  .bt-exam { background: var(--pink); color: #fff; }
+
+  .box p, .box li {
+    font-size: 12.5px; font-weight: 600; line-height: 1.5; color: #0f172a;
+  }
+  .box ul { padding-left: 16px; }
+  .box li { margin-bottom: 4px; }
+
+  .eq-item {
+    background: #0f172a; color: #86efac;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px; font-weight: 700;
+    margin-top: 5px;
+    overflow-x: auto;
+  }
+
+  .svg-frame {
+    background: #fcfbf7;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 6px;
+    overflow-x: auto;
+  }
+  .svg-cap {
+    margin-top: 5px;
+    font-size: 11px; font-weight: 800; color: #334155;
+  }
+
+  /* MODAL FOR ADD TOPIC / SUGGESTIONS VIA MAIL */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(9, 13, 22, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.show { display: flex; }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--white);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-lg);
+    border-radius: 13px;
+    padding: 14px;
+    font-family: var(--font-ui);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .modal-title {
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 12.5px; font-weight: 950;
+  }
+  .close-btn {
+    background: var(--pink); color: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 11.5px; font-weight: 950;
+    cursor: pointer;
+    font-family: var(--font-ui);
+  }
+
+  .field-lbl {
+    display: block;
+    font-size: 11px; font-weight: 900;
+    margin-top: 9px; margin-bottom: 4px;
+  }
+  .field-ctrl {
+    width: 100%;
+    border: 2.5px solid var(--ink);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 12.5px; font-weight: 700;
+    background: #fcfbf7; color: var(--ink);
+    font-family: var(--font-ui);
+  }
+  textarea.field-ctrl { min-height: 82px; resize: vertical; }
+
+  .modal-actions {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .modal-actions .pill-btn { flex: 1; padding: 8px 10px; font-size: 12px; text-align: center; }
+
+  .hint-box {
+    margin-top: 8px;
+    background: #f0f9ff;
+    border: 2px dashed var(--ink);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 11px; font-weight: 700; line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- 3-SECOND SPLASH SCREEN ("MADE BY AIRONE") -->
+<div id="splashScreen" class="splash-screen">
+  <div class="splash-card">
+    <div class="splash-tag">⚡ LOADING STUDY HUB</div>
+    <div class="splash-brand">MADE BY AIRONE</div>
+    <div class="splash-bar-track">
+      <div class="splash-bar-fill"></div>
+    </div>
+    <div class="splash-sub">Opening main screen in 3s...</div>
+  </div>
+</div>
+
+<!-- REQUEST TOPIC / SUGGESTION MAIL MODAL -->
+<div id="reqModal" class="modal-backdrop" onclick="if(event.target===this)closeReqModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-title">✉️ Topic & Suggestion Mail Box</div>
+      <button class="close-btn" onclick="closeReqModal()">✕</button>
+    </div>
+
+    <p style="font-size:11.5px;font-weight:700;line-height:1.42;">
+      Add a new topic or share an app suggestion. Submitting opens your email client pre-filled to send directly to Airone so you can review and add it to the app.
+    </p>
+
+    <label class="field-lbl" for="reqType">Type</label>
+    <select id="reqType" class="field-ctrl">
+      <option value="New Topic Request">📌 New Topic Request (Add to App)</option>
+      <option value="App Suggestion">💡 App Suggestion / Improvement</option>
+    </select>
+
+    <label class="field-lbl" for="reqMod">Module (for Topic Requests)</label>
+    <select id="reqMod" class="field-ctrl">
+      <option value="Module 1">Module 1</option>
+      <option value="Module 2">Module 2</option>
+      <option value="Module 3">Module 3</option>
+      <option value="Module 4">Module 4</option>
+      <option value="General / Suggestion">General / App Suggestion</option>
+    </select>
+
+    <label class="field-lbl" for="reqTitle">Topic Name / Suggestion Title</label>
+    <input id="reqTitle" class="field-ctrl" type="text" placeholder="e.g., Price Discrimination or Offline Quiz Mode" />
+
+    <label class="field-lbl" for="reqDetails">Details / Notes / Suggestion</label>
+    <textarea id="reqDetails" class="field-ctrl" placeholder="Write the topic details, formulas/points needed, or your suggestion for the app..."></textarea>
+
+    <label class="field-lbl" for="reqUser">Your Name / Batch (Optional)</label>
+    <input id="reqUser" class="field-ctrl" type="text" placeholder="e.g., S3 CSE" />
+
+    <div class="modal-actions">
+      <button class="pill-btn mint" onclick="sendMailRequest()">📤 Send via Mail</button>
+      <button class="pill-btn cyan" onclick="copyMailPayload()">📋 Copy Text</button>
+    </div>
+
+    <div id="reqStatus" class="hint-box">
+      Tap <b>Send via Mail</b> to open your mail app with the request/suggestion ready to send.
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- TOP BRUTALIST HEADER -->
+  <div class="topbar">
+    <div class="nav-row">
+      <div class="brand-box">⚡ UCHUT346</div>
+      <div class="nav-actions">
+        <button class="pill-btn mint" onclick="openReqModal('New Topic Request')">+ Add / Suggest ✉️</button>
+        <button class="pill-btn cyan" onclick="expandAll()">Expand All</button>
+        <button class="pill-btn pink" onclick="randomTopic()">Lucky 🎲</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO + SEARCH + TABS -->
+  <div class="hero-dock">
+    <div class="hero-banner">
+      <div class="sticker s1">📈</div>
+      <div class="hero-logo">
+        <div class="hero-logo-top"><span class="y">ECO</span><span class="c">LAB</span></div>
+        <div class="hero-logo-sub">KTU 2024 • ECONOMICS FOR ENGINEERS</div>
+      </div>
+      <div class="sticker s2">₹%</div>
+    </div>
+
+    <div class="search-group">
+      <div class="search-icon-cell">🔍</div>
+      <input id="qInput" class="search-input" type="text" placeholder="Search topic, equation, graph, PPC, BEP, NPV, inflation..." oninput="render()" />
+    </div>
+
+    <div class="controls-strip">
+      <button id="btnSec1" class="sec-btn s1-tab" onclick="setSection('all')">
+        📚 Section 1: All Syllabus
+      </button>
+      <button id="btnSec2" class="sec-btn s2-tab active" onclick="setSection('imp')">
+        ⭐ Section 2: Important Topics
+      </button>
+    </div>
+
+    <div class="mod-pills">
+      <button class="m-pill active" data-m="0" onclick="setMod(0)">All Modules</button>
+      <button class="m-pill" data-m="1" onclick="setMod(1)">Mod 1</button>
+      <button class="m-pill" data-m="2" onclick="setMod(2)">Mod 2</button>
+      <button class="m-pill" data-m="3" onclick="setMod(3)">Mod 3</button>
+      <button class="m-pill" data-m="4" onclick="setMod(4)">Mod 4</button>
+      <button class="m-pill" onclick="openReqModal('App Suggestion')">💡 Suggestions</button>
+    </div>
+  </div>
+
+  <!-- SCROLLABLE CONTENT -->
+  <div class="feed">
+    <div class="info-strip">
+      <b>ESE Pattern:</b> Part A (6 × 3M = 18M) + Part B (4 × 8M = 32M, 1 out of 2 per module). Need a topic added or have a suggestion? Tap <b>+ Add / Suggest ✉️</b> to mail Airone.
+    </div>
+    <div id="feedArea"></div>
+  </div>
+
+</div>
+
+<script>
+const ADMIN_EMAIL = 'joeljoysonb@gmail.com';
+
+const MOD_TITLES = {
+  1: 'MODULE 1 — Basic Concepts, Demand, Supply, Elasticity & Production',
+  2: 'MODULE 2 — Cost Concepts, Revenue, Break-Even & Market Structures',
+  3: 'MODULE 3 — National Income, Inflation, Monetary & Fiscal Policies',
+  4: 'MODULE 4 — Value Analysis, Value Engineering & Capital Budgeting'
+};
+
+const SVGS = {
+  ppc: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="145" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="145" x2="315" y2="145" stroke="#090d16" stroke-width="2.5"/>
+    <text x="12" y="84" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 12 84)">Good Y</text>
+    <text x="165" y="164" fill="#090d16" font-size="11" font-weight="900">Good X</text>
+    <path d="M 65 28 Q 95 112 275 132" fill="none" stroke="#0284c7" stroke-width="3"/>
+    <circle cx="115" cy="86" r="4.5" fill="#16a34a"/><text x="122" y="84" fill="#090d16" font-size="10" font-weight="900">A (Efficient)</text>
+    <circle cx="88" cy="116" r="5" fill="#eab308"/><text x="95" y="119" fill="#090d16" font-size="10" font-weight="900">U (Underutilized)</text>
+    <circle cx="220" cy="52" r="5" fill="#e11d48"/><text x="227" y="50" fill="#090d16" font-size="10" font-weight="900">G (Unattainable)</text>
+  </svg>`,
+  dmu: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="148" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="115" x2="315" y2="115" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="10" y="75" fill="#090d16" font-size="10.5" font-weight="900" transform="rotate(-90 10 75)">TU & MU</text>
+    <text x="255" y="130" fill="#090d16" font-size="10" font-weight="900">Units (Q)</text>
+    <path d="M 55 105 Q 130 35 190 25 Q 245 32 285 68" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+    <text x="176" y="19" fill="#090d16" font-size="10.5" font-weight="900">TU (Max at MU=0)</text>
+    <line x1="60" y1="45" x2="275" y2="142" stroke="#d97706" stroke-width="2.8"/>
+    <text x="206" y="142" fill="#090d16" font-size="10.5" font-weight="900">MU (Falls &lt; 0)</text>
+  </svg>`,
+  demand: `<svg viewBox="0 0 340 170" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="142" x2="310" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <text x="10" y="82" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 10 82)">Price (P)</text>
+    <text x="155" y="160" fill="#090d16" font-size="11" font-weight="900">Quantity (Q)</text>
+    <line x1="72" y1="28" x2="255" y2="125" stroke="#0284c7" stroke-width="2.8"/>
+    <line x1="112" y1="22" x2="295" y2="119" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5 3"/>
+    <text x="258" y="128" fill="#090d16" font-size="10.5" font-weight="900">D1</text>
+    <text x="285" y="108" fill="#090d16" font-size="10.5" font-weight="900">D2</text>
+  </svg>`,
+  eqm: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="142" x2="310" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <text x="10" y="80" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 10 80)">Price (P)</text>
+    <text x="155" y="160" fill="#090d16" font-size="11" font-weight="900">Quantity (Q)</text>
+    <line x1="65" y1="30" x2="265" y2="128" stroke="#0284c7" stroke-width="2.8"/>
+    <line x1="65" y1="128" x2="265" y2="30" stroke="#d97706" stroke-width="2.8"/>
+    <circle cx="165" cy="79" r="5" fill="#16a34a"/>
+    <line x1="165" y1="79" x2="165" y2="142" stroke="#475569" stroke-dasharray="3 3"/>
+    <line x1="42" y1="79" x2="165" y2="79" stroke="#475569" stroke-dasharray="3 3"/>
+    <text x="172" y="76" fill="#090d16" font-size="10.5" font-weight="900">E (Pe, Qe)</text>
+  </svg>`,
+  varProp: `<svg viewBox="0 0 350 175" width="100%" style="max-width:350px;display:block;">
+    <line x1="40" y1="15" x2="40" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="40" y1="142" x2="325" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="130" y1="15" x2="130" y2="142" stroke="#64748b" stroke-dasharray="3 3"/>
+    <line x1="225" y1="15" x2="225" y2="142" stroke="#64748b" stroke-dasharray="3 3"/>
+    <path d="M 45 135 Q 125 65 205 32 Q 260 28 305 62" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+    <path d="M 45 120 Q 115 45 175 78 Q 235 112 295 136" fill="none" stroke="#d97706" stroke-width="2.4"/>
+    <text x="65" y="26" fill="#090d16" font-size="10" font-weight="900">Stage I</text>
+    <text x="155" y="26" fill="#090d16" font-size="10" font-weight="900">Stage II</text>
+    <text x="250" y="26" fill="#090d16" font-size="10" font-weight="900">Stage III</text>
+    <text x="195" y="158" fill="#090d16" font-size="10.5" font-weight="900">Variable Input (Labour)</text>
+  </svg>`,
+  costCurves: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="142" x2="310" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <text x="10" y="80" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 10 80)">Cost</text>
+    <text x="160" y="160" fill="#090d16" font-size="11" font-weight="900">Output (Q)</text>
+    <path d="M 70 35 Q 150 118 245 42" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+    <path d="M 95 24 Q 155 104 265 28" fill="none" stroke="#d97706" stroke-width="2.6"/>
+    <text x="248" y="45" fill="#090d16" font-size="10.5" font-weight="900">AC</text>
+    <text x="248" y="22" fill="#090d16" font-size="10.5" font-weight="900">MC</text>
+  </svg>`,
+  bep: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="45" y1="15" x2="45" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="45" y1="142" x2="312" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <text x="10" y="82" fill="#090d16" font-size="10.5" font-weight="900" transform="rotate(-90 10 82)">₹ Cost / Rev</text>
+    <text x="155" y="160" fill="#090d16" font-size="11" font-weight="900">Output (Units)</text>
+    <line x1="45" y1="142" x2="295" y2="24" stroke="#16a34a" stroke-width="2.8"/>
+    <line x1="45" y1="102" x2="295" y2="52" stroke="#d97706" stroke-width="2.8"/>
+    <circle cx="172" cy="82" r="5" fill="#e11d48"/>
+    <text x="178" y="78" fill="#090d16" font-size="10.5" font-weight="900">BEP (TR=TC)</text>
+  </svg>`,
+  monoComp: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="142" x2="310" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="65" y1="28" x2="255" y2="112" stroke="#0284c7" stroke-width="2.5"/>
+    <line x1="65" y1="28" x2="175" y2="136" stroke="#7c3aed" stroke-width="2.5"/>
+    <path d="M 75 58 Q 145 104 245 46" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+    <path d="M 95 25 Q 148 118 225 32" fill="none" stroke="#d97706" stroke-width="2.4"/>
+    <text x="258" y="114" fill="#090d16" font-size="10" font-weight="900">AR</text>
+    <text x="178" y="135" fill="#090d16" font-size="10" font-weight="900">MR</text>
+    <text x="248" y="48" fill="#090d16" font-size="10" font-weight="900">AC</text>
+    <text x="228" y="34" fill="#090d16" font-size="10" font-weight="900">MC</text>
+  </svg>`,
+  kinked: `<svg viewBox="0 0 340 175" width="100%" style="max-width:340px;display:block;">
+    <line x1="42" y1="15" x2="42" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <line x1="42" y1="142" x2="310" y2="142" stroke="#090d16" stroke-width="2.5"/>
+    <polyline points="68,42 155,74 252,134" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+    <circle cx="155" cy="74" r="5" fill="#eab308"/>
+    <polyline points="68,42 155,74 155,112 225,140" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="4 2"/>
+    <text x="162" y="70" fill="#090d16" font-size="10" font-weight="900">Kink (P*)</text>
+    <text x="160" y="102" fill="#090d16" font-size="9.5" font-weight="900">MR Gap</text>
+  </svg>`,
+  veFlow: `<svg viewBox="0 0 356 95" width="100%" style="max-width:356px;display:block;">
+    <rect x="6" y="12" width="76" height="28" rx="6" fill="#ffd426" stroke="#090d16" stroke-width="2"/>
+    <text x="44" y="30" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">1. Orientation</text>
+    <rect x="94" y="12" width="76" height="28" rx="6" fill="#38bdf8" stroke="#090d16" stroke-width="2"/>
+    <text x="132" y="30" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">2. Information</text>
+    <rect x="182" y="12" width="84" height="28" rx="6" fill="#4ade80" stroke="#090d16" stroke-width="2"/>
+    <text x="224" y="30" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">3. Func. Analysis</text>
+    <rect x="278" y="12" width="72" height="28" rx="6" fill="#ffd426" stroke="#090d16" stroke-width="2"/>
+    <text x="314" y="30" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">4. Creative</text>
+    <rect x="50" y="54" width="78" height="28" rx="6" fill="#38bdf8" stroke="#090d16" stroke-width="2"/>
+    <text x="89" y="72" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">5. Evaluation</text>
+    <rect x="142" y="54" width="84" height="28" rx="6" fill="#4ade80" stroke="#090d16" stroke-width="2"/>
+    <text x="184" y="72" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">6. Development</text>
+    <rect x="240" y="54" width="105" height="28" rx="6" fill="#ff6b9d" stroke="#090d16" stroke-width="2"/>
+    <text x="292" y="72" fill="#090d16" font-size="9" font-weight="900" text-anchor="middle">7. Implement</text>
+  </svg>`
+};
+
+const DATA = [
+  {
+    id: 'm1_1', mod: 1, imp: true, marks: '3M / 5M',
+    title: '1.1 Basic Economic Problems & Production Possibility Curve (PPC)',
+    sub: 'Central problems, PPC curve, efficiency vs underutilization & shifts',
+    theory: 'Scarcity of resources relative to unlimited human wants creates three central problems: What to produce, How to produce, and For whom to produce. PPC shows maximum output combinations of two goods with fixed resources and technology.',
+    eq: ['MRT = ΔGood Y / ΔGood X', 'Opportunity Cost = Sacrificed Units / Gained Units'],
+    diag: { svg: SVGS.ppc, cap: 'On PPC = efficient; U inside = idle/unemployed resources; G outside = growth needed.' },
+    pts: ['PPC slopes downward and is concave due to increasing opportunity cost.', 'Outward shift indicates economic growth or improved technology.'],
+    tip: 'Draw PPC cleanly and explain what a point inside the curve means (5M).'
+  },
+  {
+    id: 'm1_2', mod: 1, imp: false, marks: '3M / 5M',
+    title: '1.2 Utility & Law of Diminishing Marginal Utility (DMU)',
+    sub: 'Cardinal utility, TU vs MU curve behaviour & satiety point',
+    theory: 'Utility is want-satisfying power. Law of DMU states that as consumption of a commodity increases continuously, additional satisfaction (MU) from each extra unit falls.',
+    eq: ['TU_n = ΣMU_i', 'MU_n = TU_n - TU_(n-1) = ΔTU / ΔQ'],
+    diag: { svg: SVGS.dmu, cap: 'TU peaks when MU = 0 and falls when MU becomes negative.' },
+    pts: ['MU > 0 ⇒ TU rises; MU = 0 ⇒ TU max; MU < 0 ⇒ TU falls.'],
+    tip: 'State the law and show TU and MU curves together.'
+  },
+  {
+    id: 'm1_3', mod: 1, imp: true, marks: '3M / 5M',
+    title: '1.3 Demand: Factors Determining Demand, Law of Demand & Exceptions',
+    sub: 'Demand determinants, downward slope & exceptions',
+    theory: 'Law of Demand states that quantity demanded rises as price falls and falls as price rises, other factors remaining constant.',
+    eq: ['D_x = f(P_x, P_r, Y, T, E)', 'Q_d = a - bP'],
+    diag: { svg: SVGS.demand, cap: 'Downward demand curve and rightward shift (D1 → D2) on non-price factors.' },
+    pts: ['Determinants: Own price, related goods price, income, tastes, expectations.', 'Exceptions: Giffen goods, Veblen/prestige goods, war/shortage panic.'],
+    tip: 'List key determinants and give 2 clear exceptions with examples.'
+  },
+  {
+    id: 'm1_4', mod: 1, imp: true, marks: '3M / 5M / Num',
+    title: '1.4 Price Elasticity of Demand: Measurement & Applications',
+    sub: 'Percentage/arc/outlay methods, degrees & real-world uses',
+    theory: 'Price elasticity of demand measures responsiveness of quantity demanded to a change in price.',
+    eq: ['E_d = (% ΔQ_d) / (% ΔP) = (ΔQ / ΔP) × (P / Q)', 'Outlay = P × Q'],
+    pts: ['Methods: Percentage, Total Outlay, Point, Arc.', 'Uses: Pricing decisions, taxation policy, wage bargaining, exchange rate policy.'],
+    tip: 'Calculate ΔQ/ΔP carefully and state whether demand is elastic, inelastic, or unitary.'
+  },
+  {
+    id: 'm1_5', mod: 1, imp: true, marks: '3M / 5M',
+    title: '1.5 Supply, Equilibrium Price & Effects of Demand/Supply Changes',
+    sub: 'Supply determinants, law of supply & market equilibrium',
+    theory: 'Law of Supply shows direct relation between price and quantity supplied. Equilibrium occurs where Qd = Qs.',
+    eq: ['Q_s = c + dP', 'Equilibrium: Q_d = Q_s'],
+    diag: { svg: SVGS.eqm, cap: 'Equilibrium E(Pe, Qe) where Demand (D) intersects Supply (S).' },
+    pts: ['Supply depends on input cost, technology, taxes/subsidies, and number of sellers.', 'Rightward demand shift raises Pe & Qe; rightward supply shift lowers Pe & raises Qe.'],
+    tip: 'Explain restoration of equilibrium when excess demand or excess supply arises.'
+  },
+  {
+    id: 'm1_6', mod: 1, imp: true, marks: '3M / 5M',
+    title: '1.6 Production Function, Law of Variable Proportions & Returns to Scale',
+    sub: 'Short-run 3 stages & long-run returns to scale',
+    theory: 'In the short run, adding variable input to fixed input follows Law of Variable Proportions (3 stages); in the long run, scaling all inputs gives Returns to Scale.',
+    eq: ['AP_L = TP / L', 'MP_L = ΔTP / ΔL'],
+    diag: { svg: SVGS.varProp, cap: 'Stage I (IRS), Stage II (DRS, MP→0), Stage III (Negative MP).' },
+    pts: ['Returns to Scale: Increasing, Constant, and Decreasing returns to scale.'],
+    tip: 'Clearly explain Stage I, Stage II, and Stage III with MP behaviour.'
+  },
+  {
+    id: 'm1_7', mod: 1, imp: true, marks: '3M / 5M',
+    title: '1.7 Cobb-Douglas Production Function',
+    sub: 'Output elasticity exponents α, β and returns to scale (α + β)',
+    theory: 'Models output Q from labour L and capital K with technology parameter A and exponents α, β.',
+    eq: ['Q = A · L^α · K^β', 'α + β > 1 (IRS),  α + β = 1 (CRS),  α + β < 1 (DRS)'],
+    pts: ['α + β = 1 indicates constant returns to scale.'],
+    tip: 'Define each symbol (A, L, K, α, β) and write the α + β condition.'
+  },
+  {
+    id: 'm2_1', mod: 2, imp: true, marks: '3M / 5M',
+    title: '2.1 Cost Concepts: Private, Social, Sunk, Opportunity, Explicit & Implicit',
+    sub: 'Core cost definitions & externality comparison',
+    theory: 'Distinguishes direct cash payments, forgone alternatives, sunk outlays, and external social costs.',
+    eq: ['Economic Cost = Explicit Cost + Implicit Cost', 'Social Cost = Private Cost + External Cost'],
+    pts: ['Social Cost includes external damage (e.g., pollution) imposed on society.', 'Sunk cost is already incurred and unrecoverable.'],
+    tip: 'Give a crisp pollution/externality example for Social Cost (3M).'
+  },
+  {
+    id: 'm2_2', mod: 2, imp: true, marks: '3M / 5M / Num',
+    title: '2.2 Short-Run Cost Curves & Long-Run Average Cost (LAC) Curve',
+    sub: 'TFC, TVC, TC, AFC, AVC, AC, MC & LAC curve',
+    theory: 'Short-run total cost equals TFC plus TVC. MC cuts AC at its minimum point.',
+    eq: ['TC = TFC + TVC', 'AC = TC / Q = AFC + AVC', 'MC = d(TC) / dQ'],
+    diag: { svg: SVGS.costCurves, cap: 'U-shaped AC and MC curves; MC cuts AC at AC’s minimum.' },
+    pts: ['At Q = 0, TFC > 0 and TVC = 0.'],
+    tip: 'Differentiate TC with respect to Q to get MC in numericals.'
+  },
+  {
+    id: 'm2_3', mod: 2, imp: true, marks: '3M / 5M / Num',
+    title: '2.3 Revenue Concepts & Break-Even Point (BEP)',
+    sub: 'TR, AR, MR and BEP output/sales formula',
+    theory: 'Break-Even Point is the output/sales level where Total Revenue equals Total Cost (zero profit/loss).',
+    eq: ['TR = P × Q', 'AR = TR / Q', 'MR = ΔTR / ΔQ', 'BEP (Units) = FC / (P - V)'],
+    diag: { svg: SVGS.bep, cap: 'Break-Even Point where Total Revenue (TR) intersects Total Cost (TC).' },
+    pts: ['Contribution per unit = Selling Price (P) - Variable Cost per unit (V).'],
+    tip: 'Sum all fixed costs first before dividing by (P - V).'
+  },
+  {
+    id: 'm2_4', mod: 2, imp: true, marks: '5M / 8M',
+    title: '2.4 Market Structures: Perfect Competition, Monopoly & Monopolistic Competition',
+    sub: 'Features & firm equilibrium (including supernormal profit)',
+    theory: 'Firm equilibrium occurs where MR = MC and MC rises through MR. Monopolistic competition can yield supernormal profit when AR > AC.',
+    eq: ['Equilibrium: MR = MC', 'Profit = (AR - AC) × Q'],
+    diag: { svg: SVGS.monoComp, cap: 'AR, MR, AC & MC curves for pricing and profit analysis.' },
+    pts: ['Perfect competition: many sellers, identical product, price taker.', 'Monopoly: single seller, no close substitutes, price maker.'],
+    tip: 'For supernormal profit in monopolistic competition (5M), mark AR > AC at equilibrium Q.'
+  },
+  {
+    id: 'm2_5', mod: 2, imp: true, marks: '3M / 5M',
+    title: '2.5 Oligopoly: Features & Kinked Demand Model',
+    sub: 'Interdependence & price rigidity under kinked demand',
+    theory: 'Oligopoly has a few large interdependent firms. Under kinked demand, rivals follow price cuts but not price hikes, causing price stickiness.',
+    eq: ['Price Rigidity: Rivals match price cuts, ignore price hikes'],
+    diag: { svg: SVGS.kinked, cap: 'Kinked demand curve at P* with vertical gap in MR.' },
+    pts: ['Discontinuous MR segment keeps price stable despite moderate cost changes.'],
+    tip: 'Explain both oligopoly features and why prices are rigid under kinked demand (5M).'
+  },
+  {
+    id: 'm3_1', mod: 3, imp: true, marks: '3M / 5M / Num',
+    title: '3.1 National Income Concepts: GDP, GNP, NNP & Final vs Intermediate Goods',
+    sub: 'GDP, GNP, NNP, final vs intermediate goods & NNP_FC from GDP_MP',
+    theory: 'GDP is domestic output value; GNP adds NFIA; NNP subtracts depreciation. National income is NNP at factor cost (NNP_FC).',
+    eq: ['GNP = GDP + NFIA', 'NNP = GNP - Depreciation', 'NNP_FC = GDP_MP + NFIA - Depreciation - NIT'],
+    pts: ['Intermediate goods are excluded from GDP to avoid double counting.'],
+    tip: 'Show step-by-step conversion from GDP_MP to NNP_FC.'
+  },
+  {
+    id: 'm3_2', mod: 3, imp: true, marks: '5M / 8M / Num',
+    title: '3.2 National Income Estimation Methods & Measurement Difficulties',
+    sub: 'Output & expenditure methods + practical hurdles',
+    theory: 'Estimated via Output/Value Added or Expenditure method, facing practical challenges like non-monetized sectors and data gaps.',
+    eq: ['GDP_MP = C + I + G + (X - M)', 'GVA_MP = Value of Output - Intermediate Consumption'],
+    pts: ['Difficulties: Non-monetized transactions, unreliable data, double counting, unrecorded income.'],
+    tip: 'Compute GDP_MP = C + I + G + (X - M) cleanly before NFIA/depreciation/NIT adjustments.'
+  },
+  {
+    id: 'm3_3', mod: 3, imp: true, marks: '3M / 5M',
+    title: '3.3 Inflation: Causes, Effects & Control Measures',
+    sub: 'Demand-pull/cost-push causes, impact on investment & control',
+    theory: 'Inflation is a sustained rise in general price level. High/unpredictable inflation harms long-term investment and planning.',
+    eq: ['Inflation Rate (%) = [(P_1 - P_0) / P_0] × 100'],
+    pts: ['Causes: Demand-pull and cost-push factors.', 'Control: Tight monetary policy, fiscal restraint, and supply improvement.'],
+    tip: 'Explain both what inflation is and how it affects investment and production (5M).'
+  },
+  {
+    id: 'm3_4', mod: 3, imp: true, marks: '3M / 5M',
+    title: '3.4 Monetary Policy, Fiscal Policy, Repo Rate & Reverse Repo Rate',
+    sub: 'Central bank & budget policies, bank rate, repo & reverse repo',
+    theory: 'Monetary policy controls credit/money supply; fiscal policy uses taxes and government expenditure. Higher policy/bank/repo rates tighten liquidity during inflation.',
+    eq: ['Inflation Control: Higher Bank/Repo Rate ⇒ Costlier Credit ⇒ Lower Demand'],
+    pts: ['Repo rate: central bank lending rate; Reverse repo rate: central bank borrowing/absorption rate.'],
+    tip: 'Define Repo Rate / Bank Rate clearly and state its role during inflation.'
+  },
+  {
+    id: 'm4_1', mod: 4, imp: true, marks: '3M / 5M',
+    title: '4.1 Value Analysis & Value Engineering: Types of Value, Aims & Applications',
+    sub: 'Cost, exchange, use & esteem value + aims & engineering uses',
+    theory: 'Systematically improves value (function relative to cost) without sacrificing required performance or quality.',
+    eq: ['Value = Function / Cost'],
+    pts: ['Types: Use value, Esteem value, Cost value, Exchange value.', 'Applications: Manufacturing, construction, product design, cost reduction.'],
+    tip: 'Define Esteem Value clearly and list aims and application areas.'
+  },
+  {
+    id: 'm4_2', mod: 4, imp: true, marks: '5M / 8M',
+    title: '4.2 Value Engineering Procedure (Job Plan)',
+    sub: 'Step-by-step phases from information & function analysis to implementation',
+    theory: 'Structured job plan covering orientation, information, function analysis, creative, evaluation, development, and implementation.',
+    eq: ['Orientation → Information → Function Analysis → Creative → Evaluation → Development → Implementation'],
+    diag: { svg: SVGS.veFlow, cap: 'Value Engineering Job Plan workflow.' },
+    pts: ['Function analysis defines required functions using verb + noun.'],
+    tip: 'Present each step in proper sequence with brief explanation (5M/8M).'
+  },
+  {
+    id: 'm4_3', mod: 4, imp: true, marks: '3M / 5M',
+    title: '4.3 Capital Budgeting & Time Value of Money (TVM)',
+    sub: 'Long-term investment evaluation & why money today > money later',
+    theory: 'TVM states that a rupee today is worth more than a rupee in the future due to earning capacity, inflation, and risk.',
+    eq: ['FV = PV × (1 + r)^n', 'PV = FV / (1 + r)^n'],
+    pts: ['Key drivers: Return/interest opportunity, inflation, and risk/uncertainty.'],
+    tip: 'Write a clear note on Time Value of Money with compounding/discounting formulas (3M).'
+  },
+  {
+    id: 'm4_4', mod: 4, imp: true, marks: '5M / 8M / Num',
+    title: '4.4 Discounted Cash Flow Methods: NPV, Benefit-Cost Ratio & IRR',
+    sub: 'NPV calculation, BCR & IRR decision criteria and merits',
+    theory: 'Discounted cash flow methods evaluate projects using present value of future cash flows at the discount rate.',
+    eq: ['NPV = Σ [ CF_t / (1 + r)^t ] - Initial Investment', 'BCR = PV of Inflows / Initial Investment', 'IRR: Rate where NPV = 0'],
+    pts: ['Accept when NPV > 0, BCR > 1, or IRR > cost of capital.'],
+    tip: 'Discount each year’s cash flow by 1/(1+r)^t before summing.'
+  },
+  {
+    id: 'm4_5', mod: 4, imp: true, marks: '3M / 5M / Num',
+    title: '4.5 Payback Period & Accounting Rate of Return (ARR)',
+    sub: 'Recovery period & ARR formula/trade-offs',
+    theory: 'Payback period measures time taken to recover initial cost; ARR measures average accounting profit relative to investment.',
+    eq: ['Payback (Even CF) = Initial Investment / Annual Cash Inflow', 'ARR (%) = (Average Annual Profit / Average Investment) × 100'],
+    pts: ['Basic payback ignores time value of money and cash flows after payback.'],
+    tip: 'Accumulate cash inflows year-by-year when cash flows are uneven.'
+  }
+];
+
+let sec = 'imp'; // Pinned/default main screen opens on Important Topics after 3s splash
+let mod = 0;
+let openIds = new Set(['m1_1']);
+
+setTimeout(() => {
+  const splash = document.getElementById('splashScreen');
+  if (splash) splash.classList.add('hide');
+}, 3000);
+
+function openReqModal(defaultType) {
+  if (defaultType) {
+    document.getElementById('reqType').value = defaultType;
+  }
+  document.getElementById('reqModal').classList.add('show');
+}
+
+function closeReqModal() {
+  document.getElementById('reqModal').classList.remove('show');
+}
+
+function buildMailPayload() {
+  const type = document.getElementById('reqType').value;
+  const moduleName = document.getElementById('reqMod').value;
+  const title = document.getElementById('reqTitle').value.trim() || '(Untitled)';
+  const details = document.getElementById('reqDetails').value.trim() || '(No extra details)';
+  const userInfo = document.getElementById('reqUser').value.trim() || 'Anonymous User';
+
+  const subject = `[UCHUT346 App] ${type}: ${title}`;
+  const body =
+`Type: ${type}
+Module: ${moduleName}
+Title: ${title}
+Submitted By: ${userInfo}
+
+Details / Suggestion:
+${details}`;
+
+  return { subject, body };
+}
+
+function sendMailRequest() {
+  const { subject, body } = buildMailPayload();
+  const mailtoUrl = `mailto:${encodeURIComponent(ADMIN_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoUrl;
+  document.getElementById('reqStatus').innerHTML =
+    `Mail app triggered! If no mail app opened on your device, tap <b>Copy Text</b> and paste into your mail app.`;
+}
+
+function copyMailPayload() {
+  const { subject, body } = buildMailPayload();
+  const fullText = `To: ${ADMIN_EMAIL}\nSubject: ${subject}\n\n${body}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullText).then(() => {
+      document.getElementById('reqStatus').innerHTML =
+        `Copied email template! Paste it into your mail app and send.`;
+    }).catch(() => {
+      fallbackCopy(fullText);
+    });
+  } else {
+    fallbackCopy(fullText);
+  }
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  document.getElementById('reqStatus').innerHTML =
+    `Copied email template! Paste it into your mail app and send.`;
+}
+
+function setSection(s) {
+  sec = s;
+  document.getElementById('btnSec1').classList.toggle('active', s === 'all');
+  document.getElementById('btnSec2').classList.toggle('active', s === 'imp');
+  render();
+}
+
+function setMod(m) {
+  mod = m;
+  document.querySelectorAll('.m-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.m) === m));
+  render();
+}
+
+function toggleCard(id) {
+  if (openIds.has(id)) openIds.delete(id);
+  else openIds.add(id);
+  render();
+}
+
+function expandAll() {
+  openIds = new Set(DATA.map(d => d.id));
+  render();
+}
+
+function collapseAll() {
+  openIds.clear();
+  render();
+}
+
+function randomTopic() {
+  const pool = DATA.filter(d => sec === 'all' || d.imp);
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  openIds.add(pick.id);
+  document.getElementById('qInput').value = '';
+  render();
+  setTimeout(() => {
+    const el = document.getElementById('card_' + pick.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 50);
+}
+
+function render() {
+  const q = document.getElementById('qInput').value.trim().toLowerCase();
+  const area = document.getElementById('feedArea');
+  area.innerHTML = '';
+
+  const modList = mod === 0 ? [1, 2, 3, 4] : [mod];
+  let count = 0;
+
+  modList.forEach(mNum => {
+    const rows = DATA.filter(d => {
+      if (d.mod !== mNum) return false;
+      if (sec === 'imp' && !d.imp) return false;
+      if (!q) return true;
+      const hay = [d.title, d.sub, d.marks, d.theory, ...(d.eq || []), ...(d.pts || []), d.tip || ''].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!rows.length) return;
+    count += rows.length;
+
+    const mh = document.createElement('div');
+    mh.className = 'mod-header';
+    mh.innerHTML = `<span>${MOD_TITLES[mNum]}</span><span class="cnt">${rows.length}</span>`;
+    area.appendChild(mh);
+
+    rows.forEach(d => {
+      const isOpen = openIds.has(d.id);
+      const card = document.createElement('div');
+      card.className = `card ${isOpen ? 'open' : ''}`;
+      card.id = 'card_' + d.id;
+
+      const eqBlock = (d.eq && d.eq.length)
+        ? `<div class="box"><div class="box-title bt-eq">📐 Equations & Formulas</div>${d.eq.map(e => `<div class="eq-item">${e}</div>`).join('')}</div>`
+        : '';
+
+      const diagBlock = d.diag
+        ? `<div class="box"><div class="box-title bt-diag">📊 Graph / Diagram</div><div class="svg-frame">${d.diag.svg}</div><div class="svg-cap">${d.diag.cap}</div></div>`
+        : '';
+
+      const ptsBlock = (d.pts && d.pts.length)
+        ? `<div class="box"><div class="box-title bt-pts">📌 Key Points</div><ul>${d.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`
+        : '';
+
+      const tipBlock = d.tip
+        ? `<div class="box"><div class="box-title bt-exam">🎯 Exam Tip</div><p>${d.tip}</p></div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="card-head" onclick="toggleCard('${d.id}')">
+          <div>
+            <div class="badges">
+              <span class="badge b-mark">${d.marks}</span>
+              ${d.imp ? '<span class="badge b-imp">⭐ IMPORTANT</span>' : ''}
+              ${d.diag ? '<span class="badge b-graph">📊 GRAPH</span>' : ''}
+            </div>
+            <div class="c-title">${d.title}</div>
+            <div class="c-sub">${d.sub}</div>
+          </div>
+          <div class="chev">▼</div>
+        </div>
+        <div class="card-body">
+          <div class="box"><div class="box-title bt-theory">📖 Theory</div><p>${d.theory}</p></div>
+          ${eqBlock}
+          ${diagBlock}
+          ${ptsBlock}
+          ${tipBlock}
+        </div>
+      `;
+      area.appendChild(card);
+    });
+  });
+
+  if (!count) {
+    area.innerHTML = `<div class="box"><p>No matching topic found. Try clearing search or switching module/section.</p></div>`;
+  }
+}
+
+render();
+</script>
+</body>
+</html>
