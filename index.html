@@ -183,20 +183,23 @@
   .pill-btn.cyan { background: var(--cyan); }
   .pill-btn.pink { background: var(--pink); color: #fff; }
   .pill-btn.mint { background: var(--mint); }
+  .pill-btn.purple { background: var(--purple); color: #fff; }
+  .pill-btn.orange { background: var(--orange); }
+  .pill-btn.yellow { background: var(--yellow); }
 
   /* HERO / SEARCH DOCK */
   .hero-dock {
-    padding: 10px 12px 7px;
+    padding: 9px 12px 6px;
     flex-shrink: 0;
   }
 
   .hero-banner {
     display: flex; align-items: center; justify-content: center; gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .sticker {
-    width: 36px; height: 36px;
+    width: 34px; height: 34px;
     border: 2.5px solid var(--ink);
     box-shadow: var(--shadow-sm);
     border-radius: 9px;
@@ -212,18 +215,18 @@
     border: 3px solid var(--ink);
     box-shadow: var(--shadow);
     border-radius: 12px;
-    padding: 5px 14px;
+    padding: 4px 13px;
     text-align: center;
   }
   .hero-logo-top {
-    font-size: 19px; font-weight: 950; letter-spacing: 0.5px; line-height: 1.05;
+    font-size: 18px; font-weight: 950; letter-spacing: 0.5px; line-height: 1.05;
   }
   .hero-logo-top span.y { background: var(--yellow); padding: 0 4px; border: 1.5px solid var(--ink); border-radius: 4px; }
   .hero-logo-top span.c { background: var(--cyan); padding: 0 4px; border: 1.5px solid var(--ink); border-radius: 4px; }
   .hero-logo-sub {
-    margin-top: 3px;
+    margin-top: 2px;
     background: var(--ink); color: var(--white);
-    font-size: 9px; font-weight: 900; letter-spacing: 0.9px;
+    font-size: 8.5px; font-weight: 900; letter-spacing: 0.9px;
     padding: 2px 7px; border-radius: 4px; display: inline-block;
   }
 
@@ -248,7 +251,7 @@
     border: none; outline: none;
     background: var(--white);
     color: var(--ink);
-    padding: 8px 10px;
+    padding: 7px 10px;
     font-size: 12.5px; font-weight: 700;
     font-family: var(--font-ui);
   }
@@ -257,13 +260,13 @@
   /* SECTION SWITCHER + MODULE PILLS */
   .controls-strip {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    margin-top: 8px;
+    margin-top: 7px;
   }
   .sec-btn {
     border: 2.5px solid var(--ink);
     box-shadow: var(--shadow-sm);
     border-radius: 9px;
-    padding: 7px 8px;
+    padding: 6px 8px;
     font-size: 11.5px; font-weight: 900;
     cursor: pointer;
     background: var(--white);
@@ -275,9 +278,61 @@
   .sec-btn.active.s1-tab { background: var(--cyan); }
   .sec-btn.active.s2-tab { background: var(--yellow); }
 
+  /* GAMIFIED STUDY HUD BAR (XP, STREAK, CRAM MODE, SPRINT TIMER) */
+  .hud-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 9px;
+    padding: 5px 8px;
+  }
+  .hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 10.5px;
+    font-weight: 950;
+  }
+  .hud-chip {
+    background: #fef9c3;
+    border: 1.8px solid var(--ink);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .hud-chip.xp { background: var(--mint); }
+  .hud-chip.lvl { background: var(--cyan); }
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .hud-btn {
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 900;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+  }
+  .hud-btn:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
+  .hud-btn.active-cram { background: var(--pink); color: #fff; }
+  .hud-btn.active-timer { background: var(--orange); }
+
   .mod-pills {
     display: flex; gap: 6px; overflow-x: auto;
-    margin-top: 7px; padding-bottom: 3px;
+    margin-top: 6px; padding-bottom: 2px;
     scrollbar-width: none;
   }
   .mod-pills::-webkit-scrollbar { display: none; }
@@ -296,8 +351,95 @@
   /* SCROLLABLE TOPIC FEED */
   .feed {
     flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    padding: 4px 12px 54px;
+    padding: 4px 12px 58px;
   }
+
+  /* 24-EPISODE CAMPAIGN MAP STRIP (IDEA #4) */
+  .campaign-box {
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-bottom: 9px;
+  }
+  .camp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .camp-title {
+    font-size: 11px;
+    font-weight: 950;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .camp-badge {
+    background: var(--purple);
+    color: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 9.5px;
+    font-weight: 950;
+  }
+  .camp-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .camp-filter-btn {
+    border: 1.8px solid var(--ink);
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 900;
+    background: #f8fafc;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+  }
+  .camp-filter-btn.active {
+    background: var(--yellow);
+  }
+  .camp-bar-track {
+    height: 8px;
+    background: #e2e8f0;
+    border: 1.8px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+  .camp-bar-fill {
+    height: 100%;
+    background: var(--mint);
+    transition: width 0.25s ease;
+  }
+  .ep-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ep-tile {
+    border: 1.8px solid var(--ink);
+    box-shadow: 1.5px 1.5px 0 var(--ink);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 950;
+    background: #f8fafc;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    transition: transform 0.06s ease;
+  }
+  .ep-tile:active { transform: translate(1px, 1px); box-shadow: none; }
+  .ep-tile.opened { background: #fef08a; }
+  .ep-tile.cleared { background: var(--mint); }
 
   .info-strip {
     background: var(--white);
@@ -337,6 +479,10 @@
     margin-bottom: 11px;
     overflow: hidden;
   }
+  .card.mastered {
+    border-color: #15803d;
+    background: #f0fdf4;
+  }
 
   .card-head {
     padding: 11px 12px;
@@ -351,11 +497,14 @@
     padding: 2px 7px; border-radius: 5px;
     border: 1.8px solid var(--ink);
   }
+  .b-ep { background: #1e293b; color: #ffd426; }
   .b-mark { background: var(--mint); }
   .b-imp { background: var(--yellow); }
   .b-full { background: #e2e8f0; }
   .b-graph { background: var(--cyan); }
   .b-num { background: var(--orange); }
+  .b-quiz { background: var(--purple); color: #fff; }
+  .b-done { background: #16a34a; color: #fff; }
 
   .c-title { font-size: 14px; font-weight: 950; line-height: 1.28; color: var(--ink); }
   .c-sub { font-size: 11.5px; font-weight: 600; color: #475569; margin-top: 2px; }
@@ -381,6 +530,42 @@
   }
   .card.open .card-body { display: block; }
 
+  .card-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+  }
+
+  /* 1-LINE STORY RECAP BOX (IDEA #4) */
+  .story-recap-box {
+    margin-top: 9px;
+    background: #fef9c3;
+    border: 2.2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .story-recap-tag {
+    display: inline-block;
+    background: var(--yellow);
+    border: 1.6px solid var(--ink);
+    border-radius: 5px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 950;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .story-recap-text {
+    font-size: 12.2px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
   .box {
     margin-top: 9px;
     background: var(--white);
@@ -401,6 +586,7 @@
   .bt-pts { background: var(--yellow); }
   .bt-num { background: var(--orange); }
   .bt-exam { background: var(--pink); color: #fff; }
+  .bt-quiz { background: #1e293b; color: #ffd426; }
 
   .box p, .box li {
     font-size: 12.5px; font-weight: 600; line-height: 1.52; color: #0f172a;
@@ -429,6 +615,116 @@
   }
   .num-item strong { color: #9a3412; }
 
+  /* INTERACTIVE WHAT-IF GRAPH CONTROLS */
+  .whatif-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .wi-btn {
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 900;
+    background: #f8fafc;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+  }
+  .wi-btn.active {
+    background: var(--yellow);
+  }
+  .wi-note {
+    margin-top: 6px;
+    background: #eff6ff;
+    border: 1.8px solid var(--ink);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* 1-TAP QUIZ / RECALL DRILL INSIDE CARDS */
+  .quiz-box {
+    background: #faf5ff;
+    border: 2.2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 9px;
+  }
+  .q-item {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 8px 9px;
+    margin-top: 7px;
+  }
+  .q-prompt {
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .q-opts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .q-opt {
+    text-align: left;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #fcfbf7;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+  }
+  .q-opt:active { transform: translate(1px, 1px); box-shadow: none; }
+  .q-opt.correct { background: var(--mint); }
+  .q-opt.wrong { background: var(--pink); color: #fff; }
+  .q-exp {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: #fef9c3;
+    border: 1.5px solid var(--ink);
+  }
+
+  /* NEXT EPISODE FOOTER BAR INSIDE CARD */
+  .next-ep-bar {
+    margin-top: 10px;
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .next-ep-btn {
+    flex: 1;
+    min-width: 180px;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 950;
+    background: var(--mint);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    text-align: center;
+  }
+  .next-ep-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
   /* COMPACT TABLES INSIDE CARDS */
   .mini-tbl-wrap { overflow-x: auto; margin-top: 6px; }
   table.mini-tbl {
@@ -452,7 +748,7 @@
     font-size: 11px; font-weight: 800; color: #334155;
   }
 
-  /* MODAL FOR ADD TOPIC / SUGGESTIONS VIA MAIL */
+  /* MODAL FOR ADD TOPIC / SUGGESTIONS VIA MAIL & BOSS BATTLE QUIZ */
   .modal-backdrop {
     display: none;
     position: fixed;
@@ -467,7 +763,7 @@
 
   .modal-card {
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
     background: var(--white);
     border: 3px solid var(--ink);
     box-shadow: var(--shadow-lg);
@@ -529,6 +825,25 @@
     border-radius: 8px;
     padding: 7px 9px;
     font-size: 11px; font-weight: 700; line-height: 1.4;
+  }
+
+  /* FLASH-FLIP / RAPID RECALL CARD INSIDE BATTLE MODAL */
+  .flip-card {
+    background: #fef9c3;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  .flip-answer {
+    margin-top: 8px;
+    background: var(--mint);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 850;
   }
 </style>
 </head>
@@ -593,6 +908,21 @@
   </div>
 </div>
 
+<!-- BOSS BATTLE / RAPID QUIZ & FORMULA BLITZ MODAL -->
+<div id="battleModal" class="modal-backdrop" onclick="if(event.target===this)closeBattleModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-title">⚔️ Exam Blitz: Quiz & Formula Challenge</div>
+      <button class="close-btn" onclick="closeBattleModal()">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button id="tabBattleQuiz" class="pill-btn mint" style="flex:1;" onclick="switchBattleMode('quiz')">🎯 Rapid MCQ</button>
+      <button id="tabBattleFormula" class="pill-btn" style="flex:1;" onclick="switchBattleMode('formula')">⚡ Formula Flip</button>
+    </div>
+    <div id="battleBody"></div>
+  </div>
+</div>
+
 <div class="app">
 
   <!-- TOP BRUTALIST HEADER -->
@@ -600,6 +930,7 @@
     <div class="nav-row">
       <div class="brand-box">⚡ UCHUT346 <span style="background:#ffd426;border:1.5px solid #090d16;border-radius:4px;padding:1px 5px;font-size:9px;">COMPLETE M1-M4</span></div>
       <div class="nav-actions">
+        <button class="pill-btn purple" onclick="openBattleModal('quiz')">⚔️ Blitz</button>
         <button class="pill-btn mint" onclick="openReqModal('New Topic Request')">+ Add / Suggest ✉️</button>
         <button class="pill-btn cyan" onclick="expandAll()">Expand All</button>
         <button class="pill-btn" onclick="collapseAll()">Collapse</button>
@@ -633,6 +964,19 @@
       </button>
     </div>
 
+    <!-- GAMIFIED STUDY HUD: XP, MASTERED COUNTER, 5-MIN CRAM MODE & 10-MIN SPRINT TIMER -->
+    <div class="hud-strip">
+      <div class="hud-stats">
+        <span id="hudXp" class="hud-chip xp">⚡ 0 XP</span>
+        <span id="hudLvl" class="hud-chip lvl">🎓 Novice</span>
+        <span id="hudDone" class="hud-chip">✅ 0/24 Cleared</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btnCram" class="hud-btn" onclick="toggleCramMode()">⚡ 5-Min Cram: OFF</button>
+        <button id="btnSprint" class="hud-btn" onclick="toggleSprintTimer()">⏱️ 10:00 Sprint</button>
+      </div>
+    </div>
+
     <div class="mod-pills">
       <button class="m-pill active" data-m="0" onclick="setMod(0)">All Modules</button>
       <button class="m-pill" data-m="1" onclick="setMod(1)">Mod 1</button>
@@ -644,7 +988,10 @@
   </div>
 
   <!-- SCROLLABLE CONTENT -->
-  <div class="feed">
+  <div class="feed" id="feedScroller">
+    <!-- 24-EPISODE CAMPAIGN MAP (IDEA #4) -->
+    <div id="campaignBox" class="campaign-box"></div>
+
     <div id="infoBanner" class="info-strip">
       <b>Section 1 (All Portions):</b> Shows every topic in each module — combining both <b>Important</b> topics and full-syllabus supporting topics across Modules 1–4. Switch to <b>Section 2</b> for important topics only.
     </div>
@@ -663,18 +1010,169 @@ const MOD_TITLES = {
   4: 'MODULE 4 — Value Analysis, Value Engineering & Capital Budgeting'
 };
 
+/* INTERACTIVE WHAT-IF GRAPH VARIANTS (#3) */
+const GRAPH_SCENARIOS = {
+  ppc: {
+    defaultKey: 'base',
+    variants: {
+      base: {
+        label: 'Base Curve',
+        note: 'Points on PPC = full efficiency; Inside = unemployment/idle resources; Outside = unattainable.',
+        svg: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
+          <line x1="44" y1="15" x2="44" y2="152" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="44" y1="152" x2="325" y2="152" stroke="#090d16" stroke-width="2.5"/>
+          <text x="12" y="92" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 12 92)">Good Y (Cloth)</text>
+          <text x="155" y="172" fill="#090d16" font-size="11" font-weight="900">Good X (Wheat)</text>
+          <path d="M 65 26 Q 175 45 275 138" fill="none" stroke="#0284c7" stroke-width="3"/>
+          <circle cx="168" cy="64" r="4.5" fill="#16a34a"/><text x="175" y="61" fill="#090d16" font-size="10" font-weight="900">On PPC (Efficient)</text>
+          <circle cx="115" cy="112" r="5" fill="#eab308"/><text x="122" y="116" fill="#090d16" font-size="10" font-weight="900">Inside (Inefficient)</text>
+          <circle cx="255" cy="44" r="5" fill="#e11d48"/><text x="232" y="34" fill="#090d16" font-size="10" font-weight="900">Outside (Unattainable)</text>
+        </svg>`
+      },
+      growth: {
+        label: '🚀 Tech Growth (Outward Shift)',
+        note: 'What-If: New technology or resources expand productive capacity — PPC shifts outward so previously unattainable points become achievable!',
+        svg: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
+          <line x1="44" y1="15" x2="44" y2="152" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="44" y1="152" x2="325" y2="152" stroke="#090d16" stroke-width="2.5"/>
+          <text x="12" y="92" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 12 92)">Good Y (Cloth)</text>
+          <text x="155" y="172" fill="#090d16" font-size="11" font-weight="900">Good X (Wheat)</text>
+          <path d="M 65 36 Q 165 55 255 140" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <path d="M 92 18 Q 212 36 312 132" fill="none" stroke="#16a34a" stroke-width="3.2"/>
+          <text x="200" y="30" fill="#16a34a" font-size="10" font-weight="900">PPC2 (Outward Growth)</text>
+          <text x="125" y="88" fill="#64748b" font-size="9.5" font-weight="900">PPC1 (Old)</text>
+          <path d="M 165 65 L 195 50" stroke="#e11d48" stroke-width="2.5"/>
+        </svg>`
+      },
+      recession: {
+        label: '📉 Recession / Idle Labour',
+        note: 'What-If: Unemployment or idle machinery moves production INSIDE the PPC without shifting the frontier itself.',
+        svg: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
+          <line x1="44" y1="15" x2="44" y2="152" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="44" y1="152" x2="325" y2="152" stroke="#090d16" stroke-width="2.5"/>
+          <path d="M 65 26 Q 175 45 275 138" fill="none" stroke="#0284c7" stroke-width="3"/>
+          <circle cx="172" cy="66" r="4.5" fill="#16a34a"/><text x="178" y="62" fill="#090d16" font-size="9.5" font-weight="900">A (Full Emp.)</text>
+          <circle cx="110" cy="116" r="5.5" fill="#e11d48"/><text x="72" y="134" fill="#e11d48" font-size="9.5" font-weight="900">B (Underutilized)</text>
+          <line x1="168" y1="69" x2="115" y2="112" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4 2"/>
+        </svg>`
+      }
+    }
+  },
+  eqm: {
+    defaultKey: 'base',
+    variants: {
+      base: {
+        label: 'Base Equilibrium',
+        note: 'Equilibrium E(Pe, Qe) where Qd = Qs. P > Pe creates Surplus; P < Pe creates Shortage.',
+        svg: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
+          <line x1="42" y1="15" x2="42" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="42" y1="150" x2="320" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <text x="11" y="85" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 11 85)">Price (P)</text>
+          <text x="155" y="168" fill="#090d16" font-size="11" font-weight="900">Quantity (Q)</text>
+          <line x1="68" y1="30" x2="268" y2="134" stroke="#0284c7" stroke-width="2.8"/>
+          <line x1="68" y1="134" x2="268" y2="30" stroke="#d97706" stroke-width="2.8"/>
+          <text x="272" y="135" fill="#0284c7" font-size="10.5" font-weight="900">D</text>
+          <text x="272" y="34" fill="#d97706" font-size="10.5" font-weight="900">S</text>
+          <circle cx="168" cy="82" r="5" fill="#16a34a"/>
+          <line x1="168" y1="82" x2="168" y2="150" stroke="#475569" stroke-dasharray="3 3"/>
+          <line x1="42" y1="82" x2="168" y2="82" stroke="#475569" stroke-dasharray="3 3"/>
+          <text x="176" y="80" fill="#090d16" font-size="10" font-weight="900">E (Pe, Qe)</text>
+          <text x="125" y="32" fill="#e11d48" font-size="9.5" font-weight="900">Surplus (S &gt; D)</text>
+          <text x="122" y="138" fill="#7c3aed" font-size="9.5" font-weight="900">Shortage (D &gt; S)</text>
+        </svg>`
+      },
+      demandUp: {
+        label: '📈 Income Rises (D → D2)',
+        note: 'What-If: Consumer income rises → Demand shifts right (D1 to D2) → Both Equilibrium Price (Pe ↑) and Quantity (Qe ↑) increase!',
+        svg: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
+          <line x1="42" y1="15" x2="42" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="42" y1="150" x2="320" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="60" y1="42" x2="245" y2="138" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="100" y1="26" x2="285" y2="122" stroke="#16a34a" stroke-width="3"/>
+          <line x1="68" y1="134" x2="268" y2="30" stroke="#d97706" stroke-width="2.8"/>
+          <circle cx="152" cy="90" r="4" fill="#64748b"/>
+          <circle cx="188" cy="71" r="5.5" fill="#e11d48"/>
+          <text x="195" y="69" fill="#e11d48" font-size="10" font-weight="900">E2 (Pe ↑, Qe ↑)</text>
+          <text x="288" y="124" fill="#16a34a" font-size="10" font-weight="900">D2</text>
+          <text x="272" y="34" fill="#d97706" font-size="10" font-weight="900">S</text>
+        </svg>`
+      },
+      supplyDown: {
+        label: '🔥 Input Cost Rises (S → S2)',
+        note: 'What-If: Fuel/raw material cost rises → Supply shifts left (S1 to S2) → Price rises (Pe ↑) while Quantity falls (Qe ↓).',
+        svg: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
+          <line x1="42" y1="15" x2="42" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="42" y1="150" x2="320" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="68" y1="30" x2="268" y2="134" stroke="#0284c7" stroke-width="2.8"/>
+          <line x1="85" y1="138" x2="280" y2="38" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <line x1="55" y1="118" x2="245" y2="20" stroke="#e11d48" stroke-width="3"/>
+          <circle cx="144" cy="69" r="5.5" fill="#e11d48"/>
+          <text x="150" y="63" fill="#e11d48" font-size="10" font-weight="900">E2 (Pe ↑, Qe ↓)</text>
+          <text x="248" y="24" fill="#e11d48" font-size="10" font-weight="900">S2</text>
+        </svg>`
+      }
+    }
+  },
+  bep: {
+    defaultKey: 'base',
+    variants: {
+      base: {
+        label: 'Base BEP Chart',
+        note: 'BEP occurs where TR = TC. Left of BEP = Loss Zone; Right of BEP = Profit Zone.',
+        svg: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
+          <line x1="45" y1="15" x2="45" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="45" y1="150" x2="325" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <text x="10" y="88" fill="#090d16" font-size="10.5" font-weight="900" transform="rotate(-90 10 88)">Cost / Rev (₹)</text>
+          <text x="160" y="168" fill="#090d16" font-size="10.5" font-weight="900">Output (Units)</text>
+          <line x1="45" y1="106" x2="305" y2="106" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="278" y="101" fill="#7c3aed" font-size="9.5" font-weight="900">TFC</text>
+          <line x1="45" y1="106" x2="305" y2="48" stroke="#d97706" stroke-width="2.7"/>
+          <text x="285" y="44" fill="#d97706" font-size="10" font-weight="900">TC</text>
+          <line x1="45" y1="150" x2="305" y2="22" stroke="#16a34a" stroke-width="2.8"/>
+          <text x="285" y="19" fill="#16a34a" font-size="10" font-weight="900">TR</text>
+          <circle cx="176" cy="81" r="5" fill="#e11d48"/>
+          <line x1="176" y1="81" x2="176" y2="150" stroke="#475569" stroke-dasharray="3 3"/>
+          <text x="182" y="77" fill="#090d16" font-size="10" font-weight="900">BEP (TR = TC)</text>
+          <text x="95" y="132" fill="#e11d48" font-size="9.5" font-weight="900">Loss Zone</text>
+          <text x="228" y="52" fill="#16a34a" font-size="9.5" font-weight="900">Profit Zone</text>
+        </svg>`
+      },
+      fcUp: {
+        label: '💸 Rent / FC Rises',
+        note: 'What-If: Fixed Cost rises (TFC shifts upward) → TC shifts parallel upward → BEP moves RIGHT (more units needed to break even!).',
+        svg: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
+          <line x1="45" y1="15" x2="45" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="45" y1="150" x2="325" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="45" y1="115" x2="305" y2="62" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="45" y1="88" x2="305" y2="35" stroke="#e11d48" stroke-width="2.8"/>
+          <line x1="45" y1="150" x2="305" y2="22" stroke="#16a34a" stroke-width="2.8"/>
+          <circle cx="155" cy="94" r="4" fill="#64748b"/>
+          <circle cx="215" cy="66" r="5.5" fill="#e11d48"/>
+          <text x="220" y="64" fill="#e11d48" font-size="9.5" font-weight="900">New BEP2 (Higher!)</text>
+          <text x="282" y="31" fill="#e11d48" font-size="9.5" font-weight="900">TC2</text>
+        </svg>`
+      },
+      priceUp: {
+        label: '🏷️ Selling Price Rises',
+        note: 'What-If: Selling Price increases → TR line becomes steeper → BEP moves LEFT (fewer units needed to break even!).',
+        svg: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
+          <line x1="45" y1="15" x2="45" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="45" y1="150" x2="325" y2="150" stroke="#090d16" stroke-width="2.5"/>
+          <line x1="45" y1="106" x2="305" y2="48" stroke="#d97706" stroke-width="2.7"/>
+          <line x1="45" y1="150" x2="305" y2="28" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="45" y1="150" x2="235" y2="16" stroke="#16a34a" stroke-width="3"/>
+          <circle cx="136" cy="86" r="5.5" fill="#16a34a"/>
+          <text x="142" y="81" fill="#16a34a" font-size="9.5" font-weight="900">New BEP2 (Lower!)</text>
+        </svg>`
+      }
+    }
+  }
+};
+
 const SVGS = {
-  ppc: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
-    <line x1="44" y1="15" x2="44" y2="152" stroke="#090d16" stroke-width="2.5"/>
-    <line x1="44" y1="152" x2="325" y2="152" stroke="#090d16" stroke-width="2.5"/>
-    <text x="12" y="92" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 12 92)">Good Y (Cloth)</text>
-    <text x="155" y="172" fill="#090d16" font-size="11" font-weight="900">Good X (Wheat)</text>
-    <path d="M 65 26 Q 175 45 275 138" fill="none" stroke="#0284c7" stroke-width="3"/>
-    <path d="M 85 20 Q 205 38 305 132" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 3"/>
-    <circle cx="168" cy="64" r="4.5" fill="#16a34a"/><text x="175" y="61" fill="#090d16" font-size="10" font-weight="900">On PPC (Efficient)</text>
-    <circle cx="115" cy="112" r="5" fill="#eab308"/><text x="122" y="116" fill="#090d16" font-size="10" font-weight="900">Inside (Inefficient)</text>
-    <circle cx="255" cy="44" r="5" fill="#e11d48"/><text x="232" y="34" fill="#090d16" font-size="10" font-weight="900">Outside (Unattainable)</text>
-  </svg>`,
+  ppc: GRAPH_SCENARIOS.ppc.variants.base.svg,
+  eqm: GRAPH_SCENARIOS.eqm.variants.base.svg,
+  bep: GRAPH_SCENARIOS.bep.variants.base.svg,
 
   dmu: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
     <line x1="42" y1="15" x2="42" y2="162" stroke="#090d16" stroke-width="2.5"/>
@@ -715,23 +1213,6 @@ const SVGS = {
     <text x="188" y="136" fill="#d97706" font-size="9.5" font-weight="900">Ep &lt; 1 (Steep)</text>
     <path d="M 105 46 Q 155 102 255 128" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="4 2"/>
     <text x="232" y="122" fill="#0284c7" font-size="9.5" font-weight="900">Ep = 1</text>
-  </svg>`,
-
-  eqm: `<svg viewBox="0 0 350 185" width="100%" style="max-width:350px;display:block;">
-    <line x1="42" y1="15" x2="42" y2="150" stroke="#090d16" stroke-width="2.5"/>
-    <line x1="42" y1="150" x2="320" y2="150" stroke="#090d16" stroke-width="2.5"/>
-    <text x="11" y="85" fill="#090d16" font-size="11" font-weight="900" transform="rotate(-90 11 85)">Price (P)</text>
-    <text x="155" y="168" fill="#090d16" font-size="11" font-weight="900">Quantity (Q)</text>
-    <line x1="68" y1="30" x2="268" y2="134" stroke="#0284c7" stroke-width="2.8"/>
-    <line x1="68" y1="134" x2="268" y2="30" stroke="#d97706" stroke-width="2.8"/>
-    <text x="272" y="135" fill="#0284c7" font-size="10.5" font-weight="900">D</text>
-    <text x="272" y="34" fill="#d97706" font-size="10.5" font-weight="900">S</text>
-    <circle cx="168" cy="82" r="5" fill="#16a34a"/>
-    <line x1="168" y1="82" x2="168" y2="150" stroke="#475569" stroke-dasharray="3 3"/>
-    <line x1="42" y1="82" x2="168" y2="82" stroke="#475569" stroke-dasharray="3 3"/>
-    <text x="176" y="80" fill="#090d16" font-size="10" font-weight="900">E (Pe, Qe)</text>
-    <text x="125" y="32" fill="#e11d48" font-size="9.5" font-weight="900">Surplus (S &gt; D)</text>
-    <text x="122" y="138" fill="#7c3aed" font-size="9.5" font-weight="900">Shortage (D &gt; S)</text>
   </svg>`,
 
   varProp: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
@@ -780,38 +1261,6 @@ const SVGS = {
     <text x="80" y="42" fill="#090d16" font-size="9" font-weight="900">SAC1</text>
     <text x="176" y="72" fill="#090d16" font-size="9" font-weight="900">SAC3</text>
     <text x="275" y="40" fill="#090d16" font-size="9" font-weight="900">SAC5</text>
-  </svg>`,
-
-  bep: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
-    <line x1="45" y1="15" x2="45" y2="150" stroke="#090d16" stroke-width="2.5"/>
-    <line x1="45" y1="150" x2="325" y2="150" stroke="#090d16" stroke-width="2.5"/>
-    <text x="10" y="88" fill="#090d16" font-size="10.5" font-weight="900" transform="rotate(-90 10 88)">Cost / Rev (₹)</text>
-    <text x="160" y="168" fill="#090d16" font-size="10.5" font-weight="900">Output (Units)</text>
-    <line x1="45" y1="106" x2="305" y2="106" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="278" y="101" fill="#7c3aed" font-size="9.5" font-weight="900">TFC</text>
-    <line x1="45" y1="106" x2="305" y2="48" stroke="#d97706" stroke-width="2.7"/>
-    <text x="285" y="44" fill="#d97706" font-size="10" font-weight="900">TC</text>
-    <line x1="45" y1="150" x2="305" y2="22" stroke="#16a34a" stroke-width="2.8"/>
-    <text x="285" y="19" fill="#16a34a" font-size="10" font-weight="900">TR</text>
-    <circle cx="176" cy="81" r="5" fill="#e11d48"/>
-    <line x1="176" y1="81" x2="176" y2="150" stroke="#475569" stroke-dasharray="3 3"/>
-    <text x="182" y="77" fill="#090d16" font-size="10" font-weight="900">BEP (TR = TC)</text>
-    <text x="95" y="132" fill="#e11d48" font-size="9.5" font-weight="900">Loss Zone</text>
-    <text x="228" y="52" fill="#16a34a" font-size="9.5" font-weight="900">Profit Zone</text>
-  </svg>`,
-
-  perfComp: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
-    <line x1="42" y1="15" x2="42" y2="150" stroke="#090d16" stroke-width="2.5"/>
-    <line x1="42" y1="150" x2="325" y2="150" stroke="#090d16" stroke-width="2.5"/>
-    <line x1="42" y1="68" x2="310" y2="68" stroke="#0284c7" stroke-width="2.8"/>
-    <text x="215" y="61" fill="#0284c7" font-size="10" font-weight="900">P = AR = MR</text>
-    <path d="M 85 95 Q 175 136 275 88" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-    <text x="278" y="90" fill="#16a34a" font-size="10" font-weight="900">AC</text>
-    <path d="M 118 32 Q 175 142 252 28" fill="none" stroke="#d97706" stroke-width="2.6"/>
-    <text x="255" y="30" fill="#d97706" font-size="10" font-weight="900">MC</text>
-    <circle cx="222" cy="68" r="5" fill="#e11d48"/>
-    <line x1="222" y1="68" x2="222" y2="150" stroke="#475569" stroke-dasharray="3 3"/>
-    <text x="172" y="54" fill="#090d16" font-size="9.5" font-weight="900">Eqm (MC=MR, AR&gt;AC)</text>
   </svg>`,
 
   monoComp: `<svg viewBox="0 0 360 185" width="100%" style="max-width:360px;display:block;">
@@ -873,15 +1322,16 @@ const SVGS = {
 };
 
 /*
-  Section 1 ('all') = All topics in each module (Important + Full Syllabus portions)
+  Section 1 ('all') = All 24 topics in each module (Important + Full Syllabus portions)
   Section 2 ('imp') = Only Important topics (imp: true) from each module
 */
 const DATA = [
   /* ===================== MODULE 1 ===================== */
   {
-    id: 'm1_1', mod: 1, imp: true, marks: '3M / 5M / Essay',
+    id: 'm1_1', epCode: '1.1', mod: 1, imp: true, marks: '3M / 5M / Essay',
     title: '1.1 Basic Economic Concepts & Central Economic Problems',
     sub: 'Oikonomia, Adam Smith, Samuelson’s 3 allocation questions, efficiency & growth',
+    recap: 'Every economy is like a family with a fixed monthly budget and an endless wishlist—forced to decide What to buy, How to make it, and Who gets it.',
     theory: 'Economics (from Greek "Oikonomia" = household management; Father: Adam Smith) studies how individuals and society manage scarce resources to satisfy unlimited human wants. Managerial/Business Economics applies economic theories and tools to solve business decisions like pricing and production.',
     eq: [
       'Scarcity Problem: Unlimited Wants > Limited Resources with Alternative Uses',
@@ -900,12 +1350,21 @@ const DATA = [
       'Economic Efficiency: Maximize output with minimum input (e.g., startup using cloud computing instead of own data center).',
       'Economic Growth: Expanding productive capacity via new natural resources and advanced technology (e.g., 5G enabling IoT).'
     ],
+    quiz: [
+      {
+        q: 'Which central economic problem deals with choosing between labour-intensive and capital-intensive production?',
+        opts: ['What to produce?', 'How to produce?', 'For whom to produce?'],
+        ans: 1,
+        exp: '"How to produce?" decides the production technique (labour vs capital intensive) to minimize cost.'
+      }
+    ],
     tip: 'Write Samuelson’s 3 resource allocation questions (What, How, For whom) with real-life examples, plus full utilization, efficiency, and growth.'
   },
   {
-    id: 'm1_1b', mod: 1, imp: false, marks: '3M / Full Portion',
+    id: 'm1_1b', epCode: '1.1b', mod: 1, imp: false, marks: '3M / Full Portion',
     title: '1.1b Micro vs Macroeconomics, Factors of Production & Economic Systems',
     sub: 'Individual vs aggregate scope, Land/Labour/Capital/Enterprise & Capitalist/Socialist/Mixed economies',
+    recap: 'Microeconomics zooms in on a single tree (one buyer or shop), while Macroeconomics looks at the whole forest (GDP, inflation, and national jobs).',
     theory: 'Microeconomics examines individual decision units (consumers, firms, specific markets), whereas Macroeconomics examines economy-wide aggregates (national income, employment, inflation, monetary & fiscal policy). Production combines four primary factors using available technology.',
     eq: [
       'Factors of Production & Rewards: Land (Rent), Labour (Wages), Capital (Interest), Enterprise (Profit)',
@@ -916,18 +1375,27 @@ const DATA = [
       'Macroeconomics ("makros" = large): Aggregate demand & supply, GDP/NNP, business cycles, inflation, and general price level.',
       'Mixed Economy (e.g., India): Combines market price mechanism for consumer/private goods with state planning and public welfare.'
     ],
+    quiz: [
+      {
+        q: 'Which of the following is a Macroeconomic topic?',
+        opts: ['Price of a smartphone', 'Inflation and GDP growth', 'Consumer utility of apples'],
+        ans: 1,
+        exp: 'Macroeconomics studies economy-wide aggregates such as GDP, inflation, and unemployment.'
+      }
+    ],
     tip: 'Useful for foundational definitions and comparing micro vs macro scope or economic systems across the full Module 1 syllabus.'
   },
   {
-    id: 'm1_2', mod: 1, imp: true, marks: '3M / 5M / Essay',
+    id: 'm1_2', epCode: '1.2', mod: 1, imp: true, marks: '3M / 5M / Essay',
     title: '1.2 Production Possibility Curve (PPC / PPF / Transformation Curve)',
     sub: 'Definition, features, Production Possibility Schedule (PPS), efficiency & shifts',
+    recap: 'Think of PPC as a gaming PC’s GPU + RAM budget—you can push higher FPS or higher resolution, but hitting the ceiling means trading one for the other.',
     theory: 'PPC is the locus of all possible combinations of two goods that an economy can produce using all available resources efficiently with the current level of technology. It illustrates scarcity, choice, and trade-offs.',
     eq: [
       'Marginal Rate of Transformation (MRT) = ΔGood B / ΔGood A',
       'Opportunity Cost = Units of Good B Sacrificed / Units of Good A Gained'
     ],
-    diag: { svg: SVGS.ppc, cap: 'On PPC = full efficiency; Inside PPC = underutilization/unemployment; Outside PPC = unattainable without growth.' },
+    diag: { whatIfKey: 'ppc', svg: SVGS.ppc, cap: 'On PPC = full efficiency; Inside PPC = underutilization/unemployment; Outside PPC = unattainable without growth.' },
     table: {
       headers: ['Possibility', 'Good A (Wheat)', 'Good B (Cloth)'],
       rows: [
@@ -943,12 +1411,21 @@ const DATA = [
       'Two-Good Model: Assumes fixed resources, fixed technology, and full employment.',
       'Outward shift of PPC occurs due to technological advancement or discovery of new resources.'
     ],
+    quiz: [
+      {
+        q: 'Why is a standard Production Possibility Curve (PPC) concave to the origin?',
+        opts: ['Constant opportunity cost', 'Increasing opportunity cost', 'Zero opportunity cost'],
+        ans: 1,
+        exp: 'Resources are not equally efficient in all uses, so producing more of one good requires sacrificing increasing amounts of the other.'
+      }
+    ],
     tip: 'Always plot the PPC diagram, label efficient (on curve), inefficient (inside), and unattainable (outside) points, and include the PPS schedule.'
   },
   {
-    id: 'm1_3', mod: 1, imp: true, marks: '3M / 5M / Essay',
+    id: 'm1_3', epCode: '1.3', mod: 1, imp: true, marks: '3M / 5M / Essay',
     title: '1.3 Utility & Law of Diminishing Marginal Utility (DMU)',
     sub: 'Cardinal utility (utils), TU vs MU formulas, TU-MU relationship & assumptions',
+    recap: 'The first slice of pizza when you’re starving feels amazing, the fourth hits peak fullness (MU = 0), and a sixth makes you feel sick (negative MU).',
     theory: 'Utility is the want-satisfying power of a commodity; it is subjective (varies by person, place, time) and cardinally measured in utils. The Law of DMU states that as a person consumes more units of a good continuously, the marginal utility from each additional unit diminishes after a certain point.',
     eq: [
       'Total Utility: TU_n = MU_1 + MU_2 + ... + MU_n',
@@ -971,12 +1448,21 @@ const DATA = [
       'Assumptions of DMU: Homogeneous goods, continuous consumption without gaps, no change in taste/income, and short time period.',
       'Example: First spoon of biryani gives maximum satisfaction; after 3–4 spoons, extra spoons yield falling or negative utility.'
     ],
+    quiz: [
+      {
+        q: 'When Total Utility (TU) reaches its maximum point (satiety), what is Marginal Utility (MU)?',
+        opts: ['Maximum', 'Zero', 'Negative'],
+        ans: 1,
+        exp: 'TU peaks exactly where MU = 0; beyond that point MU turns negative and TU declines.'
+      }
+    ],
     tip: 'Include the numerical table (TU & MU), draw both curves aligned vertically at MU = 0, and list the 4 assumptions.'
   },
   {
-    id: 'm1_4', mod: 1, imp: true, marks: '3M / 5M / Essay',
+    id: 'm1_4', epCode: '1.4', mod: 1, imp: true, marks: '3M / 5M / Essay',
     title: '1.4 Demand: Types, Determinants, Law of Demand & Exceptions',
     sub: 'Individual vs market demand, demand function, Marshall’s law & Giffen/Veblen exceptions',
+    recap: 'Demand isn’t just wishing for a sports car—it’s wishing PLUS having the money and willingness to buy when prices drop (unless it’s a Veblen status flex).',
     theory: 'Demand is the desire for a commodity backed by ability and willingness to pay at a given price and time. Alfred Marshall’s Law of Demand states that amount demanded increases with a fall in price and decreases with a rise in price, ceteris paribus (other things equal).',
     eq: [
       'Individual Demand Function: D = f(P)',
@@ -989,12 +1475,21 @@ const DATA = [
       'Why Demand Curve Slopes Downward: Law of DMU, substitution effect, income effect, and entry of new buyers.',
       'Exceptions to Law of Demand: Giffen goods (inferior staple like coarse rice/bajra), Veblen/luxury prestige goods (gold, diamonds), necessities (salt, medicine), and fear of future price rise.'
     ],
+    quiz: [
+      {
+        q: 'For a Giffen good, when its price rises, what happens to quantity demanded?',
+        opts: ['It falls sharply', 'It rises (exception to Law of Demand)', 'It remains constant'],
+        ans: 1,
+        exp: 'Giffen goods are special inferior staples where a strong negative income effect outweighs the substitution effect.'
+      }
+    ],
     tip: 'Define demand with "ability and willingness to pay", write the market demand function, and explain Giffen & Veblen exceptions.'
   },
   {
-    id: 'm1_4b', mod: 1, imp: false, marks: '3M / Full Portion',
+    id: 'm1_4b', epCode: '1.4b', mod: 1, imp: false, marks: '3M / Full Portion',
     title: '1.4b Movement Along Demand Curve vs Shift of Demand Curve',
     sub: 'Extension/contraction due to own price vs increase/decrease shift due to determinants',
+    recap: 'Changing the ticket price slides you along the same track (Movement); a sudden salary hike or viral trend jumps the whole track sideways (Shift).',
     theory: 'A movement along a given demand curve occurs solely when the commodity’s own price changes (ceteris paribus), whereas a shift of the entire demand curve occurs when any non-price determinant (income, related goods, tastes, expectations) changes.',
     eq: [
       'Movement: Price ↓ ⇒ Extension (downward along D); Price ↑ ⇒ Contraction (upward along D)',
@@ -1005,12 +1500,21 @@ const DATA = [
       'Increase in Demand (Rightward shift): Higher income (normal good), higher substitute price, lower complement price, favourable taste.',
       'Decrease in Demand (Leftward shift): Lower income (normal good), lower substitute price, higher complement price, unfavourable taste.'
     ],
+    quiz: [
+      {
+        q: 'If the price of coffee rises, what happens to the demand curve for tea (a substitute)?',
+        opts: ['Movement downward along tea curve', 'Rightward shift of tea demand curve', 'Leftward shift of tea demand curve'],
+        ans: 1,
+        exp: 'A rise in a substitute’s price increases demand for tea at every price, shifting tea’s demand curve rightward.'
+      }
+    ],
     tip: 'Keep "change in quantity demanded" (price movement) distinct from "change in demand" (curve shift).'
   },
   {
-    id: 'm1_5', mod: 1, imp: true, marks: '3M / 5M / Num',
+    id: 'm1_5', epCode: '1.5', mod: 1, imp: true, marks: '3M / 5M / Num',
     title: '1.5 Elasticity of Demand: Price, Income, Cross, Degrees & Applications',
     sub: 'Ep, Ey, Exy formulas, 5 degrees of price elasticity, solved numericals & managerial uses',
+    recap: 'Elasticity measures how stretchy buyers’ reactions are—like a rubber band for luxury items (>1) versus a stiff steel cable for life-saving medicine (<1).',
     theory: 'Elasticity of demand measures the degree of responsiveness of quantity demanded to a change in price, consumer income, or price of related goods.',
     eq: [
       'Price Elasticity: E_p = (% ΔQ_d) / (% ΔP) = (ΔQ / ΔP) × (P / Q)',
@@ -1026,19 +1530,28 @@ const DATA = [
     pts: [
       '5 Applications of Elasticity: (1) Sales forecasting, (2) Shifting of tax burden (inelastic goods bear higher tax), (3) International trade & devaluation, (4) Price discrimination (student vs adult movie tickets), (5) Output decisions.'
     ],
+    quiz: [
+      {
+        q: 'If Cross Elasticity of Demand (Exy) between two goods is negative (Exy < 0), the goods are:',
+        opts: ['Substitutes', 'Complements', 'Unrelated'],
+        ans: 1,
+        exp: 'Complementary goods (like car and petrol) move in opposite directions: price rise in Y reduces demand for X.'
+      }
+    ],
     tip: 'Remember signs: Exy > 0 means substitutes, Exy < 0 means complements, Ey < 0 means inferior goods.'
   },
   {
-    id: 'm1_6', mod: 1, imp: true, marks: '3M / 5M / Num',
+    id: 'm1_6', epCode: '1.6', mod: 1, imp: true, marks: '3M / 5M / Num',
     title: '1.6 Supply, Law of Supply & Market Equilibrium Analysis',
     sub: 'Supply function, exceptions, equilibrium price, excess demand/supply & shifts',
+    recap: 'Market equilibrium is the tug-of-war truce where buyers’ demand equals sellers’ supply—too high a price leaves unsold surplus, too low sparks queues.',
     theory: 'Supply is the quantity of a commodity sellers are willing to offer for sale at a specific price over a given period. Law of Supply states a direct positive relationship between price and quantity supplied, ceteris paribus. Market equilibrium occurs where Qd = Qs.',
     eq: [
       'Individual Supply: S_x = f(P_x, P_o, P_f, S_t, T, G)',
       'Market Supply: S_x = f(P_x, P_o, P_f, S_t, T, G, N, F, M)',
       'Equilibrium Condition: Q_d = Q_s'
     ],
-    diag: { svg: SVGS.eqm, cap: 'Equilibrium E(Pe, Qe) at D = S; P > Pe causes Surplus (price falls); P < Pe causes Shortage (price rises).' },
+    diag: { whatIfKey: 'eqm', svg: SVGS.eqm, cap: 'Equilibrium E(Pe, Qe) at D = S; P > Pe causes Surplus (price falls); P < Pe causes Shortage (price rises).' },
     nums: [
       '<strong>Solved Equilibrium Problem:</strong> D = 60 - 2P and S = 30 + 4P. At equilibrium: 60 - 2P = 30 + 4P ⇒ 6P = 30 ⇒ Pe = ₹5, Qe = 50 units. At P = ₹6: D = 48, S = 54 ⇒ Excess Supply = 54 - 48 = 6 units.'
     ],
@@ -1046,12 +1559,21 @@ const DATA = [
       'Exceptions to Law of Supply: Expected future price fall, stock clearance sales, out-of-fashion fear, and perishable goods.',
       'Shift Effects: Increase in Demand ⇒ Pe ↑, Qe ↑; Decrease in Supply ⇒ Pe ↑, Qe ↓; Equal increase in D & S ⇒ Pe unchanged, Qe ↑.'
     ],
+    quiz: [
+      {
+        q: 'Given D = 100 - 3P and S = 20 + 5P, what is the equilibrium price Pe?',
+        opts: ['₹8', '₹10', '₹12'],
+        ans: 1,
+        exp: 'Set 100 - 3P = 20 + 5P ⇒ 8P = 80 ⇒ Pe = ₹10.'
+      }
+    ],
     tip: 'Show both algebraic solution (Qd = Qs) and excess supply/demand adjustments clearly.'
   },
   {
-    id: 'm1_7', mod: 1, imp: true, marks: '5M / Essay',
+    id: 'm1_7', epCode: '1.7', mod: 1, imp: true, marks: '5M / Essay',
     title: '1.7 Production Function, Law of Variable Proportions & Economies of Scale',
     sub: 'Short-run 3 stages (TP, AP, MP), Returns to Scale & Internal/External Economies',
+    recap: 'Adding cooks to one small kitchen speeds up orders at first (Stage I), hits sweet-spot output (Stage II), and then causes collisions and dropped plates (Stage III).',
     theory: 'A production function O = f(L, K, N, T) expresses the technological relationship between inputs and maximum output. In the short run (one variable input, fixed capital), output follows the Law of Variable Proportions across 3 stages. In the long run (all inputs variable), output follows Returns to Scale.',
     eq: [
       'General Production Function: O = f(L, K, N, T)',
@@ -1063,12 +1585,21 @@ const DATA = [
       'Long-Run Returns to Scale: Increasing Returns (output grows more than input proportion), Constant Returns (same proportion), Decreasing Returns (less than input proportion).',
       'Economies of Scale: Internal Economies (technical, managerial, marketing, financial, risk-bearing inside the firm) vs External Economies (localization, skilled labour pool, shared infrastructure across industry).'
     ],
+    quiz: [
+      {
+        q: 'In which stage of the Law of Variable Proportions does a rational producer operate?',
+        opts: ['Stage I (Increasing Returns)', 'Stage II (Diminishing Returns)', 'Stage III (Negative Returns)'],
+        ans: 1,
+        exp: 'In Stage II, both AP and MP are positive and TP reaches maximum when MP = 0.'
+      }
+    ],
     tip: 'Draw TP, AP, and MP curves across Stages I, II, and III, and highlight why a rational producer operates in Stage II.'
   },
   {
-    id: 'm1_8', mod: 1, imp: true, marks: '3M / 5M / Num',
+    id: 'm1_8', epCode: '1.8', mod: 1, imp: true, marks: '3M / 5M / Num',
     title: '1.8 Cobb-Douglas Production Function',
     sub: 'Equation Q = A·L^α·K^β, parameter interpretation, returns to scale & solved problems',
+    recap: 'Cobb-Douglas is the factory output recipe: mix Labour (L^α), Machines (K^β), and Tech Multiplier (A)—add α + β to check if scaling up pays off.',
     theory: 'Developed by C.W. Cobb and P.H. Douglas, this empirical production function models output Q as a function of Labour (L), Capital (K), and Total Factor Productivity (A).',
     eq: [
       'General Form: Q = A · L^α · K^β',
@@ -1083,14 +1614,23 @@ const DATA = [
       'A = Total Factor Productivity (technology/efficiency); α = output elasticity of labour; β = output elasticity of capital.',
       'Linearly homogeneous of degree (α + β); widely used in econometric regression studies.'
     ],
+    quiz: [
+      {
+        q: 'In Q = 5 L^0.7 K^0.5, what type of Returns to Scale does the function exhibit?',
+        opts: ['Constant Returns to Scale', 'Increasing Returns to Scale', 'Decreasing Returns to Scale'],
+        ans: 1,
+        exp: 'α + β = 0.7 + 0.5 = 1.2 > 1, which indicates Increasing Returns to Scale.'
+      }
+    ],
     tip: 'Always state the meaning of A, L, K, α, β and the α + β returns-to-scale rule before solving numericals.'
   },
 
   /* ===================== MODULE 2 ===================== */
   {
-    id: 'm2_1', mod: 2, imp: true, marks: '3M / 5M',
+    id: 'm2_1', epCode: '2.1', mod: 2, imp: true, marks: '3M / 5M',
     title: '2.1 Cost Concepts: Private, Social, Explicit, Implicit, Sunk & Opportunity Cost',
     sub: 'Definitions, formulas and real-world/business examples of all 6 cost types',
+    recap: 'True economic cost counts both cash bills you pay (Explicit) and hidden trade-offs you give up (Implicit & Opportunity), plus smoke borne by neighbors (Social).',
     theory: 'Cost of production includes all expenditures necessary to obtain factors of production (land, labour, capital, organisation). Managerial decisions distinguish cash outlays from implicit, sunk, opportunity, and external social costs.',
     eq: [
       'Economic Cost = Explicit Cost (Accounting Cost) + Implicit Cost',
@@ -1104,12 +1644,21 @@ const DATA = [
       'Sunk Cost: Past expenditure already incurred that cannot be recovered (e.g., ₹10 lakh spent on a failed prototype).',
       'Opportunity Cost: Value of the next best alternative forgone when making a choice (e.g., ₹50,000 forgone rent when using own land for a factory).'
     ],
+    quiz: [
+      {
+        q: 'An entrepreneur uses their own building without paying cash rent. What type of cost is the forgone rent?',
+        opts: ['Explicit Cost', 'Implicit Cost', 'Sunk Cost'],
+        ans: 1,
+        exp: 'Implicit cost is the imputed value of self-owned resources used in production without direct cash outlay.'
+      }
+    ],
     tip: 'For 3M questions on Social Cost or Opportunity Cost, state the formula/definition and give one concrete business example.'
   },
   {
-    id: 'm2_1b', mod: 2, imp: false, marks: '3M / Full Portion',
+    id: 'm2_1b', epCode: '2.1b', mod: 2, imp: false, marks: '3M / Full Portion',
     title: '2.1b Additional Cost Classifications: Direct vs Indirect, Incremental & Historical vs Replacement',
     sub: 'Traceable vs overhead costs, decision incremental cost & replacement vs book cost',
+    recap: 'Direct costs stick right onto a single product (like phone screen glass), while indirect overheads (factory security) get shared across the whole plant.',
     theory: 'Beyond fixed and variable costs, engineering and managerial accounting classify costs by traceability to a cost object, decision impact, and valuation timing.',
     eq: [
       'Total Cost = Direct Cost + Indirect Cost (Overheads)',
@@ -1120,12 +1669,21 @@ const DATA = [
       'Incremental Cost: Total change in cost resulting from a business decision (expansion, outsourcing, or special order).',
       'Historical vs Replacement Cost: Historical cost is original purchase price; replacement cost is current market cost to replace the asset.'
     ],
+    quiz: [
+      {
+        q: 'Which cost measures the total change in cost resulting from a specific managerial decision like adding a night shift?',
+        opts: ['Sunk Cost', 'Incremental Cost', 'Historical Cost'],
+        ans: 1,
+        exp: 'Incremental cost captures ΔTC caused by a specific business decision.'
+      }
+    ],
     tip: 'Completes the full cost-concepts portion of Module 2 for Section 1 comprehensive study.'
   },
   {
-    id: 'm2_2', mod: 2, imp: true, marks: '3M / 5M / Num',
+    id: 'm2_2', epCode: '2.2', mod: 2, imp: true, marks: '3M / 5M / Num',
     title: '2.2 Short-Run Cost Curves (TFC, TVC, TC, AFC, AVC, AC, MC)',
     sub: 'Cost curves, MC–AC relationship & cubic cost differentiation problem',
+    recap: 'MC acts like your latest exam score pulling your semester GPA (AC)—when MC is below AC it pulls AC down, and when MC rises above AC it pulls AC up.',
     theory: 'In the short run, fixed factors (plant, machinery) create TFC while variable factors (labour, raw materials) create TVC. Average and marginal cost curves (AVC, AC, MC) are U-shaped due to the Law of Variable Proportions.',
     eq: [
       'TC = TFC + TVC',
@@ -1140,12 +1698,21 @@ const DATA = [
       'MC–AC Relationship: When MC < AC, AC falls; when MC > AC, AC rises; when MC = AC, AC is at its minimum.',
       'At Q = 0, TVC = 0 and TC = TFC (so TC curve starts from TFC on the Y-axis and runs parallel to S-shaped TVC).'
     ],
+    quiz: [
+      {
+        q: 'When Average Cost (AC) is at its minimum point, what is the relation between MC and AC?',
+        opts: ['MC > AC', 'MC < AC', 'MC = AC'],
+        ans: 2,
+        exp: 'MC always intersects AC from below at AC’s minimum point, where MC = AC.'
+      }
+    ],
     tip: 'Memorize MC = d(TC)/dQ for polynomial cost functions—it appears frequently in KTU exams.'
   },
   {
-    id: 'm2_3', mod: 2, imp: true, marks: '3M / 5M',
+    id: 'm2_3', epCode: '2.3', mod: 2, imp: true, marks: '3M / 5M',
     title: '2.3 Long-Run Average Cost Curve (LAC — Envelope / Planning Curve)',
     sub: 'Derivation from SAC curves, flatter U-shape & economies/diseconomies of scale',
+    recap: 'LAC is a founder’s blueprint envelope wrapping around small, medium, and mega factory options so you always pick the lowest-cost plant size.',
     theory: 'In the long run, all factors including plant size are variable. The Long-Run Average Cost (LAC) curve is derived as an envelope curve tangent to a series of Short-Run Average Cost (SAC) curves, representing the minimum possible unit cost for every output level.',
     eq: [
       'LAC = LTC / Q   (Envelope / Planning Curve tangent to SAC_1, SAC_2, SAC_3...)'
@@ -1155,12 +1722,21 @@ const DATA = [
       'Called the "Planning Curve" because a firm uses LAC to choose optimal plant scale before investing.',
       'Flatter U-shape: Falls initially due to Economies of Scale, hits minimum at optimum output, and rises later due to Diseconomies of Scale (coordination/management bottlenecks).'
     ],
+    quiz: [
+      {
+        q: 'Why is the Long-Run Average Cost (LAC) curve called an "Envelope Curve"?',
+        opts: ['It is always horizontal', 'It wraps around and is tangent to all SAC curves from below', 'It ignores economies of scale'],
+        ans: 1,
+        exp: 'LAC encloses a family of SAC curves, touching each at one tangency point without intersecting them.'
+      }
+    ],
     tip: 'Draw 4–5 SAC curves inside a smooth, flatter U-shaped LAC curve and explain why it is called an envelope/planning curve.'
   },
   {
-    id: 'm2_4', mod: 2, imp: true, marks: '5M / 8M / Num',
+    id: 'm2_4', epCode: '2.4', mod: 2, imp: true, marks: '5M / 8M / Num',
     title: '2.4 Revenue Concepts & Break-Even Analysis (CVP / BEP / P-V Ratio / MOS)',
     sub: 'TR, AR, MR, BEP in units & rupees, P/V ratio, Margin of Safety & solved numericals',
+    recap: 'BEP is the exact cup of coffee where your shop’s daily profit finally pays off the morning’s fixed rent—every cup sold after that is pure profit.',
     theory: 'Revenue is sales receipts (TR = P × Q). Break-Even Analysis (Cost-Volume-Profit) finds the output/sales level where TR = TC (zero profit, zero loss). Below BEP is the loss zone; above BEP is the profit zone.',
     eq: [
       'TR = P × Q   |   AR = TR / Q = P   |   MR = TR_Q - TR_(Q-1)',
@@ -1168,7 +1744,7 @@ const DATA = [
       'P/V Ratio = (Contribution / Sales) = (S - V) / S   |   BEP (₹) = Fixed Cost / (P/V Ratio)',
       'Margin of Safety (MOS) = Actual Sales - Break-Even Sales'
     ],
-    diag: { svg: SVGS.bep, cap: 'BEP occurs at intersection of upward TR line and TC line (which starts at horizontal TFC).' },
+    diag: { whatIfKey: 'bep', svg: SVGS.bep, cap: 'BEP occurs at intersection of upward TR line and TC line (which starts at horizontal TFC).' },
     nums: [
       '<strong>Solved 1 (Candle Firm):</strong> Rent ₹3,000 + Interest ₹3,000 ⇒ FC = ₹6,000; P = ₹5, VC = ₹2 ⇒ Contribution = ₹3.<br>• (a) BEP (units) = 6000 / 3 = 2,000 candles.<br>• (b) Profit at 5,000 candles = (3 × 5000) - 6000 = ₹9,000.<br>• (c) Units for ₹15,000 profit = (6000 + 15000) / 3 = 7,000 units.<br>• (d) MOS at 5,000 units = 5000 - 2000 = 3,000 units (60%).<br>• (e) P/V Ratio = 3/5 = 60%; BEP (₹) = 6000 / 0.6 = ₹10,000.<br>• (f) Price for BEP = 1,500 units: 6000 / (SP - 2) = 1500 ⇒ SP = ₹6.',
       '<strong>Solved 2 (Model Paper):</strong> P = ₹10, AVC = ₹6, Rent = ₹10,000, Interest = ₹6,000 ⇒ FC = ₹16,000. BEP = 16,000 / (10 - 6) = 4,000 units.'
@@ -1177,12 +1753,21 @@ const DATA = [
       'Uses: Fixing selling price, target profit volume planning, inter-firm comparison, and product-mix decisions.',
       'Limitations: Assumes constant selling price, linear VC, unchanging FC, full sales of output, and neat fixed/variable cost split.'
     ],
+    quiz: [
+      {
+        q: 'If Fixed Cost = ₹12,000, Selling Price = ₹10, and Variable Cost = ₹4, what is BEP in units?',
+        opts: ['1,200 units', '2,000 units', '3,000 units'],
+        ans: 1,
+        exp: 'Contribution = 10 - 4 = ₹6; BEP = 12,000 / 6 = 2,000 units.'
+      }
+    ],
     tip: 'Always add all fixed items (rent + interest + fixed salaries) to get total FC before dividing by (P - V).'
   },
   {
-    id: 'm2_5', mod: 2, imp: true, marks: '5M / 8M',
+    id: 'm2_5', epCode: '2.5', mod: 2, imp: true, marks: '5M / 8M',
     title: '2.5 Market Structures: Perfect Competition, Monopoly & Monopolistic Competition',
     sub: 'Features, AR/MR shapes, equilibrium conditions (MC = MR) & profit cases',
+    recap: 'Markets span from street vegetable stalls (Perfect Competition, price takers) to a lone utility giant (Monopoly) and branded cafés fighting with ads (Monopolistic).',
     theory: 'Markets differ by number of sellers, product differentiation, and entry barriers. Across all markets, a firm maximizes profit where MC = MR and MC cuts MR from below.',
     eq: [
       'Profit-Maximization Condition: MC = MR  (with MC rising at intersection)',
@@ -1204,12 +1789,21 @@ const DATA = [
       'Monopoly Forms (N-L-F-I-S-P): Natural, Legal, Factor, Innovation/Patent, State, and Private monopolies; supports price discrimination.',
       'Monopolistic Competition (Chamberlin): Combines monopoly + competition; heavy selling/advertising costs; excess capacity in long run.'
     ],
+    quiz: [
+      {
+        q: 'Under Perfect Competition, what is the shape of a firm’s demand (AR = MR) curve?',
+        opts: ['Downward sloping', 'Horizontal (perfectly elastic)', 'Kinked'],
+        ans: 1,
+        exp: 'A perfectly competitive firm is a price taker, so P = AR = MR is a horizontal straight line.'
+      }
+    ],
     tip: 'If asked for supernormal profit under monopolistic competition (5M), draw downward AR & MR, find Q where MC = MR, and shade the rectangle (AR - AC) × Q.'
   },
   {
-    id: 'm2_6', mod: 2, imp: true, marks: '3M / 5M',
+    id: 'm2_6', epCode: '2.6', mod: 2, imp: true, marks: '3M / 5M',
     title: '2.6 Oligopoly & Sweezy’s Kinked Demand Curve Model',
     sub: 'Oligopoly features, price rigidity, MR discontinuity & cartels/price leadership',
+    recap: 'In telecom or airlines, rivals instantly match your price cut (no gain!) but ignore your price hike (you lose customers!)—so prices stay frozen at the kink.',
     theory: 'Oligopoly is dominated by a few large interdependent firms (e.g., telecom, cement, airlines, automobiles). Paul Sweezy’s Kinked Demand Model explains why oligopoly prices stay sticky even when costs fluctuate.',
     eq: [
       'Above Kink (Price Hike): Rivals ignore hike ⇒ Demand is Elastic (firm loses share)',
@@ -1221,14 +1815,23 @@ const DATA = [
       'Oligopoly Features: Few dominant sellers (2–7), mutual interdependence, indeterminate demand curve, heavy selling/promotional costs, and high entry barriers.',
       'Oligopoly Behaviours: Collusive oligopoly, Formal Cartels (OPEC, De Beers, Cement cartel), and Price Leadership (Dominant: Jio; Barometric: HUL; Aggressive: Walmart/Amazon).'
     ],
+    quiz: [
+      {
+        q: 'In Sweezy’s Kinked Demand Curve model, why does price remain rigid even when MC shifts slightly?',
+        opts: ['MC is horizontal', 'MC still passes through the discontinuous vertical gap in MR', 'Demand is perfectly inelastic everywhere'],
+        ans: 1,
+        exp: 'Because MR has a vertical discontinuity gap below the kink, moderate shifts in MC keep MC = MR at the same output Q0 and price P0.'
+      }
+    ],
     tip: 'State both asymmetric rival reactions (ignore price hikes, match price cuts) and show the MR gap in the diagram.'
   },
 
   /* ===================== MODULE 3 ===================== */
   {
-    id: 'm3_1', mod: 3, imp: true, marks: '3M / 5M / Num',
+    id: 'm3_1', epCode: '3.1', mod: 3, imp: true, marks: '3M / 5M / Num',
     title: '3.1 National Income Concepts & Aggregates (GDP, GNP, NDP, NNP, PI, PDI, PCI)',
     sub: 'Factor vs transfer income, final vs intermediate goods, aggregates & GDP_MP → NNP_FC',
+    recap: 'Converting GDP_MP to NNP_FC is like finding a country’s true net salary: subtract wear-and-tear (-Dep) and indirect taxes (-NIT), then add net income from abroad (+NFIA).',
     theory: 'National Income (NNP_FC) is the total money value of all final goods and services produced by normal residents of a country in a year. Only factor incomes (rent, wages, interest, profit) are included; transfer payments and intermediate goods are excluded.',
     eq: [
       'GNP_MP = GDP_MP + NFIA   |   NDP_MP = GDP_MP - Depreciation',
@@ -1246,12 +1849,21 @@ const DATA = [
       'Stock (measured at a point in time: wealth, tank water, RBI forex reserves) vs Flow (measured over a period: income, savings, monthly production).',
       'Nominal NI (current prices, includes inflation) vs Real NI (constant base-year prices, shows true output growth).'
     ],
+    quiz: [
+      {
+        q: 'To convert GDP at Market Price (GDP_MP) into National Income (NNP_FC), which adjustment is correct?',
+        opts: ['- Depreciation - NIT + NFIA', '+ Depreciation + NIT - NFIA', '- Depreciation + NIT - NFIA'],
+        ans: 0,
+        exp: 'Gross → Net (-Dep), Domestic → National (+NFIA), Market Price → Factor Cost (-NIT).'
+      }
+    ],
     tip: 'Memorize the 3 adjustments from GDP_MP to NNP_FC: minus Depreciation, minus Net Indirect Tax, plus NFIA.'
   },
   {
-    id: 'm3_2', mod: 3, imp: true, marks: '5M / 8M / Num',
+    id: 'm3_2', epCode: '3.2', mod: 3, imp: true, marks: '5M / 8M / Num',
     title: '3.2 National Income Estimation Methods, Exclusions & Difficulties',
     sub: 'Output (Value-Added), Expenditure & Income methods + conceptual/statistical hurdles',
+    recap: 'You can audit an economy’s total value in three identical ways: sum factory Value Added, sum total Spending (C+I+G+X-M), or sum everyone’s Factor Earnings.',
     theory: 'National income can be measured identically from three angles: what is produced (Output/Value Added), where money is spent (Expenditure), or who earned factor rewards (Income).',
     eq: [
       '1. Output / Value-Added Method: GVA_MP = GVO_MP - Intermediate Consumption',
@@ -1266,12 +1878,21 @@ const DATA = [
       'Conceptual Difficulties: Unpaid household services, dual-use goods (milk for home vs hotel), and valuing free public services.',
       'Practical/Statistical Difficulties: Non-monetized barter sector, production for self-consumption, lack of occupational specialization, farmer illiteracy, and incomplete records.'
     ],
+    quiz: [
+      {
+        q: 'Which of the following IS included in National Income?',
+        opts: ['Old-age pension transfer', 'Sale of a second-hand car', 'Broker’s commission on selling a used car'],
+        ans: 2,
+        exp: 'The used car itself was counted when new, but the broker’s current service commission is newly generated factor income.'
+      }
+    ],
     tip: 'If NFIA is negative (e.g., -500), subtract it carefully when moving from NDP to NNP.'
   },
   {
-    id: 'm3_2b', mod: 3, imp: false, marks: '3M / Full Portion',
+    id: 'm3_2b', epCode: '3.2b', mod: 3, imp: false, marks: '3M / Full Portion',
     title: '3.2b Circular Flow of Income (Two-Sector Model) & Double Counting Avoidance',
     sub: 'Household–Firm real & money flows, leakages/injections & Value-Added solution',
+    recap: 'Rupees circulate in a closed loop: firms pay households wages/rent/profit, and households spend those exact rupees back on firms’ goods.',
     theory: 'In a simple two-sector economy (households and firms without government or foreign trade), households supply factor services (land, labour, capital, enterprise) to firms for factor income, and spend that income on goods and services produced by firms.',
     eq: [
       'Circular Identity: Factor Income Earned = Consumer Expenditure = Value of Output',
@@ -1282,12 +1903,21 @@ const DATA = [
       'Money Flow: Flow of factor payments (wages, rent, interest, profit) from firms to households and consumption expenditure back to firms.',
       'Avoiding Double Counting: Either count only the final good’s value or sum value added at each production stage (farmer → miller → baker).'
     ],
+    quiz: [
+      {
+        q: 'In the two-sector circular flow model, what represents the "Real Flow"?',
+        opts: ['Wages and rent paid by firms', 'Factor services from households and goods from firms', 'Bank loans and taxes'],
+        ans: 1,
+        exp: 'Real flow tracks physical factor services and physical goods/services moving between households and firms.'
+      }
+    ],
     tip: 'Covers the circular flow and double-counting concepts included in full Module 3 national income notes.'
   },
   {
-    id: 'm3_3', mod: 3, imp: true, marks: '3M / 5M / Essay',
+    id: 'm3_3', epCode: '3.3', mod: 3, imp: true, marks: '3M / 5M / Essay',
     title: '3.3 Inflation: Types, Causes & Effects on Production, Investment & Distribution',
     sub: 'Demand-pull, cost-push, speed types (creeping to hyperinflation) & socio-economic impact',
+    recap: 'Inflation is too much money chasing too few goods—eroding your ₹100 note’s buying power, squeezing pensioners, while quietly helping borrowers repay cheaper rupees.',
     theory: 'Inflation is a sustained, general rise in the price level of goods and services over time, reducing the purchasing power of money.',
     eq: [
       'Inflation Rate (%) = [ (Price Index_1 - Price Index_0) / Price Index_0 ] × 100',
@@ -1299,12 +1929,21 @@ const DATA = [
       'Effects on Production & Investment: Mild creeping inflation stimulates profit and investment; high/galloping inflation distorts price signals, erodes savings, discourages long-term investment, and triggers hoarding.',
       'Effects on Distribution & Debtors: Hurts fixed-income workers, pensioners, and creditors; benefits debtors (repay in cheaper money), entrepreneurs, and equity holders.'
     ],
+    quiz: [
+      {
+        q: 'During unexpected high inflation, who typically gains?',
+        opts: ['Fixed-income pensioners', 'Creditors (lenders)', 'Debtors (borrowers)'],
+        ans: 2,
+        exp: 'Debtors repay loans in rupees that have lower real purchasing power than when borrowed.'
+      }
+    ],
     tip: 'For 5M questions on how inflation affects investment and production, contrast mild creeping inflation with high/galloping inflation.'
   },
   {
-    id: 'm3_4', mod: 3, imp: true, marks: '3M / 5M / Essay',
+    id: 'm3_4', epCode: '3.4', mod: 3, imp: true, marks: '3M / 5M / Essay',
     title: '3.4 Measures to Control Inflation: Monetary Policy, Fiscal Policy, Repo & Reverse Repo',
     sub: 'RBI instruments (Bank rate, CRR, OMO, Repo, Reverse Repo) & Govt Fiscal tools',
+    recap: 'To cool down an overheating economy, the RBI hikes Repo/Reverse Repo & CRR to drain excess cash, while the Government raises taxes and trims spending.',
     theory: 'Inflation is controlled by contracting excess money supply and aggregate demand through Central Bank Monetary Policy (RBI), Government Fiscal Policy, and direct administrative controls.',
     eq: [
       'Anti-Inflation Monetary Stance: Bank Rate ↑, Repo Rate ↑, Reverse Repo ↑, CRR ↑, Sell OMO Bonds ⇒ Money Supply ↓',
@@ -1324,14 +1963,23 @@ const DATA = [
       'Memory Trick: Repo = RBI gives money (pushes liquidity); Reverse Repo = RBI takes money (absorbs liquidity).',
       'Other Direct Measures: Increasing essential production, wage freeze, statutory price controls, and public rationing.'
     ],
+    quiz: [
+      {
+        q: 'To control high inflation, what does the RBI do via Open Market Operations (OMO)?',
+        opts: ['Buys government securities from the market', 'Sells government securities to absorb excess liquidity', 'Lowers CRR to zero'],
+        ans: 1,
+        exp: 'Selling government securities withdraws excess cash from banks and the public, curbing demand.'
+      }
+    ],
     tip: 'Clearly distinguish Bank Rate (long-term, no collateral) from Repo Rate (short-term, against govt securities).'
   },
 
   /* ===================== MODULE 4 ===================== */
   {
-    id: 'm4_1', mod: 4, imp: true, marks: '3M / 5M',
+    id: 'm4_1', epCode: '4.1', mod: 4, imp: true, marks: '3M / 5M',
     title: '4.1 Value Analysis (VA) vs Value Engineering (VE) & 4 Types of Value',
     sub: 'Cost, Use, Exchange & Esteem value + VA vs VE comparison, aims, merits & applications',
+    recap: 'Value Engineering designs waste out BEFORE a product is built (proactive), while Value Analysis trims fat from an EXISTING product (corrective).',
     theory: 'Value Analysis (VA) is a corrective technique applied to existing products to cut unnecessary costs without sacrificing quality or function. Value Engineering (VE) is a proactive technique applied at the design/planning stage to prevent unnecessary costs from the beginning.',
     eq: [
       'Value = Function / Cost',
@@ -1352,12 +2000,21 @@ const DATA = [
       'Aims & Advantages of VE: Simplify design, use economical/better materials, boost function-to-cost ratio, cut waste and maintenance, and raise customer satisfaction.',
       'Application Areas: Manufacturing, construction, automobile & aerospace, public infrastructure (roads, bridges, metros), and general engineering.'
     ],
+    quiz: [
+      {
+        q: 'Which technique is applied proactively at the product design stage before manufacturing begins?',
+        opts: ['Value Analysis (VA)', 'Value Engineering (VE)', 'Sunk Cost Audit'],
+        ans: 1,
+        exp: 'Value Engineering is preventive at the design stage, whereas Value Analysis is corrective on existing products.'
+      }
+    ],
     tip: 'Define Esteem Value (3M) with a crisp example, and use a comparison table if asked to differentiate VA and VE.'
   },
   {
-    id: 'm4_2', mod: 4, imp: true, marks: '5M / 8M',
+    id: 'm4_2', epCode: '4.2', mod: 4, imp: true, marks: '5M / 8M',
     title: '4.2 Value Engineering Procedure (Job Plan Phases)',
     sub: 'Step-by-step phases: Information, Function Analysis (Verb + Noun), Creative, Evaluation & Development',
+    recap: 'The VE Job Plan strips every part down to a two-word "Verb + Noun" job (e.g., "support weight"), brainstorms cheaper ways to do it, and builds the winner.',
     theory: 'The Value Engineering Job Plan is a structured multi-phase procedure used by multidisciplinary teams to identify essential functions, eliminate unnecessary costs, and implement superior design alternatives.',
     eq: [
       'Job Plan Sequence: Information → Function Analysis (Verb + Noun) → Creative → Evaluation → Development & Implementation'
@@ -1369,12 +2026,21 @@ const DATA = [
       '4. Evaluation Phase: Screen and rank alternatives against cost, safety, reliability, strength, and ease of implementation.',
       '5. Development & Implementation Phase: Prepare detailed technical drawings, cost estimates, and execution plans for the chosen design.'
     ],
+    quiz: [
+      {
+        q: 'In the Function Analysis phase of Value Engineering, how must every function be expressed?',
+        opts: ['Adjective + Noun', 'Two words: Verb + Noun', 'Full paragraph'],
+        ans: 1,
+        exp: 'Functions are standardized into a two-word Verb + Noun pair (e.g., "conduct current", "support weight").'
+      }
+    ],
     tip: 'Highlight the Verb + Noun rule in Function Analysis and distinguish Basic vs Secondary functions.'
   },
   {
-    id: 'm4_2b', mod: 4, imp: false, marks: '3M / Full Portion',
+    id: 'm4_2b', epCode: '4.2b', mod: 4, imp: false, marks: '3M / Full Portion',
     title: '4.2b Unnecessary Costs & Value Engineering Team / Cost-Worth Analysis',
     sub: 'Causes of unnecessary cost, cost-to-worth ratio & multidisciplinary VE team roles',
+    recap: 'If a screw costs ₹50 to make when its actual functional worth is ₹5 (Value Index = 0.10), your cross-functional VE team targets it first.',
     theory: 'Unnecessary costs arise from lack of information, temporary/emergency expediting, outdated specifications, rigid habits, or over-design. Value engineering evaluates function worth against actual cost across engineering, finance, and operations.',
     eq: [
       'Value Index = Worth of Function / Cost of Function',
@@ -1384,12 +2050,21 @@ const DATA = [
       'Causes of Unnecessary Cost: Lack of time/data during design, "we always did it this way" habit, honest wrong beliefs, and changing customer specs.',
       'Multidisciplinary VE Team: Combines design/process engineers, cost/finance analysts, procurement/manufacturing specialists, and quality/safety leads.'
     ],
+    quiz: [
+      {
+        q: 'If a component’s Worth is ₹20 and its actual Cost is ₹100, what is its Value Index (Worth / Cost)?',
+        opts: ['5.0', '0.20 (Prime target for cost reduction)', '1.0'],
+        ans: 1,
+        exp: 'Value Index = 20 / 100 = 0.20 (< 1), indicating high unnecessary cost.'
+      }
+    ],
     tip: 'Included in full Module 4 coverage under Section 1 alongside the core Job Plan.'
   },
   {
-    id: 'm4_3', mod: 4, imp: true, marks: '3M / 5M',
+    id: 'm4_3', epCode: '4.3', mod: 4, imp: true, marks: '3M / 5M',
     title: '4.3 Capital Budgeting Process & Time Value of Money (TVM)',
     sub: 'Capital budgeting steps, project types & Present Value / Future Value compounding formulas',
+    recap: '₹1,000 in your pocket today beats ₹1,000 three years from now because today’s rupee can be invested to compound and grow.',
     theory: 'Capital budgeting is long-term planning and evaluation of capital expenditures whose returns accrue over future years. Time Value of Money (TVM) states that a rupee today is worth more than a rupee in the future because today’s money can earn interest/returns.',
     eq: [
       'Future Value (Compounding): FV = PV × (1 + r)^n',
@@ -1402,12 +2077,21 @@ const DATA = [
       'Capital Budgeting Process: (1) Origination/generation of ideas, (2) Project evaluation (cash outflow vs inflow), (3) Screening & selection, (4) Project execution, (5) Follow-up/performance review.',
       'Types of Projects: Expansion & diversification, replacement & modernisation, mutually exclusive, independent, and contingent projects.'
     ],
+    quiz: [
+      {
+        q: 'What is the Present Value (PV) of ₹1,210 received after 2 years at a 10% discount rate?',
+        opts: ['₹1,100', '₹1,000', '₹1,210'],
+        ans: 1,
+        exp: 'PV = 1210 / (1.10)^2 = 1210 / 1.21 = ₹1,000.'
+      }
+    ],
     tip: 'Write both FV and PV equations with definitions of r and n for any 3M note on Time Value of Money.'
   },
   {
-    id: 'm4_4', mod: 4, imp: true, marks: '5M / 8M / Num',
+    id: 'm4_4', epCode: '4.4', mod: 4, imp: true, marks: '5M / 8M / Num',
     title: '4.4 Traditional Capital Budgeting: Payback Period (PBP), Post-Payback & ARR',
     sub: 'Non-discounted methods, equal/unequal inflows, salvage value & solved problems',
+    recap: 'Payback Period simply asks "How fast do I get my original money back?" while ARR checks average yearly accounting profit percentage.',
     theory: 'Traditional capital budgeting methods evaluate projects using accounting profits or undiscounted cash flows without adjusting for the time value of money.',
     eq: [
       'Payback Period (Equal CF) = Initial Investment / Annual Cash Inflow',
@@ -1423,12 +2107,21 @@ const DATA = [
       'Payback Decision Rule: Shorter PBP = faster liquidity recovery = lower risk (ignores TVM and post-payback cash flows).',
       'ARR uses accounting profit after depreciation & tax rather than cash flows.'
     ],
+    quiz: [
+      {
+        q: 'A project costs ₹90,000 and yields ₹30,000/year for 5 years. What is its Payback Period?',
+        opts: ['2 years', '3 years', '5 years'],
+        ans: 1,
+        exp: 'Payback Period = 90,000 / 30,000 = 3 years.'
+      }
+    ],
     tip: 'For unequal cash flows in Payback Period, build a cumulative inflow column year-by-year.'
   },
   {
-    id: 'm4_5', mod: 4, imp: true, marks: '5M / 8M / Num',
+    id: 'm4_5', epCode: '4.5', mod: 4, imp: true, marks: '5M / 8M / Num',
     title: '4.5 Discounted Cash Flow Methods: NPV, Benefit-Cost Ratio (PI), IRR & NTV',
     sub: 'Modern DCF formulas, interpolation method for IRR, Net Terminal Value & solved problems',
+    recap: 'NPV translates future cash flows into today’s rupees—if today’s inflows beat today’s cost (NPV > 0, PI > 1, IRR > cost of capital), green-light the project!',
     theory: 'Modern Discounted Cash Flow (DCF) techniques account for the time value of money across a project’s entire economic life to maximize shareholder wealth.',
     eq: [
       'NPV = Σ [ CF_t / (1 + r)^t ] - Initial Investment   [Accept if NPV > 0]',
@@ -1446,19 +2139,364 @@ const DATA = [
       'Equivalence: PI > 1 ⇔ NPV > 0; PI = 1 ⇔ NPV = 0; PI < 1 ⇔ NPV < 0.',
       'NPV vs NTV: NPV discounts each cash flow back to Year 0; NTV compounds inflows forward to Year n and discounts the terminal sum once.'
     ],
+    quiz: [
+      {
+        q: 'At the Internal Rate of Return (IRR), what is the Net Present Value (NPV) of a project?',
+        opts: ['Positive (> 0)', 'Zero (= 0)', 'Negative (< 0)'],
+        ans: 1,
+        exp: 'IRR is defined as the discount rate at which PV of cash inflows equals initial investment (NPV = 0).'
+      }
+    ],
     tip: 'In IRR problems, find one rate with positive NPV (P1 > Q) and one rate with negative NPV (P2 < Q), then apply linear interpolation.'
   }
 ];
 
+/* STATE + GAMIFICATION PERSISTENCE */
 let sec = 'all'; // Section 1 ('all') = full portions (important + full syllabus in each module); Section 2 ('imp') = important topics only
 let mod = 0;
 let openIds = new Set(['m1_1', 'm1_2']);
+let cramMode = false; // Feature #5: 5-Minute Cram Mode
+let campRemainingOnly = false; // Idea #4: Episode Map filter
+let xp = Number(localStorage.getItem('uchut346_xp') || 0);
+let masteredIds = new Set(JSON.parse(localStorage.getItem('uchut346_mastered') || '[]'));
+let solvedQuizKeys = new Set(JSON.parse(localStorage.getItem('uchut346_quiz') || '[]'));
+let quizAnswers = {}; // key -> selected option index
+let graphVariantState = {}; // whatIfKey -> variantKey
+
+/* 10-MINUTE SPRINT TIMER STATE (#5) */
+let sprintSeconds = 600;
+let sprintRunning = false;
+let sprintInterval = null;
+
+/* BOSS BATTLE / BLITZ MODAL STATE */
+let battleMode = 'quiz';
+let battleIndex = 0;
+let battleAnswered = null;
+let flipRevealed = false;
 
 setTimeout(() => {
   const splash = document.getElementById('splashScreen');
   if (splash) splash.classList.add('hide');
 }, 3000);
 
+function saveProgress() {
+  localStorage.setItem('uchut346_xp', String(xp));
+  localStorage.setItem('uchut346_mastered', JSON.stringify([...masteredIds]));
+  localStorage.setItem('uchut346_quiz', JSON.stringify([...solvedQuizKeys]));
+  updateHud();
+}
+
+function getLevelTitle(points) {
+  if (points >= 300) return '🏆 KTU Topper';
+  if (points >= 180) return '🔥 Exam Ready';
+  if (points >= 90) return '⚡ Eco Pro';
+  if (points >= 30) return '📘 Learner';
+  return '🎓 Novice';
+}
+
+function updateHud() {
+  const xpEl = document.getElementById('hudXp');
+  const lvlEl = document.getElementById('hudLvl');
+  const doneEl = document.getElementById('hudDone');
+  if (xpEl) xpEl.textContent = `⚡ ${xp} XP`;
+  if (lvlEl) lvlEl.textContent = getLevelTitle(xp);
+  if (doneEl) doneEl.textContent = `✅ ${masteredIds.size}/${DATA.length} Cleared`;
+}
+
+function toggleMastered(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (masteredIds.has(id)) {
+    masteredIds.delete(id);
+  } else {
+    masteredIds.add(id);
+    xp += 15;
+  }
+  saveProgress();
+  render();
+}
+
+/* IDEA #4: 24-EPISODE CAMPAIGN MAP & NEXT-EPISODE FLOW */
+function setCampaignFilter(remainingOnly) {
+  campRemainingOnly = remainingOnly;
+  renderCampaignMap();
+}
+
+function jumpToEpisode(id) {
+  const target = DATA.find(d => d.id === id);
+  if (!target) return;
+  if (sec === 'imp' && !target.imp) {
+    setSection('all');
+  }
+  if (mod !== 0 && mod !== target.mod) {
+    setMod(0);
+  }
+  openIds.add(id);
+  document.getElementById('qInput').value = '';
+  render();
+  setTimeout(() => {
+    const el = document.getElementById('card_' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+
+function clearAndNextEpisode(currentId, nextId) {
+  if (!masteredIds.has(currentId)) {
+    masteredIds.add(currentId);
+    xp += 15;
+    saveProgress();
+  }
+  openIds.delete(currentId);
+  if (nextId) {
+    const nextTopic = DATA.find(d => d.id === nextId);
+    if (nextTopic) {
+      if (sec === 'imp' && !nextTopic.imp) {
+        sec = 'all';
+        document.getElementById('btnSec1').classList.add('active');
+        document.getElementById('btnSec2').classList.remove('active');
+        updateBanner();
+      }
+      if (mod !== 0 && mod !== nextTopic.mod) {
+        mod = 0;
+        document.querySelectorAll('.m-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.m) === 0));
+      }
+      openIds.add(nextId);
+      render();
+      setTimeout(() => {
+        const el = document.getElementById('card_' + nextId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return;
+    }
+  }
+  render();
+}
+
+function renderCampaignMap() {
+  const box = document.getElementById('campaignBox');
+  if (!box) return;
+  const clearedCount = masteredIds.size;
+  const totalCount = DATA.length;
+  const pct = Math.round((clearedCount / totalCount) * 100);
+
+  const visibleEpisodes = DATA.filter(d => !campRemainingOnly || !masteredIds.has(d.id));
+  const tilesHtml = visibleEpisodes.length
+    ? visibleEpisodes.map((d, i) => {
+        const idx = DATA.findIndex(x => x.id === d.id) + 1;
+        const isCleared = masteredIds.has(d.id);
+        const isOpened = openIds.has(d.id);
+        const cls = `ep-tile ${isCleared ? 'cleared' : (isOpened ? 'opened' : '')}`;
+        return `<button class="${cls}" title="Ep ${idx}: ${d.title}" onclick="jumpToEpisode('${d.id}')">${isCleared ? '✓ ' : (isOpened ? '▶ ' : '')}${d.epCode}</button>`;
+      }).join('')
+    : `<span style="font-size:11px;font-weight:850;color:#15803d;">🎉 All ${totalCount} Episodes Cleared!</span>`;
+
+  box.innerHTML = `
+    <div class="camp-top">
+      <div class="camp-title">
+        <span class="camp-badge">🗺️ 24-EPISODE CAMPAIGN</span>
+        <span>${clearedCount}/${totalCount} Cleared (${pct}%)</span>
+      </div>
+      <div class="camp-controls">
+        <button class="camp-filter-btn ${!campRemainingOnly ? 'active' : ''}" onclick="setCampaignFilter(false)">All (${totalCount})</button>
+        <button class="camp-filter-btn ${campRemainingOnly ? 'active' : ''}" onclick="setCampaignFilter(true)">Remaining (${totalCount - clearedCount})</button>
+      </div>
+    </div>
+    <div class="camp-bar-track">
+      <div class="camp-bar-fill" style="width:${pct}%"></div>
+    </div>
+    <div class="ep-tiles">${tilesHtml}</div>
+  `;
+}
+
+/* FEATURE #1: 1-TAP QUIZ ANSWER HANDLER */
+function answerCardQuiz(topicId, qIdx, optIdx) {
+  const topic = DATA.find(d => d.id === topicId);
+  if (!topic || !topic.quiz || !topic.quiz[qIdx]) return;
+  const key = `${topicId}_${qIdx}`;
+  quizAnswers[key] = optIdx;
+  if (optIdx === topic.quiz[qIdx].ans && !solvedQuizKeys.has(key)) {
+    solvedQuizKeys.add(key);
+    xp += 20;
+    saveProgress();
+  }
+  render();
+}
+
+/* FEATURE #3: INTERACTIVE GRAPH WHAT-IF TOGGLE */
+function setGraphVariant(whatIfKey, variantKey) {
+  graphVariantState[whatIfKey] = variantKey;
+  render();
+}
+
+/* FEATURE #5: 5-MINUTE CRAM MODE & 10-MINUTE SPRINT TIMER */
+function toggleCramMode() {
+  cramMode = !cramMode;
+  const btn = document.getElementById('btnCram');
+  if (btn) {
+    btn.classList.toggle('active-cram', cramMode);
+    btn.textContent = cramMode ? '⚡ 5-Min Cram: ON' : '⚡ 5-Min Cram: OFF';
+  }
+  if (cramMode) {
+    openIds = new Set(DATA.map(d => d.id));
+  }
+  updateBanner();
+  render();
+}
+
+function formatTime(secLeft) {
+  const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+  const s = String(secLeft % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function toggleSprintTimer() {
+  const btn = document.getElementById('btnSprint');
+  if (sprintRunning) {
+    clearInterval(sprintInterval);
+    sprintRunning = false;
+    if (btn) {
+      btn.classList.remove('active-timer');
+      btn.textContent = `⏸️ ${formatTime(sprintSeconds)}`;
+    }
+    return;
+  }
+  if (sprintSeconds <= 0) sprintSeconds = 600;
+  sprintRunning = true;
+  if (btn) {
+    btn.classList.add('active-timer');
+    btn.textContent = `⏱️ ${formatTime(sprintSeconds)}`;
+  }
+  sprintInterval = setInterval(() => {
+    sprintSeconds--;
+    if (sprintSeconds <= 0) {
+      clearInterval(sprintInterval);
+      sprintRunning = false;
+      sprintSeconds = 600;
+      xp += 25;
+      saveProgress();
+      if (btn) {
+        btn.classList.remove('active-timer');
+        btn.textContent = '🎉 +25 XP! Restart';
+      }
+    } else if (btn) {
+      btn.textContent = `⏱️ ${formatTime(sprintSeconds)}`;
+    }
+  }, 1000);
+}
+
+/* BOSS BATTLE / RAPID BLITZ MODAL */
+function getAllQuizzes() {
+  const list = [];
+  DATA.forEach(d => {
+    (d.quiz || []).forEach(q => {
+      list.push({ mod: d.mod, title: d.title, ...q });
+    });
+  });
+  return list;
+}
+
+function getAllFormulas() {
+  const list = [];
+  DATA.forEach(d => {
+    (d.eq || []).forEach(eq => {
+      list.push({ mod: d.mod, title: d.title, eq });
+    });
+  });
+  return list;
+}
+
+function openBattleModal(mode) {
+  battleMode = mode || 'quiz';
+  battleAnswered = null;
+  flipRevealed = false;
+  document.getElementById('battleModal').classList.add('show');
+  renderBattle();
+}
+
+function closeBattleModal() {
+  document.getElementById('battleModal').classList.remove('show');
+}
+
+function switchBattleMode(mode) {
+  battleMode = mode;
+  battleAnswered = null;
+  flipRevealed = false;
+  document.getElementById('tabBattleQuiz').className = mode === 'quiz' ? 'pill-btn mint' : 'pill-btn';
+  document.getElementById('tabBattleFormula').className = mode === 'formula' ? 'pill-btn cyan' : 'pill-btn';
+  renderBattle();
+}
+
+function nextBattleItem() {
+  battleIndex++;
+  battleAnswered = null;
+  flipRevealed = false;
+  renderBattle();
+}
+
+function answerBattleQuiz(idx) {
+  const quizzes = getAllQuizzes();
+  const item = quizzes[battleIndex % quizzes.length];
+  battleAnswered = idx;
+  if (idx === item.ans) {
+    xp += 15;
+    saveProgress();
+  }
+  renderBattle();
+}
+
+function revealBattleFormula() {
+  flipRevealed = true;
+  xp += 5;
+  saveProgress();
+  renderBattle();
+}
+
+function renderBattle() {
+  const body = document.getElementById('battleBody');
+  if (!body) return;
+
+  if (battleMode === 'quiz') {
+    const quizzes = getAllQuizzes();
+    const item = quizzes[battleIndex % quizzes.length];
+    const optsHtml = item.opts.map((opt, idx) => {
+      let cls = 'q-opt';
+      if (battleAnswered !== null) {
+        if (idx === item.ans) cls += ' correct';
+        else if (idx === battleAnswered) cls += ' wrong';
+      }
+      return `<button class="${cls}" onclick="answerBattleQuiz(${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="q-item">
+        <div style="font-size:10px;font-weight:950;color:#475569;margin-bottom:4px;">MODULE ${item.mod} • ${item.title}</div>
+        <div class="q-prompt">${item.q}</div>
+        <div class="q-opts">${optsHtml}</div>
+        ${battleAnswered !== null ? `<div class="q-exp">${battleAnswered === item.ans ? '🎉 +15 XP! ' : '💡 '} ${item.exp}</div>` : ''}
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn yellow" onclick="nextBattleItem()">Next Question ➡️</button>
+      </div>
+    `;
+  } else {
+    const formulas = getAllFormulas();
+    const item = formulas[battleIndex % formulas.length];
+    body.innerHTML = `
+      <div class="flip-card">
+        <div style="font-size:10px;font-weight:950;color:#475569;margin-bottom:4px;">MODULE ${item.mod} • FORMULA RECALL</div>
+        <div style="font-size:13px;font-weight:950;">Recall the key equation(s) for:<br><span style="color:#0369a1;">${item.title}</span></div>
+        ${flipRevealed
+          ? `<div class="flip-answer"><div class="eq-item" style="margin-top:0;">${item.eq}</div><div style="margin-top:5px;font-size:11px;">⚡ +5 XP earned!</div></div>`
+          : `<button class="pill-btn mint" style="margin-top:10px;width:100%;" onclick="revealBattleFormula()">👁️ Reveal Formula (+5 XP)</button>`
+        }
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn cyan" onclick="nextBattleItem()">Next Formula ➡️</button>
+      </div>
+    `;
+  }
+}
+
+/* MAIL MODAL */
 function openReqModal(defaultType) {
   if (defaultType) {
     document.getElementById('reqType').value = defaultType;
@@ -1525,8 +2563,12 @@ function fallbackCopy(txt) {
 function updateBanner() {
   const banner = document.getElementById('infoBanner');
   if (!banner) return;
+  if (cramMode) {
+    banner.innerHTML = `<b>⚡ 5-Minute Cram Mode Active:</b> Long paragraphs & tables are collapsed so you can rapidly scan <b>Story Recaps</b>, <b>Formulas</b>, <b>Exam Tips</b>, and <b>1-Tap Quizzes</b>!`;
+    return;
+  }
   if (sec === 'all') {
-    banner.innerHTML = `<b>Section 1 (All Portions):</b> Complete module syllabus including both <b>Important</b> topics and full-portion topics across Modules 1–4. Switch to <b>Section 2</b> for important topics only.`;
+    banner.innerHTML = `<b>Section 1 (All Portions):</b> Complete module syllabus including both <b>Important</b> topics and full-portion topics across Modules 1–4. Tap any tile on the <b>24-Episode Map</b> above to jump straight to that chapter!`;
   } else {
     banner.innerHTML = `<b>Section 2 (Important Topics Only):</b> Filtered view showing only high-priority / <b>Important</b> exam topics from each module. Switch to <b>Section 1</b> for full module portions.`;
   }
@@ -1576,6 +2618,7 @@ function randomTopic() {
 }
 
 function render() {
+  renderCampaignMap();
   const q = document.getElementById('qInput').value.trim().toLowerCase();
   const area = document.getElementById('feedArea');
   area.innerHTML = '';
@@ -1589,7 +2632,7 @@ function render() {
       if (sec === 'imp' && !d.imp) return false;
       if (!q) return true;
       const hay = [
-        d.title, d.sub, d.marks, d.theory,
+        d.title, d.sub, d.marks, d.recap || '', d.theory,
         ...(d.eq || []), ...(d.pts || []), ...(d.nums || []), d.tip || ''
       ].join(' ').toLowerCase();
       return hay.includes(q);
@@ -1600,32 +2643,59 @@ function render() {
 
     const mh = document.createElement('div');
     mh.className = 'mod-header';
-    mh.innerHTML = `<span>${MOD_TITLES[mNum]}</span><span class="cnt">${rows.length} Topics</span>`;
+    mh.innerHTML = `<span>${MOD_TITLES[mNum]}</span><span class="cnt">${rows.length} Episodes</span>`;
     area.appendChild(mh);
 
     rows.forEach(d => {
+      const globalIdx = DATA.findIndex(x => x.id === d.id);
+      const epNum = globalIdx + 1;
+      const nextTopic = DATA[globalIdx + 1] || null;
       const isOpen = openIds.has(d.id);
+      const isMastered = masteredIds.has(d.id);
       const card = document.createElement('div');
-      card.className = `card ${isOpen ? 'open' : ''}`;
+      card.className = `card ${isOpen ? 'open' : ''} ${isMastered ? 'mastered' : ''}`;
       card.id = 'card_' + d.id;
+
+      /* IDEA #4: 1-LINE STORY RECAP ANALOGY */
+      const recapBlock = d.recap
+        ? `<div class="story-recap-box"><div class="story-recap-tag">📖 Story Recap (Ep ${epNum}/24 • 1-Line Analogy)</div><div class="story-recap-text">${d.recap}</div></div>`
+        : '';
 
       const eqBlock = (d.eq && d.eq.length)
         ? `<div class="box"><div class="box-title bt-eq">📐 Equations &amp; Formulas</div>${d.eq.map(e => `<div class="eq-item">${e}</div>`).join('')}</div>`
         : '';
 
-      const diagBlock = d.diag
-        ? `<div class="box"><div class="box-title bt-diag">📊 Graph / Diagram</div><div class="svg-frame">${d.diag.svg}</div><div class="svg-cap">${d.diag.cap}</div></div>`
-        : '';
+      /* FEATURE #3: INTERACTIVE GRAPH WHAT-IF TOGGLES */
+      let diagBlock = '';
+      if (d.diag) {
+        if (d.diag.whatIfKey && GRAPH_SCENARIOS[d.diag.whatIfKey]) {
+          const sc = GRAPH_SCENARIOS[d.diag.whatIfKey];
+          const activeVarKey = graphVariantState[d.diag.whatIfKey] || sc.defaultKey;
+          const activeVar = sc.variants[activeVarKey] || sc.variants[sc.defaultKey];
+          const buttonsHtml = Object.entries(sc.variants).map(([vKey, vObj]) =>
+            `<button class="wi-btn ${vKey === activeVarKey ? 'active' : ''}" onclick="setGraphVariant('${d.diag.whatIfKey}', '${vKey}')">${vObj.label}</button>`
+          ).join('');
+          diagBlock = `
+            <div class="box">
+              <div class="box-title bt-diag">📊 Interactive Graph (Tap What-If)</div>
+              <div class="whatif-bar">${buttonsHtml}</div>
+              <div class="svg-frame">${activeVar.svg}</div>
+              <div class="wi-note">${activeVar.note}</div>
+            </div>`;
+        } else {
+          diagBlock = `<div class="box"><div class="box-title bt-diag">📊 Graph / Diagram</div><div class="svg-frame">${d.diag.svg}</div><div class="svg-cap">${d.diag.cap}</div></div>`;
+        }
+      }
 
-      const tblBlock = d.table
+      const tblBlock = (!cramMode && d.table)
         ? `<div class="box"><div class="box-title bt-pts">📋 Comparison / Schedule Table</div><div class="mini-tbl-wrap"><table class="mini-tbl"><thead><tr>${d.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${d.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`
         : '';
 
-      const numBlock = (d.nums && d.nums.length)
+      const numBlock = (!cramMode && d.nums && d.nums.length)
         ? `<div class="box"><div class="box-title bt-num">🧮 Solved Exam Numericals</div>${d.nums.map(n => `<div class="num-item">${n}</div>`).join('')}</div>`
         : '';
 
-      const ptsBlock = (d.pts && d.pts.length)
+      const ptsBlock = (!cramMode && d.pts && d.pts.length)
         ? `<div class="box"><div class="box-title bt-pts">📌 Key Notes &amp; Applications</div><ul>${d.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`
         : '';
 
@@ -1633,14 +2703,65 @@ function render() {
         ? `<div class="box"><div class="box-title bt-exam">🎯 KTU Exam Tip</div><p>${d.tip}</p></div>`
         : '';
 
+      /* FEATURE #1: 1-TAP QUIZ / RECALL CHECK INSIDE EACH CARD */
+      let quizBlock = '';
+      if (d.quiz && d.quiz.length) {
+        const qItemsHtml = d.quiz.map((qObj, qIdx) => {
+          const qKey = `${d.id}_${qIdx}`;
+          const picked = quizAnswers[qKey];
+          const optsHtml = qObj.opts.map((opt, oIdx) => {
+            let cls = 'q-opt';
+            if (picked !== undefined) {
+              if (oIdx === qObj.ans) cls += ' correct';
+              else if (oIdx === picked) cls += ' wrong';
+            }
+            return `<button class="${cls}" onclick="answerCardQuiz('${d.id}', ${qIdx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+          }).join('');
+          const expHtml = picked !== undefined
+            ? `<div class="q-exp">${picked === qObj.ans ? '✅ Spot on! (+20 XP) ' : '❌ Not quite — '} ${qObj.exp}</div>`
+            : '';
+          return `
+            <div class="q-item">
+              <div class="q-prompt">Q: ${qObj.q}</div>
+              <div class="q-opts">${optsHtml}</div>
+              ${expHtml}
+            </div>`;
+        }).join('');
+        quizBlock = `
+          <div class="quiz-box">
+            <div class="box-title bt-quiz">🧠 1-Tap Recall Check</div>
+            ${qItemsHtml}
+          </div>`;
+      }
+
+      const theoryBlock = cramMode
+        ? ''
+        : `<div class="box"><div class="box-title bt-theory">📖 Definition &amp; Theory</div><p>${d.theory}</p></div>`;
+
+      /* IDEA #4: CLEAR & NEXT EPISODE FOOTER BUTTON */
+      const nextEpFooter = nextTopic
+        ? `<div class="next-ep-bar">
+             <button class="next-ep-btn" onclick="clearAndNextEpisode('${d.id}', '${nextTopic.id}')">
+               ✅ Clear Ep ${epNum} &amp; Next: Ep ${epNum + 1} (${nextTopic.epCode}) ➡️
+             </button>
+           </div>`
+        : `<div class="next-ep-bar">
+             <button class="next-ep-btn" onclick="clearAndNextEpisode('${d.id}', null)">
+               🏆 Clear Final Episode (${epNum}/24)!
+             </button>
+           </div>`;
+
       card.innerHTML = `
         <div class="card-head" onclick="toggleCard('${d.id}')">
           <div>
             <div class="badges">
+              <span class="badge b-ep">EP ${epNum}/24</span>
               <span class="badge b-mark">${d.marks}</span>
               ${d.imp ? '<span class="badge b-imp">⭐ IMPORTANT</span>' : '<span class="badge b-full">📚 FULL PORTION</span>'}
               ${d.diag ? '<span class="badge b-graph">📊 GRAPH</span>' : ''}
               ${(d.nums && d.nums.length) ? '<span class="badge b-num">🧮 NUMERICAL</span>' : ''}
+              ${d.quiz ? '<span class="badge b-quiz">🧠 QUIZ</span>' : ''}
+              ${isMastered ? '<span class="badge b-done">✅ CLEARED</span>' : ''}
             </div>
             <div class="c-title">${d.title}</div>
             <div class="c-sub">${d.sub}</div>
@@ -1648,13 +2769,22 @@ function render() {
           <div class="chev">▼</div>
         </div>
         <div class="card-body">
-          <div class="box"><div class="box-title bt-theory">📖 Definition &amp; Theory</div><p>${d.theory}</p></div>
+          <div class="card-toolbar">
+            <button class="pill-btn ${isMastered ? 'mint' : ''}" onclick="toggleMastered('${d.id}', event)">
+              ${isMastered ? '✅ Episode Cleared (+15 XP)' : '☑️ Mark Episode Cleared'}
+            </button>
+            <button class="pill-btn purple" onclick="openBattleModal('quiz')">⚔️ Open Exam Blitz</button>
+          </div>
+          ${recapBlock}
+          ${theoryBlock}
           ${eqBlock}
           ${diagBlock}
           ${tblBlock}
           ${numBlock}
           ${ptsBlock}
           ${tipBlock}
+          ${quizBlock}
+          ${nextEpFooter}
         </div>
       `;
       area.appendChild(card);
@@ -1666,6 +2796,7 @@ function render() {
   }
 }
 
+updateHud();
 updateBanner();
 render();
 </script>
