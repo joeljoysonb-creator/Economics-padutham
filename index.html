@@ -353,6 +353,7 @@
   }
   .b-mark { background: var(--mint); }
   .b-imp { background: var(--yellow); }
+  .b-full { background: #e2e8f0; }
   .b-graph { background: var(--cyan); }
   .b-num { background: var(--orange); }
 
@@ -625,10 +626,10 @@
 
     <div class="controls-strip">
       <button id="btnSec1" class="sec-btn s1-tab active" onclick="setSection('all')">
-        📚 Section 1: All Syllabus
+        📚 Section 1: All Portions (Full Module)
       </button>
       <button id="btnSec2" class="sec-btn s2-tab" onclick="setSection('imp')">
-        ⭐ Section 2: Important Topics
+        ⭐ Section 2: Important Topics Only
       </button>
     </div>
 
@@ -644,8 +645,8 @@
 
   <!-- SCROLLABLE CONTENT -->
   <div class="feed">
-    <div class="info-strip">
-      <b>KTU 2024 Notes Loaded:</b> Complete Modules 1–4 definitions, equations, SVG graphs, solved numericals & PYQs. Switch between <b>All Syllabus</b> and <b>Important Topics</b> anytime.
+    <div id="infoBanner" class="info-strip">
+      <b>Section 1 (All Portions):</b> Shows every topic in each module — combining both <b>Important</b> topics and full-syllabus supporting topics across Modules 1–4. Switch to <b>Section 2</b> for important topics only.
     </div>
     <div id="feedArea"></div>
   </div>
@@ -871,6 +872,10 @@ const SVGS = {
   </svg>`
 };
 
+/*
+  Section 1 ('all') = All topics in each module (Important + Full Syllabus portions)
+  Section 2 ('imp') = Only Important topics (imp: true) from each module
+*/
 const DATA = [
   /* ===================== MODULE 1 ===================== */
   {
@@ -896,6 +901,22 @@ const DATA = [
       'Economic Growth: Expanding productive capacity via new natural resources and advanced technology (e.g., 5G enabling IoT).'
     ],
     tip: 'Write Samuelson’s 3 resource allocation questions (What, How, For whom) with real-life examples, plus full utilization, efficiency, and growth.'
+  },
+  {
+    id: 'm1_1b', mod: 1, imp: false, marks: '3M / Full Portion',
+    title: '1.1b Micro vs Macroeconomics, Factors of Production & Economic Systems',
+    sub: 'Individual vs aggregate scope, Land/Labour/Capital/Enterprise & Capitalist/Socialist/Mixed economies',
+    theory: 'Microeconomics examines individual decision units (consumers, firms, specific markets), whereas Macroeconomics examines economy-wide aggregates (national income, employment, inflation, monetary & fiscal policy). Production combines four primary factors using available technology.',
+    eq: [
+      'Factors of Production & Rewards: Land (Rent), Labour (Wages), Capital (Interest), Enterprise (Profit)',
+      'Economic Systems: Capitalism (Market), Socialism (State/Command), Mixed Economy (Public + Private)'
+    ],
+    pts: [
+      'Microeconomics ("mikros" = small): Pricing of a product, consumer utility, firm equilibrium, and partial equilibrium.',
+      'Macroeconomics ("makros" = large): Aggregate demand & supply, GDP/NNP, business cycles, inflation, and general price level.',
+      'Mixed Economy (e.g., India): Combines market price mechanism for consumer/private goods with state planning and public welfare.'
+    ],
+    tip: 'Useful for foundational definitions and comparing micro vs macro scope or economic systems across the full Module 1 syllabus.'
   },
   {
     id: 'm1_2', mod: 1, imp: true, marks: '3M / 5M / Essay',
@@ -969,6 +990,22 @@ const DATA = [
       'Exceptions to Law of Demand: Giffen goods (inferior staple like coarse rice/bajra), Veblen/luxury prestige goods (gold, diamonds), necessities (salt, medicine), and fear of future price rise.'
     ],
     tip: 'Define demand with "ability and willingness to pay", write the market demand function, and explain Giffen & Veblen exceptions.'
+  },
+  {
+    id: 'm1_4b', mod: 1, imp: false, marks: '3M / Full Portion',
+    title: '1.4b Movement Along Demand Curve vs Shift of Demand Curve',
+    sub: 'Extension/contraction due to own price vs increase/decrease shift due to determinants',
+    theory: 'A movement along a given demand curve occurs solely when the commodity’s own price changes (ceteris paribus), whereas a shift of the entire demand curve occurs when any non-price determinant (income, related goods, tastes, expectations) changes.',
+    eq: [
+      'Movement: Price ↓ ⇒ Extension (downward along D); Price ↑ ⇒ Contraction (upward along D)',
+      'Shift: Rightward Shift (Increase in Demand) vs Leftward Shift (Decrease in Demand)'
+    ],
+    pts: [
+      'Extension & Contraction: Same demand curve; change in quantity demanded caused only by price.',
+      'Increase in Demand (Rightward shift): Higher income (normal good), higher substitute price, lower complement price, favourable taste.',
+      'Decrease in Demand (Leftward shift): Lower income (normal good), lower substitute price, higher complement price, unfavourable taste.'
+    ],
+    tip: 'Keep "change in quantity demanded" (price movement) distinct from "change in demand" (curve shift).'
   },
   {
     id: 'm1_5', mod: 1, imp: true, marks: '3M / 5M / Num',
@@ -1068,6 +1105,22 @@ const DATA = [
       'Opportunity Cost: Value of the next best alternative forgone when making a choice (e.g., ₹50,000 forgone rent when using own land for a factory).'
     ],
     tip: 'For 3M questions on Social Cost or Opportunity Cost, state the formula/definition and give one concrete business example.'
+  },
+  {
+    id: 'm2_1b', mod: 2, imp: false, marks: '3M / Full Portion',
+    title: '2.1b Additional Cost Classifications: Direct vs Indirect, Incremental & Historical vs Replacement',
+    sub: 'Traceable vs overhead costs, decision incremental cost & replacement vs book cost',
+    theory: 'Beyond fixed and variable costs, engineering and managerial accounting classify costs by traceability to a cost object, decision impact, and valuation timing.',
+    eq: [
+      'Total Cost = Direct Cost + Indirect Cost (Overheads)',
+      'Incremental Cost = ΔTC due to a specific managerial decision (new product/shift)'
+    ],
+    pts: [
+      'Direct (Traceable) vs Indirect Cost: Direct material/labour traces directly to a unit; indirect cost (factory rent, admin salaries) is apportioned.',
+      'Incremental Cost: Total change in cost resulting from a business decision (expansion, outsourcing, or special order).',
+      'Historical vs Replacement Cost: Historical cost is original purchase price; replacement cost is current market cost to replace the asset.'
+    ],
+    tip: 'Completes the full cost-concepts portion of Module 2 for Section 1 comprehensive study.'
   },
   {
     id: 'm2_2', mod: 2, imp: true, marks: '3M / 5M / Num',
@@ -1216,6 +1269,22 @@ const DATA = [
     tip: 'If NFIA is negative (e.g., -500), subtract it carefully when moving from NDP to NNP.'
   },
   {
+    id: 'm3_2b', mod: 3, imp: false, marks: '3M / Full Portion',
+    title: '3.2b Circular Flow of Income (Two-Sector Model) & Double Counting Avoidance',
+    sub: 'Household–Firm real & money flows, leakages/injections & Value-Added solution',
+    theory: 'In a simple two-sector economy (households and firms without government or foreign trade), households supply factor services (land, labour, capital, enterprise) to firms for factor income, and spend that income on goods and services produced by firms.',
+    eq: [
+      'Circular Identity: Factor Income Earned = Consumer Expenditure = Value of Output',
+      'Value Added_i = Value of Output_i - Intermediate Cost_i'
+    ],
+    pts: [
+      'Real Flow: Flow of factor services from households to firms and goods/services from firms to households.',
+      'Money Flow: Flow of factor payments (wages, rent, interest, profit) from firms to households and consumption expenditure back to firms.',
+      'Avoiding Double Counting: Either count only the final good’s value or sum value added at each production stage (farmer → miller → baker).'
+    ],
+    tip: 'Covers the circular flow and double-counting concepts included in full Module 3 national income notes.'
+  },
+  {
     id: 'm3_3', mod: 3, imp: true, marks: '3M / 5M / Essay',
     title: '3.3 Inflation: Types, Causes & Effects on Production, Investment & Distribution',
     sub: 'Demand-pull, cost-push, speed types (creeping to hyperinflation) & socio-economic impact',
@@ -1303,6 +1372,21 @@ const DATA = [
     tip: 'Highlight the Verb + Noun rule in Function Analysis and distinguish Basic vs Secondary functions.'
   },
   {
+    id: 'm4_2b', mod: 4, imp: false, marks: '3M / Full Portion',
+    title: '4.2b Unnecessary Costs & Value Engineering Team / Cost-Worth Analysis',
+    sub: 'Causes of unnecessary cost, cost-to-worth ratio & multidisciplinary VE team roles',
+    theory: 'Unnecessary costs arise from lack of information, temporary/emergency expediting, outdated specifications, rigid habits, or over-design. Value engineering evaluates function worth against actual cost across engineering, finance, and operations.',
+    eq: [
+      'Value Index = Worth of Function / Cost of Function',
+      'High Priority Target: Low Value Index (Actual Cost much higher than Function Worth)'
+    ],
+    pts: [
+      'Causes of Unnecessary Cost: Lack of time/data during design, "we always did it this way" habit, honest wrong beliefs, and changing customer specs.',
+      'Multidisciplinary VE Team: Combines design/process engineers, cost/finance analysts, procurement/manufacturing specialists, and quality/safety leads.'
+    ],
+    tip: 'Included in full Module 4 coverage under Section 1 alongside the core Job Plan.'
+  },
+  {
     id: 'm4_3', mod: 4, imp: true, marks: '3M / 5M',
     title: '4.3 Capital Budgeting Process & Time Value of Money (TVM)',
     sub: 'Capital budgeting steps, project types & Present Value / Future Value compounding formulas',
@@ -1366,7 +1450,7 @@ const DATA = [
   }
 ];
 
-let sec = 'all'; // Section 1 (All Syllabus) active by default so full M1-M4 notes are visible immediately
+let sec = 'all'; // Section 1 ('all') = full portions (important + full syllabus in each module); Section 2 ('imp') = important topics only
 let mod = 0;
 let openIds = new Set(['m1_1', 'm1_2']);
 
@@ -1438,10 +1522,21 @@ function fallbackCopy(txt) {
     `Copied email template! Paste it into your mail app and send.`;
 }
 
+function updateBanner() {
+  const banner = document.getElementById('infoBanner');
+  if (!banner) return;
+  if (sec === 'all') {
+    banner.innerHTML = `<b>Section 1 (All Portions):</b> Complete module syllabus including both <b>Important</b> topics and full-portion topics across Modules 1–4. Switch to <b>Section 2</b> for important topics only.`;
+  } else {
+    banner.innerHTML = `<b>Section 2 (Important Topics Only):</b> Filtered view showing only high-priority / <b>Important</b> exam topics from each module. Switch to <b>Section 1</b> for full module portions.`;
+  }
+}
+
 function setSection(s) {
   sec = s;
   document.getElementById('btnSec1').classList.toggle('active', s === 'all');
   document.getElementById('btnSec2').classList.toggle('active', s === 'imp');
+  updateBanner();
   render();
 }
 
@@ -1543,7 +1638,7 @@ function render() {
           <div>
             <div class="badges">
               <span class="badge b-mark">${d.marks}</span>
-              ${d.imp ? '<span class="badge b-imp">⭐ IMPORTANT</span>' : ''}
+              ${d.imp ? '<span class="badge b-imp">⭐ IMPORTANT</span>' : '<span class="badge b-full">📚 FULL PORTION</span>'}
               ${d.diag ? '<span class="badge b-graph">📊 GRAPH</span>' : ''}
               ${(d.nums && d.nums.length) ? '<span class="badge b-num">🧮 NUMERICAL</span>' : ''}
             </div>
@@ -1571,6 +1666,7 @@ function render() {
   }
 }
 
+updateBanner();
 render();
 </script>
 </body>
