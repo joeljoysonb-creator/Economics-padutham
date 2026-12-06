@@ -25,7 +25,8 @@
   }
 
   html, body {
-    width: 100%; height: 100%;
+    width: 100%;
+    min-height: 100%;
     background-color: var(--bg-grid);
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -33,7 +34,9 @@
     background-size: 18px 18px;
     color: var(--ink);
     font-family: var(--font-ui);
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* 3-SECOND NEO-BRUTALIST SPLASH / LOADING SCREEN */
@@ -129,20 +132,23 @@
   }
 
   .app {
-    display: flex; flex-direction: column;
-    height: 100%; max-width: 960px; margin: 0 auto;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 960px;
+    margin: 0 auto;
     font-family: var(--font-ui);
   }
 
-  /* BRUTALIST TOP NAVBAR */
+  /* STICKY TOP NAVBAR ONLY — EVERYTHING BELOW SCROLLS SMOOTHLY */
   .topbar {
+    position: sticky;
+    top: 0;
     padding: 9px 12px;
     background: var(--yellow);
     border-bottom: 3px solid var(--ink);
     box-shadow: 0 4px 0 var(--ink);
-    flex-shrink: 0;
-    z-index: 10;
+    z-index: 20;
   }
 
   .nav-row {
@@ -187,10 +193,9 @@
   .pill-btn.orange { background: var(--orange); }
   .pill-btn.yellow { background: var(--yellow); }
 
-  /* HERO / SEARCH DOCK */
+  /* HERO / SEARCH DOCK (NOW SCROLLS WITH THE PAGE) */
   .hero-dock {
-    padding: 9px 12px 6px;
-    flex-shrink: 0;
+    padding: 10px 12px 6px;
   }
 
   .hero-banner {
@@ -348,13 +353,12 @@
   }
   .m-pill.active { background: var(--mint); }
 
-  /* SCROLLABLE TOPIC FEED */
+  /* TOPIC FEED */
   .feed {
-    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    padding: 4px 12px 58px;
+    padding: 4px 12px 64px;
   }
 
-  /* 24-EPISODE CAMPAIGN MAP STRIP (IDEA #4) */
+  /* 24-EPISODE CAMPAIGN MAP STRIP */
   .campaign-box {
     background: var(--white);
     border: 2.5px solid var(--ink);
@@ -478,6 +482,7 @@
     border-radius: 12px;
     margin-bottom: 11px;
     overflow: hidden;
+    scroll-margin-top: 62px;
   }
   .card.mastered {
     border-color: #15803d;
@@ -539,7 +544,7 @@
     margin-top: 9px;
   }
 
-  /* 1-LINE STORY RECAP BOX (IDEA #4) */
+  /* 1-LINE STORY RECAP BOX */
   .story-recap-box {
     margin-top: 9px;
     background: #fef9c3;
@@ -939,7 +944,7 @@
     </div>
   </div>
 
-  <!-- HERO + SEARCH + TABS -->
+  <!-- HERO + SEARCH + TABS (SCROLLS WITH THE PAGE) -->
   <div class="hero-dock">
     <div class="hero-banner">
       <div class="sticker s1">📈</div>
@@ -989,7 +994,7 @@
 
   <!-- SCROLLABLE CONTENT -->
   <div class="feed" id="feedScroller">
-    <!-- 24-EPISODE CAMPAIGN MAP (IDEA #4) -->
+    <!-- 24-EPISODE CAMPAIGN MAP -->
     <div id="campaignBox" class="campaign-box"></div>
 
     <div id="infoBanner" class="info-strip">
@@ -1010,7 +1015,7 @@ const MOD_TITLES = {
   4: 'MODULE 4 — Value Analysis, Value Engineering & Capital Budgeting'
 };
 
-/* INTERACTIVE WHAT-IF GRAPH VARIANTS (#3) */
+/* INTERACTIVE WHAT-IF GRAPH VARIANTS */
 const GRAPH_SCENARIOS = {
   ppc: {
     defaultKey: 'base',
@@ -2152,18 +2157,18 @@ const DATA = [
 ];
 
 /* STATE + GAMIFICATION PERSISTENCE */
-let sec = 'all'; // Section 1 ('all') = full portions (important + full syllabus in each module); Section 2 ('imp') = important topics only
+let sec = 'all';
 let mod = 0;
 let openIds = new Set(['m1_1', 'm1_2']);
-let cramMode = false; // Feature #5: 5-Minute Cram Mode
-let campRemainingOnly = false; // Idea #4: Episode Map filter
+let cramMode = false;
+let campRemainingOnly = false;
 let xp = Number(localStorage.getItem('uchut346_xp') || 0);
 let masteredIds = new Set(JSON.parse(localStorage.getItem('uchut346_mastered') || '[]'));
 let solvedQuizKeys = new Set(JSON.parse(localStorage.getItem('uchut346_quiz') || '[]'));
-let quizAnswers = {}; // key -> selected option index
-let graphVariantState = {}; // whatIfKey -> variantKey
+let quizAnswers = {};
+let graphVariantState = {};
 
-/* 10-MINUTE SPRINT TIMER STATE (#5) */
+/* 10-MINUTE SPRINT TIMER STATE */
 let sprintSeconds = 600;
 let sprintRunning = false;
 let sprintInterval = null;
@@ -2215,7 +2220,7 @@ function toggleMastered(id, ev) {
   render();
 }
 
-/* IDEA #4: 24-EPISODE CAMPAIGN MAP & NEXT-EPISODE FLOW */
+/* 24-EPISODE CAMPAIGN MAP & NEXT-EPISODE FLOW */
 function setCampaignFilter(remainingOnly) {
   campRemainingOnly = remainingOnly;
   renderCampaignMap();
@@ -2280,7 +2285,7 @@ function renderCampaignMap() {
 
   const visibleEpisodes = DATA.filter(d => !campRemainingOnly || !masteredIds.has(d.id));
   const tilesHtml = visibleEpisodes.length
-    ? visibleEpisodes.map((d, i) => {
+    ? visibleEpisodes.map(d => {
         const idx = DATA.findIndex(x => x.id === d.id) + 1;
         const isCleared = masteredIds.has(d.id);
         const isOpened = openIds.has(d.id);
@@ -2307,7 +2312,7 @@ function renderCampaignMap() {
   `;
 }
 
-/* FEATURE #1: 1-TAP QUIZ ANSWER HANDLER */
+/* 1-TAP QUIZ ANSWER HANDLER */
 function answerCardQuiz(topicId, qIdx, optIdx) {
   const topic = DATA.find(d => d.id === topicId);
   if (!topic || !topic.quiz || !topic.quiz[qIdx]) return;
@@ -2321,13 +2326,13 @@ function answerCardQuiz(topicId, qIdx, optIdx) {
   render();
 }
 
-/* FEATURE #3: INTERACTIVE GRAPH WHAT-IF TOGGLE */
+/* INTERACTIVE GRAPH WHAT-IF TOGGLE */
 function setGraphVariant(whatIfKey, variantKey) {
   graphVariantState[whatIfKey] = variantKey;
   render();
 }
 
-/* FEATURE #5: 5-MINUTE CRAM MODE & 10-MINUTE SPRINT TIMER */
+/* 5-MINUTE CRAM MODE & 10-MINUTE SPRINT TIMER */
 function toggleCramMode() {
   cramMode = !cramMode;
   const btn = document.getElementById('btnCram');
@@ -2656,7 +2661,6 @@ function render() {
       card.className = `card ${isOpen ? 'open' : ''} ${isMastered ? 'mastered' : ''}`;
       card.id = 'card_' + d.id;
 
-      /* IDEA #4: 1-LINE STORY RECAP ANALOGY */
       const recapBlock = d.recap
         ? `<div class="story-recap-box"><div class="story-recap-tag">📖 Story Recap (Ep ${epNum}/24 • 1-Line Analogy)</div><div class="story-recap-text">${d.recap}</div></div>`
         : '';
@@ -2665,7 +2669,6 @@ function render() {
         ? `<div class="box"><div class="box-title bt-eq">📐 Equations &amp; Formulas</div>${d.eq.map(e => `<div class="eq-item">${e}</div>`).join('')}</div>`
         : '';
 
-      /* FEATURE #3: INTERACTIVE GRAPH WHAT-IF TOGGLES */
       let diagBlock = '';
       if (d.diag) {
         if (d.diag.whatIfKey && GRAPH_SCENARIOS[d.diag.whatIfKey]) {
@@ -2703,7 +2706,6 @@ function render() {
         ? `<div class="box"><div class="box-title bt-exam">🎯 KTU Exam Tip</div><p>${d.tip}</p></div>`
         : '';
 
-      /* FEATURE #1: 1-TAP QUIZ / RECALL CHECK INSIDE EACH CARD */
       let quizBlock = '';
       if (d.quiz && d.quiz.length) {
         const qItemsHtml = d.quiz.map((qObj, qIdx) => {
@@ -2738,7 +2740,6 @@ function render() {
         ? ''
         : `<div class="box"><div class="box-title bt-theory">📖 Definition &amp; Theory</div><p>${d.theory}</p></div>`;
 
-      /* IDEA #4: CLEAR & NEXT EPISODE FOOTER BUTTON */
       const nextEpFooter = nextTopic
         ? `<div class="next-ep-bar">
              <button class="next-ep-btn" onclick="clearAndNextEpisode('${d.id}', '${nextTopic.id}')">
