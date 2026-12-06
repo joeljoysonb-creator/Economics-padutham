@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>UCHUT346 Economics Hub — KTU 2024 Complete Study UI</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -24,8 +24,16 @@
     --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
-  html, body {
+  html {
+    height: auto;
+    min-height: 100%;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
     width: 100%;
+    height: auto;
     min-height: 100%;
     background-color: var(--bg-grid);
     background-image:
@@ -34,8 +42,7 @@
     background-size: 18px 18px;
     color: var(--ink);
     font-family: var(--font-ui);
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: visible;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -134,17 +141,17 @@
   .app {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
     max-width: 960px;
     margin: 0 auto;
     font-family: var(--font-ui);
+    overflow-x: clip;
   }
 
   /* STICKY TOP NAVBAR ONLY — EVERYTHING BELOW SCROLLS SMOOTHLY */
   .topbar {
     position: sticky;
     top: 0;
-    padding: 9px 12px;
+    padding: 8px 10px;
     background: var(--yellow);
     border-bottom: 3px solid var(--ink);
     box-shadow: 0 4px 0 var(--ink);
@@ -152,22 +159,22 @@
   }
 
   .nav-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
   }
 
   .brand-box {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
     background: var(--cyan);
     border: 2.5px solid var(--ink);
     box-shadow: var(--shadow-sm);
     border-radius: 7px;
-    padding: 5px 9px;
-    font-weight: 950; font-size: 13px; letter-spacing: 0.3px;
+    padding: 4px 8px;
+    font-weight: 950; font-size: 12px; letter-spacing: 0.3px;
     color: var(--ink);
   }
 
   .nav-actions {
-    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
   }
 
   .pill-btn {
@@ -193,7 +200,7 @@
   .pill-btn.orange { background: var(--orange); }
   .pill-btn.yellow { background: var(--yellow); }
 
-  /* HERO / SEARCH DOCK (NOW SCROLLS WITH THE PAGE) */
+  /* HERO / SEARCH DOCK (SCROLLS WITH THE PAGE ON BOTH MOBILE & DESKTOP) */
   .hero-dock {
     padding: 10px 12px 6px;
   }
@@ -253,11 +260,12 @@
   }
   .search-input {
     flex: 1;
+    min-width: 0;
     border: none; outline: none;
     background: var(--white);
     color: var(--ink);
-    padding: 7px 10px;
-    font-size: 12.5px; font-weight: 700;
+    padding: 8px 10px;
+    font-size: 13px; font-weight: 700;
     font-family: var(--font-ui);
   }
   .search-input::placeholder { color: #64748b; font-weight: 600; }
@@ -271,8 +279,8 @@
     border: 2.5px solid var(--ink);
     box-shadow: var(--shadow-sm);
     border-radius: 9px;
-    padding: 6px 8px;
-    font-size: 11.5px; font-weight: 900;
+    padding: 7px 8px;
+    font-size: 11px; font-weight: 900;
     cursor: pointer;
     background: var(--white);
     color: var(--ink);
@@ -283,7 +291,7 @@
   .sec-btn.active.s1-tab { background: var(--cyan); }
   .sec-btn.active.s2-tab { background: var(--yellow); }
 
-  /* GAMIFIED STUDY HUD BAR (XP, STREAK, CRAM MODE, SPRINT TIMER) */
+  /* GAMIFIED STUDY HUD BAR */
   .hud-strip {
     display: flex;
     align-items: center;
@@ -300,7 +308,7 @@
   .hud-stats {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
     font-size: 10.5px;
     font-weight: 950;
@@ -323,7 +331,7 @@
     border: 2px solid var(--ink);
     box-shadow: 2px 2px 0 var(--ink);
     border-radius: 6px;
-    padding: 3px 8px;
+    padding: 4px 8px;
     font-size: 10.5px;
     font-weight: 900;
     background: var(--white);
@@ -337,8 +345,9 @@
 
   .mod-pills {
     display: flex; gap: 6px; overflow-x: auto;
-    margin-top: 6px; padding-bottom: 2px;
+    margin-top: 6px; padding-bottom: 3px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
   .mod-pills::-webkit-scrollbar { display: none; }
   .m-pill {
@@ -350,12 +359,13 @@
     background: var(--white); color: var(--ink);
     cursor: pointer; white-space: nowrap;
     font-family: var(--font-ui);
+    flex-shrink: 0;
   }
   .m-pill.active { background: var(--mint); }
 
   /* TOPIC FEED */
   .feed {
-    padding: 4px 12px 64px;
+    padding: 4px 12px 72px;
   }
 
   /* 24-EPISODE CAMPAIGN MAP STRIP */
@@ -381,6 +391,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-wrap: wrap;
   }
   .camp-badge {
     background: var(--purple);
@@ -432,7 +443,7 @@
     border: 1.8px solid var(--ink);
     box-shadow: 1.5px 1.5px 0 var(--ink);
     border-radius: 5px;
-    padding: 2px 6px;
+    padding: 3px 6px;
     font-size: 10px;
     font-weight: 950;
     background: #f8fafc;
@@ -466,8 +477,9 @@
     box-shadow: var(--shadow-sm);
     border-radius: 8px;
     padding: 7px 11px;
-    font-size: 12px; font-weight: 900;
+    font-size: 11.5px; font-weight: 900;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    flex-wrap: wrap;
   }
   .mod-header span.cnt {
     background: var(--yellow); color: var(--ink);
@@ -482,7 +494,7 @@
     border-radius: 12px;
     margin-bottom: 11px;
     overflow: hidden;
-    scroll-margin-top: 62px;
+    scroll-margin-top: 64px;
   }
   .card.mastered {
     border-color: #15803d;
@@ -850,6 +862,13 @@
     font-size: 12px;
     font-weight: 850;
   }
+
+  @media (max-width: 600px) {
+    .pill-btn { padding: 4px 6px; font-size: 10px; }
+    .hero-logo-top { font-size: 16px; }
+    .sticker { width: 30px; height: 30px; font-size: 12px; }
+    .controls-strip { grid-template-columns: 1fr; gap: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -944,7 +963,7 @@
     </div>
   </div>
 
-  <!-- HERO + SEARCH + TABS (SCROLLS WITH THE PAGE) -->
+  <!-- HERO + SEARCH + TABS (SCROLLS WITH THE PAGE ON BOTH MOBILE & DESKTOP) -->
   <div class="hero-dock">
     <div class="hero-banner">
       <div class="sticker s1">📈</div>
@@ -1326,10 +1345,6 @@ const SVGS = {
   </svg>`
 };
 
-/*
-  Section 1 ('all') = All 24 topics in each module (Important + Full Syllabus portions)
-  Section 2 ('imp') = Only Important topics (imp: true) from each module
-*/
 const DATA = [
   /* ===================== MODULE 1 ===================== */
   {
