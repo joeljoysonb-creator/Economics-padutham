@@ -147,7 +147,7 @@
     overflow-x: clip;
   }
 
-  /* STICKY TOP NAVBAR ONLY — EVERYTHING BELOW SCROLLS SMOOTHLY */
+  /* STICKY TOP NAVBAR */
   .topbar {
     position: sticky;
     top: 0;
@@ -200,7 +200,7 @@
   .pill-btn.orange { background: var(--orange); }
   .pill-btn.yellow { background: var(--yellow); }
 
-  /* HERO / SEARCH DOCK (SCROLLS WITH THE PAGE ON BOTH MOBILE & DESKTOP) */
+  /* HERO / SEARCH DOCK */
   .hero-dock {
     padding: 10px 12px 6px;
   }
@@ -270,26 +270,30 @@
   }
   .search-input::placeholder { color: #64748b; font-weight: 600; }
 
-  /* SECTION SWITCHER + MODULE PILLS */
+  /* 3-SECTION SWITCHER (ALL PORTIONS, IMPORTANT ONLY, MANGLISH MEANING) */
   .controls-strip {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
     margin-top: 7px;
   }
   .sec-btn {
     border: 2.5px solid var(--ink);
     box-shadow: var(--shadow-sm);
     border-radius: 9px;
-    padding: 7px 8px;
-    font-size: 11px; font-weight: 900;
+    padding: 7px 6px;
+    font-size: 10.5px; font-weight: 900;
     cursor: pointer;
     background: var(--white);
     color: var(--ink);
     transition: transform 0.08s ease;
     font-family: var(--font-ui);
+    line-height: 1.25;
   }
   .sec-btn:active { transform: translate(2px, 2px); box-shadow: none; }
   .sec-btn.active.s1-tab { background: var(--cyan); }
   .sec-btn.active.s2-tab { background: var(--yellow); }
+  .sec-btn.active.s3-tab { background: var(--mint); }
 
   /* GAMIFIED STUDY HUD BAR */
   .hud-strip {
@@ -368,7 +372,7 @@
     padding: 4px 12px 72px;
   }
 
-  /* 24-EPISODE CAMPAIGN MAP STRIP */
+  /* CAMPAIGN MAP STRIP */
   .campaign-box {
     background: var(--white);
     border: 2.5px solid var(--ink);
@@ -518,6 +522,7 @@
   .b-mark { background: var(--mint); }
   .b-imp { background: var(--yellow); }
   .b-full { background: #e2e8f0; }
+  .b-manglish { background: #4ade80; color: #090d16; }
   .b-graph { background: var(--cyan); }
   .b-num { background: var(--orange); }
   .b-quiz { background: var(--purple); color: #fff; }
@@ -598,7 +603,8 @@
     margin-bottom: 6px;
   }
   .bt-theory { background: var(--cyan); }
-  .bt-eq { background: var(--mint); }
+  .bt-manglish { background: var(--mint); }
+  .bt-eq { background: #bef264; }
   .bt-diag { background: var(--purple); color: #fff; }
   .bt-pts { background: var(--yellow); }
   .bt-num { background: var(--orange); }
@@ -844,7 +850,6 @@
     font-size: 11px; font-weight: 700; line-height: 1.4;
   }
 
-  /* FLASH-FLIP / RAPID RECALL CARD INSIDE BATTLE MODAL */
   .flip-card {
     background: #fef9c3;
     border: 2.5px solid var(--ink);
@@ -863,7 +868,7 @@
     font-weight: 850;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .pill-btn { padding: 4px 6px; font-size: 10px; }
     .hero-logo-top { font-size: 16px; }
     .sticker { width: 30px; height: 30px; font-size: 12px; }
@@ -909,6 +914,7 @@
       <option value="Module 2">Module 2</option>
       <option value="Module 3">Module 3</option>
       <option value="Module 4">Module 4</option>
+      <option value="Manglish Meaning">Manglish Meaning Section</option>
       <option value="General / Suggestion">General / App Suggestion</option>
     </select>
 
@@ -963,7 +969,7 @@
     </div>
   </div>
 
-  <!-- HERO + SEARCH + TABS (SCROLLS WITH THE PAGE ON BOTH MOBILE & DESKTOP) -->
+  <!-- HERO + SEARCH + TABS -->
   <div class="hero-dock">
     <div class="hero-banner">
       <div class="sticker s1">📈</div>
@@ -976,7 +982,7 @@
 
     <div class="search-group">
       <div class="search-icon-cell">🔍</div>
-      <input id="qInput" class="search-input" type="text" placeholder="Search definitions, graphs, equations, PPC, elasticity, LAC, BEP, Sweezy, GDP, IRR, NTV..." oninput="render()" />
+      <input id="qInput" class="search-input" type="text" placeholder="Search English notes, Manglish meaning, PPC, elasticity, LAC, BEP, Sweezy, GDP, IRR..." oninput="render()" />
     </div>
 
     <div class="controls-strip">
@@ -985,6 +991,9 @@
       </button>
       <button id="btnSec2" class="sec-btn s2-tab" onclick="setSection('imp')">
         ⭐ Section 2: Important Topics Only
+      </button>
+      <button id="btnSec3" class="sec-btn s3-tab" onclick="setSection('manglish')">
+        🗣️ Section 3: Manglish Meaning
       </button>
     </div>
 
@@ -1013,12 +1022,10 @@
 
   <!-- SCROLLABLE CONTENT -->
   <div class="feed" id="feedScroller">
-    <!-- 24-EPISODE CAMPAIGN MAP -->
+    <!-- DYNAMIC EPISODE CAMPAIGN MAP -->
     <div id="campaignBox" class="campaign-box"></div>
 
-    <div id="infoBanner" class="info-strip">
-      <b>Section 1 (All Portions):</b> Shows every topic in each module — combining both <b>Important</b> topics and full-syllabus supporting topics across Modules 1–4. Switch to <b>Section 2</b> for important topics only.
-    </div>
+    <div id="infoBanner" class="info-strip"></div>
     <div id="feedArea"></div>
   </div>
 
@@ -1345,13 +1352,19 @@ const SVGS = {
   </svg>`
 };
 
+/* FULL SYLLABUS DATA:
+   - imp: true  => Core High-Priority Exam Topics (Section 2 shows ONLY these 16 topics!)
+   - imp: false => Full-Syllabus Supporting & Extended Topics (Section 1 shows ALL 24 topics!)
+   - manglish    => Dedicated Manglish Revision Notes (Section 3 shows Manglish Meaning across all 4 modules!)
+*/
 const DATA = [
   /* ===================== MODULE 1 ===================== */
   {
     id: 'm1_1', epCode: '1.1', mod: 1, imp: true, marks: '3M / 5M / Essay',
-    title: '1.1 Basic Economic Concepts & Central Economic Problems',
+    title: '1.1 Basic Economic Problems & Central Allocation Questions',
     sub: 'Oikonomia, Adam Smith, Samuelson’s 3 allocation questions, efficiency & growth',
     recap: 'Every economy is like a family with a fixed monthly budget and an endless wishlist—forced to decide What to buy, How to make it, and Who gets it.',
+    manglish: 'Nammude aagrahams (wants) unlimited aanu, pakshe resources (land, labor, capital, time) limited aanu. Ee scarcity kaaranam enthu undakkanam (What to produce), engane undakkanam (How to produce — labor vs. technology), aarkku vendi undakkanam (For whom to produce) ennu decide cheyyanam.',
     theory: 'Economics (from Greek "Oikonomia" = household management; Father: Adam Smith) studies how individuals and society manage scarce resources to satisfy unlimited human wants. Managerial/Business Economics applies economic theories and tools to solve business decisions like pricing and production.',
     eq: [
       'Scarcity Problem: Unlimited Wants > Limited Resources with Alternative Uses',
@@ -1385,6 +1398,7 @@ const DATA = [
     title: '1.1b Micro vs Macroeconomics, Factors of Production & Economic Systems',
     sub: 'Individual vs aggregate scope, Land/Labour/Capital/Enterprise & Capitalist/Socialist/Mixed economies',
     recap: 'Microeconomics zooms in on a single tree (one buyer or shop), while Macroeconomics looks at the whole forest (GDP, inflation, and national jobs).',
+    manglish: 'Microeconomics oru single consumer-ineyum firm-ineyum kurichu padikkumpol, Macroeconomics rajyathinte motham GDP, inflation, employment ennivaye kurichu padikkunnu. Land, Labour, Capital, Enterprise ennee 4 factors of production upayogichaanu production nadakkunnathu.',
     theory: 'Microeconomics examines individual decision units (consumers, firms, specific markets), whereas Macroeconomics examines economy-wide aggregates (national income, employment, inflation, monetary & fiscal policy). Production combines four primary factors using available technology.',
     eq: [
       'Factors of Production & Rewards: Land (Rent), Labour (Wages), Capital (Interest), Enterprise (Profit)',
@@ -1410,6 +1424,7 @@ const DATA = [
     title: '1.2 Production Possibility Curve (PPC / PPF / Transformation Curve)',
     sub: 'Definition, features, Production Possibility Schedule (PPS), efficiency & shifts',
     recap: 'Think of PPC as a gaming PC’s GPU + RAM budget—you can push higher FPS or higher resolution, but hitting the ceiling means trading one for the other.',
+    manglish: 'Fixed resources vechu randu goods-inte maximum possible combination kaanikkunna curve aanu PPC. Curve-ile points efficient aanu, ullile points underutilized aanu, purathella points unattainable aanu.',
     theory: 'PPC is the locus of all possible combinations of two goods that an economy can produce using all available resources efficiently with the current level of technology. It illustrates scarcity, choice, and trade-offs.',
     eq: [
       'Marginal Rate of Transformation (MRT) = ΔGood B / ΔGood A',
@@ -1443,9 +1458,10 @@ const DATA = [
   },
   {
     id: 'm1_3', epCode: '1.3', mod: 1, imp: true, marks: '3M / 5M / Essay',
-    title: '1.3 Utility & Law of Diminishing Marginal Utility (DMU)',
+    title: '1.3 Utility & Law of Diminishing Marginal Utility (DMU / LDMU)',
     sub: 'Cardinal utility (utils), TU vs MU formulas, TU-MU relationship & assumptions',
     recap: 'The first slice of pizza when you’re starving feels amazing, the fourth hits peak fullness (MU = 0), and a sixth makes you feel sick (negative MU).',
+    manglish: 'Oru item thudarchayayi consume cheyyumpol, oro extra unit-il ninnum kittunna extra satisfaction (Marginal Utility, MU) kuranju varum. Exam Angle: MU positive aayirikkumpol Total Utility (TU) koodum, MU = 0 aakumpol TU maximum ethum, pinne MU negative aakumpol TU kurayum.',
     theory: 'Utility is the want-satisfying power of a commodity; it is subjective (varies by person, place, time) and cardinally measured in utils. The Law of DMU states that as a person consumes more units of a good continuously, the marginal utility from each additional unit diminishes after a certain point.',
     eq: [
       'Total Utility: TU_n = MU_1 + MU_2 + ... + MU_n',
@@ -1479,10 +1495,11 @@ const DATA = [
     tip: 'Include the numerical table (TU & MU), draw both curves aligned vertically at MU = 0, and list the 4 assumptions.'
   },
   {
-    id: 'm1_4', epCode: '1.4', mod: 1, imp: true, marks: '3M / 5M / Essay',
+    id: 'm1_4', epCode: '1.4', mod: 1, imp: false, marks: '3M / 5M / Full Portion',
     title: '1.4 Demand: Types, Determinants, Law of Demand & Exceptions',
     sub: 'Individual vs market demand, demand function, Marshall’s law & Giffen/Veblen exceptions',
     recap: 'Demand isn’t just wishing for a sports car—it’s wishing PLUS having the money and willingness to buy when prices drop (unless it’s a Veblen status flex).',
+    manglish: 'Mattu kaaryangal maaraathirunnal (ceteris paribus), price koodumpol demand kurayum, price kurayumpol demand koodum — ithaanu Law of Demand. Giffen goods (coarse rice) & Veblen luxury goods (diamonds/gold) ithinu exceptions aanu.',
     theory: 'Demand is the desire for a commodity backed by ability and willingness to pay at a given price and time. Alfred Marshall’s Law of Demand states that amount demanded increases with a fall in price and decreases with a rise in price, ceteris paribus (other things equal).',
     eq: [
       'Individual Demand Function: D = f(P)',
@@ -1510,6 +1527,7 @@ const DATA = [
     title: '1.4b Movement Along Demand Curve vs Shift of Demand Curve',
     sub: 'Extension/contraction due to own price vs increase/decrease shift due to determinants',
     recap: 'Changing the ticket price slides you along the same track (Movement); a sudden salary hike or viral trend jumps the whole track sideways (Shift).',
+    manglish: 'Saadhanathinte own price maarumpol athe demand curve-iloode mukalilekko thaazhekko pokunnathaanu Movement (Extension/Contraction). Income, taste, substitute price enniva maarumpol motham demand curve right-ilekko left-ilekko neengunnathaanu Shift.',
     theory: 'A movement along a given demand curve occurs solely when the commodity’s own price changes (ceteris paribus), whereas a shift of the entire demand curve occurs when any non-price determinant (income, related goods, tastes, expectations) changes.',
     eq: [
       'Movement: Price ↓ ⇒ Extension (downward along D); Price ↑ ⇒ Contraction (upward along D)',
@@ -1535,6 +1553,7 @@ const DATA = [
     title: '1.5 Elasticity of Demand: Price, Income, Cross, Degrees & Applications',
     sub: 'Ep, Ey, Exy formulas, 5 degrees of price elasticity, solved numericals & managerial uses',
     recap: 'Elasticity measures how stretchy buyers’ reactions are—like a rubber band for luxury items (>1) versus a stiff steel cable for life-saving medicine (<1).',
+    manglish: 'Price Elasticity (Ed): Price maarumpol demand ethra athikam/kuravu maarunnu ennu alakkunnathaanu. Luxury/substitutes ulla items-inu elastic (|Ed| > 1) aayirikkum; basic needs/medicines-inu inelastic (|Ed| < 1) aayirikkum. Ed = (% Δ in Quantity Demanded) ÷ (% Δ in Price).',
     theory: 'Elasticity of demand measures the degree of responsiveness of quantity demanded to a change in price, consumer income, or price of related goods.',
     eq: [
       'Price Elasticity: E_p = (% ΔQ_d) / (% ΔP) = (ΔQ / ΔP) × (P / Q)',
@@ -1565,6 +1584,7 @@ const DATA = [
     title: '1.6 Supply, Law of Supply & Market Equilibrium Analysis',
     sub: 'Supply function, exceptions, equilibrium price, excess demand/supply & shifts',
     recap: 'Market equilibrium is the tug-of-war truce where buyers’ demand equals sellers’ supply—too high a price leaves unsold surplus, too low sparks queues.',
+    manglish: 'Price koodumpol producers kooduthal supply cheyyan thalparyappedum (direct relation). Demand-um Supply-um meet cheyyunna point aanu Market Equilibrium (Qd = Qs), athu equilibrium price (P*) and quantity (Q*) tharum. Demand/supply shift cheyyumpol equilibrium-um maarum.',
     theory: 'Supply is the quantity of a commodity sellers are willing to offer for sale at a specific price over a given period. Law of Supply states a direct positive relationship between price and quantity supplied, ceteris paribus. Market equilibrium occurs where Qd = Qs.',
     eq: [
       'Individual Supply: S_x = f(P_x, P_o, P_f, S_t, T, G)',
@@ -1594,6 +1614,7 @@ const DATA = [
     title: '1.7 Production Function, Law of Variable Proportions & Economies of Scale',
     sub: 'Short-run 3 stages (TP, AP, MP), Returns to Scale & Internal/External Economies',
     recap: 'Adding cooks to one small kitchen speeds up orders at first (Stage I), hits sweet-spot output (Stage II), and then causes collisions and dropped plates (Stage III).',
+    manglish: 'Short run-il (capital fixed aayirikkumpol) labor kooduthal add cheyyumpol output moonnu stages-iloode pokum: Stage I (Increasing Returns: MP koodunnu), Stage II (Diminishing Returns: Overcrowding kaaranam MP kurayunnu pakshe positive aanu — ithaanu rational stage), Stage III (Negative Returns: Kooduthal labor vechittu total output thanne kurayunnu, MP < 0).',
     theory: 'A production function O = f(L, K, N, T) expresses the technological relationship between inputs and maximum output. In the short run (one variable input, fixed capital), output follows the Law of Variable Proportions across 3 stages. In the long run (all inputs variable), output follows Returns to Scale.',
     eq: [
       'General Production Function: O = f(L, K, N, T)',
@@ -1616,10 +1637,11 @@ const DATA = [
     tip: 'Draw TP, AP, and MP curves across Stages I, II, and III, and highlight why a rational producer operates in Stage II.'
   },
   {
-    id: 'm1_8', epCode: '1.8', mod: 1, imp: true, marks: '3M / 5M / Num',
-    title: '1.8 Cobb-Douglas Production Function',
+    id: 'm1_8', epCode: '1.8', mod: 1, imp: false, marks: '3M / 5M / Num',
+    title: '1.8 Returns to Scale & Cobb-Douglas Production Function',
     sub: 'Equation Q = A·L^α·K^β, parameter interpretation, returns to scale & solved problems',
     recap: 'Cobb-Douglas is the factory output recipe: mix Labour (L^α), Machines (K^β), and Tech Multiplier (A)—add α + β to check if scaling up pays off.',
+    manglish: 'Long run-il ella inputs-um (land, labor, capital) same proportion-il koottumpol output ethra speed-il koodunnu ennaanu Returns to Scale — Increasing, Constant, or Decreasing aakaam. Cobb-Douglas Function: Q = A · L^α · K^β enna equation vechu input-output relation kaanikkunnu; α + β = 1 aanel Constant Returns to Scale aanu.',
     theory: 'Developed by C.W. Cobb and P.H. Douglas, this empirical production function models output Q as a function of Labour (L), Capital (K), and Total Factor Productivity (A).',
     eq: [
       'General Form: Q = A · L^α · K^β',
@@ -1651,6 +1673,7 @@ const DATA = [
     title: '2.1 Cost Concepts: Private, Social, Explicit, Implicit, Sunk & Opportunity Cost',
     sub: 'Definitions, formulas and real-world/business examples of all 6 cost types',
     recap: 'True economic cost counts both cash bills you pay (Explicit) and hidden trade-offs you give up (Implicit & Opportunity), plus smoke borne by neighbors (Social).',
+    manglish: 'Sunk Cost: Kazhinja kaalathu selavazhicha, thirichu pidikkan pattatha paisa (e.g., cancel cheytha project-inte R&D cost). Opportunity Cost: Oru option select cheyyumpol nashtappedunna next best alternative-inte value (e.g., job vittu startup thudangumpol nashtappedunna salary). Explicit vs. Implicit Cost: Cash aayi nerittu kodukkunnathu Explicit; swantham resources-inte mathippu Implicit. Private vs. Social Cost: Producer-ku nerittulla chilavu Private Cost; society-kku undakkunna extra burden (factory pollution) koodi chernnaal Social Cost.',
     theory: 'Cost of production includes all expenditures necessary to obtain factors of production (land, labour, capital, organisation). Managerial decisions distinguish cash outlays from implicit, sunk, opportunity, and external social costs.',
     eq: [
       'Economic Cost = Explicit Cost (Accounting Cost) + Implicit Cost',
@@ -1679,6 +1702,7 @@ const DATA = [
     title: '2.1b Additional Cost Classifications: Direct vs Indirect, Incremental & Historical vs Replacement',
     sub: 'Traceable vs overhead costs, decision incremental cost & replacement vs book cost',
     recap: 'Direct costs stick right onto a single product (like phone screen glass), while indirect overheads (factory security) get shared across the whole plant.',
+    manglish: 'Direct Cost oru product-il nerittu trace cheyyaam (raw material), pakshe Indirect Cost (factory rent, security) ella products-inum koodi share cheyyunna overhead aanu. Oru puthiya decision edukkumpol motham cost-il undaakunna maattam aanu Incremental Cost.',
     theory: 'Beyond fixed and variable costs, engineering and managerial accounting classify costs by traceability to a cost object, decision impact, and valuation timing.',
     eq: [
       'Total Cost = Direct Cost + Indirect Cost (Overheads)',
@@ -1700,10 +1724,11 @@ const DATA = [
     tip: 'Completes the full cost-concepts portion of Module 2 for Section 1 comprehensive study.'
   },
   {
-    id: 'm2_2', epCode: '2.2', mod: 2, imp: true, marks: '3M / 5M / Num',
+    id: 'm2_2', epCode: '2.2', mod: 2, imp: false, marks: '3M / 5M / Num',
     title: '2.2 Short-Run Cost Curves (TFC, TVC, TC, AFC, AVC, AC, MC)',
     sub: 'Cost curves, MC–AC relationship & cubic cost differentiation problem',
     recap: 'MC acts like your latest exam score pulling your semester GPA (AC)—when MC is below AC it pulls AC down, and when MC rises above AC it pulls AC up.',
+    manglish: 'Short run-il chila inputs fixed aayirikkumpol Short-Run Average Cost (SAC) Law of Variable Proportions kaaranam U-shape aayirikkum. MC (Marginal Cost) eppozhum AC-yudeyum AVC-yudeyum minimum point-iloode thaazhe ninnu mukalilekku cut cheythu pokum.',
     theory: 'In the short run, fixed factors (plant, machinery) create TFC while variable factors (labour, raw materials) create TVC. Average and marginal cost curves (AVC, AC, MC) are U-shaped due to the Law of Variable Proportions.',
     eq: [
       'TC = TFC + TVC',
@@ -1733,6 +1758,7 @@ const DATA = [
     title: '2.3 Long-Run Average Cost Curve (LAC — Envelope / Planning Curve)',
     sub: 'Derivation from SAC curves, flatter U-shape & economies/diseconomies of scale',
     recap: 'LAC is a founder’s blueprint envelope wrapping around small, medium, and mega factory options so you always pick the lowest-cost plant size.',
+    manglish: 'Long run-il ellaa inputs-um maarumpol Long-Run Average Cost (LAC) pala SAC curves-ineyum touch cheythu pokunna oru envelope curve (planning curve) aanu — valiya scale-il produce cheyyumpol Economies of Scale (cost kurayunnu) and valuthayal Diseconomies of Scale (cost koodunnu) kaaranam ithum flatter U-shape aakum.',
     theory: 'In the long run, all factors including plant size are variable. The Long-Run Average Cost (LAC) curve is derived as an envelope curve tangent to a series of Short-Run Average Cost (SAC) curves, representing the minimum possible unit cost for every output level.',
     eq: [
       'LAC = LTC / Q   (Envelope / Planning Curve tangent to SAC_1, SAC_2, SAC_3...)'
@@ -1757,6 +1783,7 @@ const DATA = [
     title: '2.4 Revenue Concepts & Break-Even Analysis (CVP / BEP / P-V Ratio / MOS)',
     sub: 'TR, AR, MR, BEP in units & rupees, P/V ratio, Margin of Safety & solved numericals',
     recap: 'BEP is the exact cup of coffee where your shop’s daily profit finally pays off the morning’s fixed rent—every cup sold after that is pure profit.',
+    manglish: 'Total Revenue (TR)-um Total Cost (TC)-um equal aakuna point aanu Break-Even Point (BEP) — ivide profit-um illa, loss-um illa (TR = TC). BEP-il thaazhe loss zone and BEP-kku mukalil profit zone. Formula: BEP (units) = Fixed Cost (FC) ÷ (Selling Price per unit - Variable Cost per unit).',
     theory: 'Revenue is sales receipts (TR = P × Q). Break-Even Analysis (Cost-Volume-Profit) finds the output/sales level where TR = TC (zero profit, zero loss). Below BEP is the loss zone; above BEP is the profit zone.',
     eq: [
       'TR = P × Q   |   AR = TR / Q = P   |   MR = TR_Q - TR_(Q-1)',
@@ -1788,6 +1815,7 @@ const DATA = [
     title: '2.5 Market Structures: Perfect Competition, Monopoly & Monopolistic Competition',
     sub: 'Features, AR/MR shapes, equilibrium conditions (MC = MR) & profit cases',
     recap: 'Markets span from street vegetable stalls (Perfect Competition, price takers) to a lone utility giant (Monopoly) and branded cafés fighting with ads (Monopolistic).',
+    manglish: 'Perfect Competition: Orupaadu sellers, identical products, free entry/exit; firm Price Taker aanu (demand curve horizontal: P = AR = MR). Monopoly: Oru single seller maathram, close substitutes illa, firm Price Maker aanu. Monopolistic Competition: Orupaadu sellers undaakum, pakshe products differentiated (branding, design) aayirikkum; advertisement/selling costs valare kooduthal aayirikkum.',
     theory: 'Markets differ by number of sellers, product differentiation, and entry barriers. Across all markets, a firm maximizes profit where MC = MR and MC cuts MR from below.',
     eq: [
       'Profit-Maximization Condition: MC = MR  (with MC rising at intersection)',
@@ -1824,6 +1852,7 @@ const DATA = [
     title: '2.6 Oligopoly & Sweezy’s Kinked Demand Curve Model',
     sub: 'Oligopoly features, price rigidity, MR discontinuity & cartels/price leadership',
     recap: 'In telecom or airlines, rivals instantly match your price cut (no gain!) but ignore your price hike (you lose customers!)—so prices stay frozen at the kink.',
+    manglish: 'Market-il chila valiya firms maathram ulla avasthayaanuu Oligopoly — oru firm-inte decision mattu firms-ine direct aayi baadhikkum. Kinked Demand Curve parayunnathu price rigidity-e pattiyaanu: oru firm price kurachaal rivals-um kuraykkum (demand inelastic), pakshe price koottiyaal rivals koottilla (demand elastic) — athukondu firms price maattaan madi kaanikkum.',
     theory: 'Oligopoly is dominated by a few large interdependent firms (e.g., telecom, cement, airlines, automobiles). Paul Sweezy’s Kinked Demand Model explains why oligopoly prices stay sticky even when costs fluctuate.',
     eq: [
       'Above Kink (Price Hike): Rivals ignore hike ⇒ Demand is Elastic (firm loses share)',
@@ -1852,6 +1881,7 @@ const DATA = [
     title: '3.1 National Income Concepts & Aggregates (GDP, GNP, NDP, NNP, PI, PDI, PCI)',
     sub: 'Factor vs transfer income, final vs intermediate goods, aggregates & GDP_MP → NNP_FC',
     recap: 'Converting GDP_MP to NNP_FC is like finding a country’s true net salary: subtract wear-and-tear (-Dep) and indirect taxes (-NIT), then add net income from abroad (+NFIA).',
+    manglish: 'Oru financial year-il oru rajyathu produce cheyyunna ella final goods and services-inteyum total money value aanu National Income. Double counting ozhivaakkan intermediate goods (raw materials) ozhivaakkum. GDP: Rajyathinte boundary-kku ullil produce cheyyunnathu; GNP = GDP + Net Factor Income from Abroad (NFIA); NNP = GNP - Depreciation.',
     theory: 'National Income (NNP_FC) is the total money value of all final goods and services produced by normal residents of a country in a year. Only factor incomes (rent, wages, interest, profit) are included; transfer payments and intermediate goods are excluded.',
     eq: [
       'GNP_MP = GDP_MP + NFIA   |   NDP_MP = GDP_MP - Depreciation',
@@ -1884,6 +1914,7 @@ const DATA = [
     title: '3.2 National Income Estimation Methods, Exclusions & Difficulties',
     sub: 'Output (Value-Added), Expenditure & Income methods + conceptual/statistical hurdles',
     recap: 'You can audit an economy’s total value in three identical ways: sum factory Value Added, sum total Spending (C+I+G+X-M), or sum everyone’s Factor Earnings.',
+    manglish: 'Output / Value-Added Method: Production-inte oro stage-ilum add cheyyunna value kootti edukkunnathu. Expenditure Method: Motham spending kootti edukkunnathu: Y = C + I + G + (X - M). Income Method: Factors of production-u kittunna income kootti edukkunnathu (Rent + Wages + Interest + Profit). Difficulties: Veettile pani pole paisa kodukkaatha services (non-monetized sector), black money, double counting, pinne informal sector-ile data kuravu.',
     theory: 'National income can be measured identically from three angles: what is produced (Output/Value Added), where money is spent (Expenditure), or who earned factor rewards (Income).',
     eq: [
       '1. Output / Value-Added Method: GVA_MP = GVO_MP - Intermediate Consumption',
@@ -1913,6 +1944,7 @@ const DATA = [
     title: '3.2b Circular Flow of Income (Two-Sector Model) & Double Counting Avoidance',
     sub: 'Household–Firm real & money flows, leakages/injections & Value-Added solution',
     recap: 'Rupees circulate in a closed loop: firms pay households wages/rent/profit, and households spend those exact rupees back on firms’ goods.',
+    manglish: 'Two-sector economy-il households firms-inu land, labour, capital kodukkunnu (Real Flow); thirichu firms wages, rent, profit aayi paisa kodukkukayum households aa paisa saadhanangal vaangaan chilavazhikkukayum cheyyunnu (Money Flow). Double counting ozhivaakkan final goods maathram allaengil Value Added koottunnu.',
     theory: 'In a simple two-sector economy (households and firms without government or foreign trade), households supply factor services (land, labour, capital, enterprise) to firms for factor income, and spend that income on goods and services produced by firms.',
     eq: [
       'Circular Identity: Factor Income Earned = Consumer Expenditure = Value of Output',
@@ -1938,6 +1970,7 @@ const DATA = [
     title: '3.3 Inflation: Types, Causes & Effects on Production, Investment & Distribution',
     sub: 'Demand-pull, cost-push, speed types (creeping to hyperinflation) & socio-economic impact',
     recap: 'Inflation is too much money chasing too few goods—eroding your ₹100 note’s buying power, squeezing pensioners, while quietly helping borrowers repay cheaper rupees.',
+    manglish: 'Saadhanangalude vila thudarchayayi koodunnathum, athuvazhi paisayude purchasing power kurayunnathumaanuu Inflation. Demand-Pull Inflation: Aalkkaarude kaiyil kooduthal paisa vannu demand koodumpol vila koodunnathu ("too much money chasing too few goods"). Cost-Push Inflation: Raw materials, fuel, wages ennivayude cost koodumpol companies vila koottunnathu. Effects: Fixed salary ullavarkkum savers-inum nashtam undaakum; debtors-inum business-ukarkkum chila samayathu laabham undaakum.',
     theory: 'Inflation is a sustained, general rise in the price level of goods and services over time, reducing the purchasing power of money.',
     eq: [
       'Inflation Rate (%) = [ (Price Index_1 - Price Index_0) / Price Index_0 ] × 100',
@@ -1964,6 +1997,7 @@ const DATA = [
     title: '3.4 Measures to Control Inflation: Monetary Policy, Fiscal Policy, Repo & Reverse Repo',
     sub: 'RBI instruments (Bank rate, CRR, OMO, Repo, Reverse Repo) & Govt Fiscal tools',
     recap: 'To cool down an overheating economy, the RBI hikes Repo/Reverse Repo & CRR to drain excess cash, while the Government raises taxes and trims spending.',
+    manglish: 'Monetary Policy (by RBI): Market-ile cash supply kuraykkaan RBI Repo Rate (banks-inu RBI loan kodukkunna interest rate), Reverse Repo Rate (banks-il ninnum RBI paisa edukkumpol kodukkunna rate), CRR enniva koottum. Appol loans-inu interest koodum, spending kurayum, inflation control aakum. Fiscal Policy (by Government): Government swantham spending kuraykkukayum, taxes koottukayum cheythaal aalkkaarude kaiyile excess cash kurayum.',
     theory: 'Inflation is controlled by contracting excess money supply and aggregate demand through Central Bank Monetary Policy (RBI), Government Fiscal Policy, and direct administrative controls.',
     eq: [
       'Anti-Inflation Monetary Stance: Bank Rate ↑, Repo Rate ↑, Reverse Repo ↑, CRR ↑, Sell OMO Bonds ⇒ Money Supply ↓',
@@ -2000,6 +2034,7 @@ const DATA = [
     title: '4.1 Value Analysis (VA) vs Value Engineering (VE) & 4 Types of Value',
     sub: 'Cost, Use, Exchange & Esteem value + VA vs VE comparison, aims, merits & applications',
     recap: 'Value Engineering designs waste out BEFORE a product is built (proactive), while Value Analysis trims fat from an EXISTING product (corrective).',
+    manglish: 'Quality-o reliability-o kuraykkathe, product-inte required function lowest possible cost-il kittaan vendi cheyyunna systematic method aanu Value Engineering (Value = Function ÷ Cost). Use Value: Practical aayi aa product cheyyunna kaaryam (watch-il samayam nokkunnathu). Esteem Value: Prestige, look, brand appeal (luxury watch-inte status). Cost Value: Production cost. Exchange Value: Market-il vilkkan kittunna value.',
     theory: 'Value Analysis (VA) is a corrective technique applied to existing products to cut unnecessary costs without sacrificing quality or function. Value Engineering (VE) is a proactive technique applied at the design/planning stage to prevent unnecessary costs from the beginning.',
     eq: [
       'Value = Function / Cost',
@@ -2031,10 +2066,11 @@ const DATA = [
     tip: 'Define Esteem Value (3M) with a crisp example, and use a comparison table if asked to differentiate VA and VE.'
   },
   {
-    id: 'm4_2', epCode: '4.2', mod: 4, imp: true, marks: '5M / 8M',
+    id: 'm4_2', epCode: '4.2', mod: 4, imp: false, marks: '5M / 8M / Full Portion',
     title: '4.2 Value Engineering Procedure (Job Plan Phases)',
     sub: 'Step-by-step phases: Information, Function Analysis (Verb + Noun), Creative, Evaluation & Development',
     recap: 'The VE Job Plan strips every part down to a two-word "Verb + Noun" job (e.g., "support weight"), brainstorms cheaper ways to do it, and builds the winner.',
+    manglish: 'Value Engineering Procedure (Job Plan) 5 phases-iloode nadakkunnu: Information Phase → Functional Analysis (Verb + Noun aayi function ezhuthunnu) → Creative / Brainstorming → Evaluation → Development & Implementation.',
     theory: 'The Value Engineering Job Plan is a structured multi-phase procedure used by multidisciplinary teams to identify essential functions, eliminate unnecessary costs, and implement superior design alternatives.',
     eq: [
       'Job Plan Sequence: Information → Function Analysis (Verb + Noun) → Creative → Evaluation → Development & Implementation'
@@ -2061,6 +2097,7 @@ const DATA = [
     title: '4.2b Unnecessary Costs & Value Engineering Team / Cost-Worth Analysis',
     sub: 'Causes of unnecessary cost, cost-to-worth ratio & multidisciplinary VE team roles',
     recap: 'If a screw costs ₹50 to make when its actual functional worth is ₹5 (Value Index = 0.10), your cross-functional VE team targets it first.',
+    manglish: 'Design samayathulla information kuravu, pazhaya habits, over-design enniva kaaranam unnecessary costs undaakunnu. Value Index = Worth ÷ Cost nokki, worth-inekkal valare kooduthal cost varunna parts-ine VE team aadyam redesign cheyyunnu.',
     theory: 'Unnecessary costs arise from lack of information, temporary/emergency expediting, outdated specifications, rigid habits, or over-design. Value engineering evaluates function worth against actual cost across engineering, finance, and operations.',
     eq: [
       'Value Index = Worth of Function / Cost of Function',
@@ -2081,10 +2118,11 @@ const DATA = [
     tip: 'Included in full Module 4 coverage under Section 1 alongside the core Job Plan.'
   },
   {
-    id: 'm4_3', epCode: '4.3', mod: 4, imp: true, marks: '3M / 5M',
+    id: 'm4_3', epCode: '4.3', mod: 4, imp: false, marks: '3M / 5M / Full Portion',
     title: '4.3 Capital Budgeting Process & Time Value of Money (TVM)',
     sub: 'Capital budgeting steps, project types & Present Value / Future Value compounding formulas',
     recap: '₹1,000 in your pocket today beats ₹1,000 three years from now because today’s rupee can be invested to compound and grow.',
+    manglish: 'Innathe ₹1-inu naalethe ₹1-inekkal value kooduthalaanu kaaranam innathe paisa invest cheythaal interest/return kittum, pinne inflation kaaranam bhaviyil paisayude value kurayaam. Future-il kittunna cash inflows-ine innathe value-ilekku (Present Value) maattunnathaanu Discounting.',
     theory: 'Capital budgeting is long-term planning and evaluation of capital expenditures whose returns accrue over future years. Time Value of Money (TVM) states that a rupee today is worth more than a rupee in the future because today’s money can earn interest/returns.',
     eq: [
       'Future Value (Compounding): FV = PV × (1 + r)^n',
@@ -2112,6 +2150,7 @@ const DATA = [
     title: '4.4 Traditional Capital Budgeting: Payback Period (PBP), Post-Payback & ARR',
     sub: 'Non-discounted methods, equal/unequal inflows, salvage value & solved problems',
     recap: 'Payback Period simply asks "How fast do I get my original money back?" while ARR checks average yearly accounting profit percentage.',
+    manglish: 'Payback Period: Invest cheytha initial amount thirichu pidikkan ethra varsham/samayam edukkum ennaanu — kuravulla payback period ulla project aanu nallathu (pakshe ithu time value of money kanakkakkunnilla). ARR: Average annual accounting profit-ine investment vechu divide cheythu percentage-il kaanunnathaanu ARR: ARR = (Average Annual Profit ÷ Investment) × 100.',
     theory: 'Traditional capital budgeting methods evaluate projects using accounting profits or undiscounted cash flows without adjusting for the time value of money.',
     eq: [
       'Payback Period (Equal CF) = Initial Investment / Annual Cash Inflow',
@@ -2142,6 +2181,7 @@ const DATA = [
     title: '4.5 Discounted Cash Flow Methods: NPV, Benefit-Cost Ratio (PI), IRR & NTV',
     sub: 'Modern DCF formulas, interpolation method for IRR, Net Terminal Value & solved problems',
     recap: 'NPV translates future cash flows into today’s rupees—if today’s inflows beat today’s cost (NPV > 0, PI > 1, IRR > cost of capital), green-light the project!',
+    manglish: 'NPV: Future cash inflows-inte Present Value kootti, athil ninnum initial investment kuraykkumpol kittunnathaanu NPV (NPV > 0 aanel project accept cheyyaam). IRR: Project-inte NPV = 0 aakuna exact discount rate (percentage return) aanu IRR (IRR > Cost of Capital aanel profitable). BCR: Present Value of Cash Inflows ÷ Present Value of Cash Outflows (BCR > 1 aanel accept cheyyaam).',
     theory: 'Modern Discounted Cash Flow (DCF) techniques account for the time value of money across a project’s entire economic life to maximize shareholder wealth.',
     eq: [
       'NPV = Σ [ CF_t / (1 + r)^t ] - Initial Investment   [Accept if NPV > 0]',
@@ -2171,15 +2211,31 @@ const DATA = [
   }
 ];
 
+/* SAFE STORAGE HELPERS */
+function safeGetStorage(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val !== null ? val : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function safeSetStorage(key, val) {
+  try {
+    localStorage.setItem(key, val);
+  } catch (e) {}
+}
+
 /* STATE + GAMIFICATION PERSISTENCE */
-let sec = 'all';
+let sec = 'all'; // 'all' | 'imp' | 'manglish'
 let mod = 0;
 let openIds = new Set(['m1_1', 'm1_2']);
 let cramMode = false;
 let campRemainingOnly = false;
-let xp = Number(localStorage.getItem('uchut346_xp') || 0);
-let masteredIds = new Set(JSON.parse(localStorage.getItem('uchut346_mastered') || '[]'));
-let solvedQuizKeys = new Set(JSON.parse(localStorage.getItem('uchut346_quiz') || '[]'));
+let xp = Number(safeGetStorage('uchut346_xp', 0));
+let masteredIds = new Set(JSON.parse(safeGetStorage('uchut346_mastered', '[]')));
+let solvedQuizKeys = new Set(JSON.parse(safeGetStorage('uchut346_quiz', '[]')));
 let quizAnswers = {};
 let graphVariantState = {};
 
@@ -2199,10 +2255,17 @@ setTimeout(() => {
   if (splash) splash.classList.add('hide');
 }, 3000);
 
+/* HELPER: GET POOL FOR ACTIVE SECTION (PREVENTS COLLISION BETWEEN SECTION 1 & SECTION 2) */
+function getSectionPool() {
+  if (sec === 'imp') return DATA.filter(d => d.imp === true);
+  if (sec === 'manglish') return DATA.filter(d => Boolean(d.manglish));
+  return DATA;
+}
+
 function saveProgress() {
-  localStorage.setItem('uchut346_xp', String(xp));
-  localStorage.setItem('uchut346_mastered', JSON.stringify([...masteredIds]));
-  localStorage.setItem('uchut346_quiz', JSON.stringify([...solvedQuizKeys]));
+  safeSetStorage('uchut346_xp', String(xp));
+  safeSetStorage('uchut346_mastered', JSON.stringify([...masteredIds]));
+  safeSetStorage('uchut346_quiz', JSON.stringify([...solvedQuizKeys]));
   updateHud();
 }
 
@@ -2215,12 +2278,14 @@ function getLevelTitle(points) {
 }
 
 function updateHud() {
+  const pool = getSectionPool();
+  const clearedInPool = pool.filter(d => masteredIds.has(d.id)).length;
   const xpEl = document.getElementById('hudXp');
   const lvlEl = document.getElementById('hudLvl');
   const doneEl = document.getElementById('hudDone');
   if (xpEl) xpEl.textContent = `⚡ ${xp} XP`;
   if (lvlEl) lvlEl.textContent = getLevelTitle(xp);
-  if (doneEl) doneEl.textContent = `✅ ${masteredIds.size}/${DATA.length} Cleared`;
+  if (doneEl) doneEl.textContent = `✅ ${clearedInPool}/${pool.length} Cleared`;
 }
 
 function toggleMastered(id, ev) {
@@ -2235,7 +2300,7 @@ function toggleMastered(id, ev) {
   render();
 }
 
-/* 24-EPISODE CAMPAIGN MAP & NEXT-EPISODE FLOW */
+/* SECTION-AWARE EPISODE CAMPAIGN MAP & NEXT-EPISODE FLOW */
 function setCampaignFilter(remainingOnly) {
   campRemainingOnly = remainingOnly;
   renderCampaignMap();
@@ -2269,12 +2334,6 @@ function clearAndNextEpisode(currentId, nextId) {
   if (nextId) {
     const nextTopic = DATA.find(d => d.id === nextId);
     if (nextTopic) {
-      if (sec === 'imp' && !nextTopic.imp) {
-        sec = 'all';
-        document.getElementById('btnSec1').classList.add('active');
-        document.getElementById('btnSec2').classList.remove('active');
-        updateBanner();
-      }
       if (mod !== 0 && mod !== nextTopic.mod) {
         mod = 0;
         document.querySelectorAll('.m-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.m) === 0));
@@ -2294,25 +2353,30 @@ function clearAndNextEpisode(currentId, nextId) {
 function renderCampaignMap() {
   const box = document.getElementById('campaignBox');
   if (!box) return;
-  const clearedCount = masteredIds.size;
-  const totalCount = DATA.length;
-  const pct = Math.round((clearedCount / totalCount) * 100);
+  const pool = getSectionPool();
+  const clearedCount = pool.filter(d => masteredIds.has(d.id)).length;
+  const totalCount = pool.length;
+  const pct = totalCount ? Math.round((clearedCount / totalCount) * 100) : 0;
 
-  const visibleEpisodes = DATA.filter(d => !campRemainingOnly || !masteredIds.has(d.id));
+  const mapLabel = sec === 'imp'
+    ? `⭐ ${totalCount}-IMPORTANT TOPICS MAP`
+    : (sec === 'manglish' ? `🗣️ ${totalCount}-MANGLISH NOTES MAP` : `🗺️ ${totalCount}-EPISODE FULL MAP`);
+
+  const visibleEpisodes = pool.filter(d => !campRemainingOnly || !masteredIds.has(d.id));
   const tilesHtml = visibleEpisodes.length
     ? visibleEpisodes.map(d => {
-        const idx = DATA.findIndex(x => x.id === d.id) + 1;
+        const idx = pool.findIndex(x => x.id === d.id) + 1;
         const isCleared = masteredIds.has(d.id);
         const isOpened = openIds.has(d.id);
         const cls = `ep-tile ${isCleared ? 'cleared' : (isOpened ? 'opened' : '')}`;
         return `<button class="${cls}" title="Ep ${idx}: ${d.title}" onclick="jumpToEpisode('${d.id}')">${isCleared ? '✓ ' : (isOpened ? '▶ ' : '')}${d.epCode}</button>`;
       }).join('')
-    : `<span style="font-size:11px;font-weight:850;color:#15803d;">🎉 All ${totalCount} Episodes Cleared!</span>`;
+    : `<span style="font-size:11px;font-weight:850;color:#15803d;">🎉 All ${totalCount} Topics Cleared in this Section!</span>`;
 
   box.innerHTML = `
     <div class="camp-top">
       <div class="camp-title">
-        <span class="camp-badge">🗺️ 24-EPISODE CAMPAIGN</span>
+        <span class="camp-badge">${mapLabel}</span>
         <span>${clearedCount}/${totalCount} Cleared (${pct}%)</span>
       </div>
       <div class="camp-controls">
@@ -2328,7 +2392,8 @@ function renderCampaignMap() {
 }
 
 /* 1-TAP QUIZ ANSWER HANDLER */
-function answerCardQuiz(topicId, qIdx, optIdx) {
+function answerCardQuiz(topicId, qIdx, optIdx, ev) {
+  if (ev) ev.stopPropagation();
   const topic = DATA.find(d => d.id === topicId);
   if (!topic || !topic.quiz || !topic.quiz[qIdx]) return;
   const key = `${topicId}_${qIdx}`;
@@ -2342,7 +2407,8 @@ function answerCardQuiz(topicId, qIdx, optIdx) {
 }
 
 /* INTERACTIVE GRAPH WHAT-IF TOGGLE */
-function setGraphVariant(whatIfKey, variantKey) {
+function setGraphVariant(whatIfKey, variantKey, ev) {
+  if (ev) ev.stopPropagation();
   graphVariantState[whatIfKey] = variantKey;
   render();
 }
@@ -2356,7 +2422,7 @@ function toggleCramMode() {
     btn.textContent = cramMode ? '⚡ 5-Min Cram: ON' : '⚡ 5-Min Cram: OFF';
   }
   if (cramMode) {
-    openIds = new Set(DATA.map(d => d.id));
+    openIds = new Set(getSectionPool().map(d => d.id));
   }
   updateBanner();
   render();
@@ -2406,7 +2472,7 @@ function toggleSprintTimer() {
 /* BOSS BATTLE / RAPID BLITZ MODAL */
 function getAllQuizzes() {
   const list = [];
-  DATA.forEach(d => {
+  getSectionPool().forEach(d => {
     (d.quiz || []).forEach(q => {
       list.push({ mod: d.mod, title: d.title, ...q });
     });
@@ -2416,7 +2482,7 @@ function getAllQuizzes() {
 
 function getAllFormulas() {
   const list = [];
-  DATA.forEach(d => {
+  getSectionPool().forEach(d => {
     (d.eq || []).forEach(eq => {
       list.push({ mod: d.mod, title: d.title, eq });
     });
@@ -2454,6 +2520,7 @@ function nextBattleItem() {
 
 function answerBattleQuiz(idx) {
   const quizzes = getAllQuizzes();
+  if (!quizzes.length) return;
   const item = quizzes[battleIndex % quizzes.length];
   battleAnswered = idx;
   if (idx === item.ans) {
@@ -2476,6 +2543,7 @@ function renderBattle() {
 
   if (battleMode === 'quiz') {
     const quizzes = getAllQuizzes();
+    if (!quizzes.length) return;
     const item = quizzes[battleIndex % quizzes.length];
     const optsHtml = item.opts.map((opt, idx) => {
       let cls = 'q-opt';
@@ -2499,6 +2567,7 @@ function renderBattle() {
     `;
   } else {
     const formulas = getAllFormulas();
+    if (!formulas.length) return;
     const item = formulas[battleIndex % formulas.length];
     body.innerHTML = `
       <div class="flip-card">
@@ -2583,14 +2652,19 @@ function fallbackCopy(txt) {
 function updateBanner() {
   const banner = document.getElementById('infoBanner');
   if (!banner) return;
+  const fullCount = DATA.length;
+  const impCount = DATA.filter(d => d.imp).length;
+
   if (cramMode) {
-    banner.innerHTML = `<b>⚡ 5-Minute Cram Mode Active:</b> Long paragraphs & tables are collapsed so you can rapidly scan <b>Story Recaps</b>, <b>Formulas</b>, <b>Exam Tips</b>, and <b>1-Tap Quizzes</b>!`;
+    banner.innerHTML = `<b>⚡ 5-Minute Cram Mode Active:</b> Long paragraphs & tables are collapsed so you can rapidly scan <b>Manglish Meaning</b>, <b>Story Recaps</b>, <b>Formulas</b>, and <b>1-Tap Quizzes</b>!`;
     return;
   }
   if (sec === 'all') {
-    banner.innerHTML = `<b>Section 1 (All Portions):</b> Complete module syllabus including both <b>Important</b> topics and full-portion topics across Modules 1–4. Tap any tile on the <b>24-Episode Map</b> above to jump straight to that chapter!`;
+    banner.innerHTML = `<b>Section 1 — All Portions (${fullCount} Topics):</b> Complete module syllabus including both <b>Important</b> topics (${impCount}) and extended full-syllabus topics (${fullCount - impCount}) across Modules 1–4.`;
+  } else if (sec === 'imp') {
+    banner.innerHTML = `<b>Section 2 — Important Topics Only (${impCount} Core Topics):</b> Filtered high-yield KTU exam topics only (extended supporting topics hidden so you can revise faster without collision).`;
   } else {
-    banner.innerHTML = `<b>Section 2 (Important Topics Only):</b> Filtered view showing only high-priority / <b>Important</b> exam topics from each module. Switch to <b>Section 1</b> for full module portions.`;
+    banner.innerHTML = `<b>🗣️ Section 3 — Manglish Meaning (${fullCount} Topics):</b> KTU S3 Exam Revision Notes in simple Manglish! <b>Exam Tip:</b> Answer ezhuthumpol aadyam aa concept-inte main idea simple English-il 2–3 lines ezhuthuka, formula box cheythittu ezhuthuka, pinne graph/example add cheythaal nalla mark kittum.`;
   }
 }
 
@@ -2598,6 +2672,14 @@ function setSection(s) {
   sec = s;
   document.getElementById('btnSec1').classList.toggle('active', s === 'all');
   document.getElementById('btnSec2').classList.toggle('active', s === 'imp');
+  document.getElementById('btnSec3').classList.toggle('active', s === 'manglish');
+
+  // Ensure at least the first topic of the chosen section is visible & expanded
+  const pool = getSectionPool();
+  if (pool.length && ![...openIds].some(id => pool.some(p => p.id === id))) {
+    openIds.add(pool[0].id);
+  }
+  updateHud();
   updateBanner();
   render();
 }
@@ -2615,7 +2697,7 @@ function toggleCard(id) {
 }
 
 function expandAll() {
-  openIds = new Set(DATA.map(d => d.id));
+  openIds = new Set(getSectionPool().map(d => d.id));
   render();
 }
 
@@ -2625,7 +2707,7 @@ function collapseAll() {
 }
 
 function randomTopic() {
-  const pool = DATA.filter(d => sec === 'all' || d.imp);
+  const pool = getSectionPool();
   if (!pool.length) return;
   const pick = pool[Math.floor(Math.random() * pool.length)];
   openIds.add(pick.id);
@@ -2638,21 +2720,22 @@ function randomTopic() {
 }
 
 function render() {
+  updateHud();
   renderCampaignMap();
   const q = document.getElementById('qInput').value.trim().toLowerCase();
   const area = document.getElementById('feedArea');
   area.innerHTML = '';
 
+  const sectionPool = getSectionPool();
   const modList = mod === 0 ? [1, 2, 3, 4] : [mod];
   let count = 0;
 
   modList.forEach(mNum => {
-    const rows = DATA.filter(d => {
+    const rows = sectionPool.filter(d => {
       if (d.mod !== mNum) return false;
-      if (sec === 'imp' && !d.imp) return false;
       if (!q) return true;
       const hay = [
-        d.title, d.sub, d.marks, d.recap || '', d.theory,
+        d.title, d.sub, d.marks, d.recap || '', d.manglish || '', d.theory,
         ...(d.eq || []), ...(d.pts || []), ...(d.nums || []), d.tip || ''
       ].join(' ').toLowerCase();
       return hay.includes(q);
@@ -2663,21 +2746,27 @@ function render() {
 
     const mh = document.createElement('div');
     mh.className = 'mod-header';
-    mh.innerHTML = `<span>${MOD_TITLES[mNum]}</span><span class="cnt">${rows.length} Episodes</span>`;
+    const unitWord = sec === 'manglish' ? 'Notes' : (sec === 'imp' ? 'Imp Topics' : 'Episodes');
+    mh.innerHTML = `<span>${MOD_TITLES[mNum]}</span><span class="cnt">${rows.length} ${unitWord}</span>`;
     area.appendChild(mh);
 
     rows.forEach(d => {
-      const globalIdx = DATA.findIndex(x => x.id === d.id);
-      const epNum = globalIdx + 1;
-      const nextTopic = DATA[globalIdx + 1] || null;
+      const secIdx = sectionPool.findIndex(x => x.id === d.id);
+      const epNum = secIdx + 1;
+      const secTotal = sectionPool.length;
+      const nextTopic = sectionPool[secIdx + 1] || null;
       const isOpen = openIds.has(d.id);
       const isMastered = masteredIds.has(d.id);
       const card = document.createElement('div');
       card.className = `card ${isOpen ? 'open' : ''} ${isMastered ? 'mastered' : ''}`;
       card.id = 'card_' + d.id;
 
+      const manglishBlock = d.manglish
+        ? `<div class="box" style="background:#f0fdf4;border-color:#15803d;"><div class="box-title bt-manglish">🗣️ Manglish Meaning &amp; Main Idea</div><p style="font-weight:750;color:#052e16;">${d.manglish}</p></div>`
+        : '';
+
       const recapBlock = d.recap
-        ? `<div class="story-recap-box"><div class="story-recap-tag">📖 Story Recap (Ep ${epNum}/24 • 1-Line Analogy)</div><div class="story-recap-text">${d.recap}</div></div>`
+        ? `<div class="story-recap-box"><div class="story-recap-tag">📖 Story Recap (${epNum}/${secTotal} • 1-Line Analogy)</div><div class="story-recap-text">${d.recap}</div></div>`
         : '';
 
       const eqBlock = (d.eq && d.eq.length)
@@ -2691,7 +2780,7 @@ function render() {
           const activeVarKey = graphVariantState[d.diag.whatIfKey] || sc.defaultKey;
           const activeVar = sc.variants[activeVarKey] || sc.variants[sc.defaultKey];
           const buttonsHtml = Object.entries(sc.variants).map(([vKey, vObj]) =>
-            `<button class="wi-btn ${vKey === activeVarKey ? 'active' : ''}" onclick="setGraphVariant('${d.diag.whatIfKey}', '${vKey}')">${vObj.label}</button>`
+            `<button class="wi-btn ${vKey === activeVarKey ? 'active' : ''}" onclick="setGraphVariant('${d.diag.whatIfKey}', '${vKey}', event)">${vObj.label}</button>`
           ).join('');
           diagBlock = `
             <div class="box">
@@ -2705,15 +2794,15 @@ function render() {
         }
       }
 
-      const tblBlock = (!cramMode && d.table)
+      const tblBlock = (!cramMode && sec !== 'manglish' && d.table)
         ? `<div class="box"><div class="box-title bt-pts">📋 Comparison / Schedule Table</div><div class="mini-tbl-wrap"><table class="mini-tbl"><thead><tr>${d.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${d.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`
         : '';
 
-      const numBlock = (!cramMode && d.nums && d.nums.length)
+      const numBlock = (!cramMode && sec !== 'manglish' && d.nums && d.nums.length)
         ? `<div class="box"><div class="box-title bt-num">🧮 Solved Exam Numericals</div>${d.nums.map(n => `<div class="num-item">${n}</div>`).join('')}</div>`
         : '';
 
-      const ptsBlock = (!cramMode && d.pts && d.pts.length)
+      const ptsBlock = (!cramMode && sec !== 'manglish' && d.pts && d.pts.length)
         ? `<div class="box"><div class="box-title bt-pts">📌 Key Notes &amp; Applications</div><ul>${d.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`
         : '';
 
@@ -2732,7 +2821,7 @@ function render() {
               if (oIdx === qObj.ans) cls += ' correct';
               else if (oIdx === picked) cls += ' wrong';
             }
-            return `<button class="${cls}" onclick="answerCardQuiz('${d.id}', ${qIdx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+            return `<button class="${cls}" onclick="answerCardQuiz('${d.id}', ${qIdx}, ${oIdx}, event)">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
           }).join('');
           const expHtml = picked !== undefined
             ? `<div class="q-exp">${picked === qObj.ans ? '✅ Spot on! (+20 XP) ' : '❌ Not quite — '} ${qObj.exp}</div>`
@@ -2751,19 +2840,23 @@ function render() {
           </div>`;
       }
 
-      const theoryBlock = cramMode
+      const theoryBlock = (cramMode || sec === 'manglish')
         ? ''
         : `<div class="box"><div class="box-title bt-theory">📖 Definition &amp; Theory</div><p>${d.theory}</p></div>`;
+
+      const orderedBodyHtml = sec === 'manglish'
+        ? `${manglishBlock}${eqBlock}${recapBlock}${diagBlock}${tipBlock}${quizBlock}`
+        : `${recapBlock}${manglishBlock}${theoryBlock}${eqBlock}${diagBlock}${tblBlock}${numBlock}${ptsBlock}${tipBlock}${quizBlock}`;
 
       const nextEpFooter = nextTopic
         ? `<div class="next-ep-bar">
              <button class="next-ep-btn" onclick="clearAndNextEpisode('${d.id}', '${nextTopic.id}')">
-               ✅ Clear Ep ${epNum} &amp; Next: Ep ${epNum + 1} (${nextTopic.epCode}) ➡️
+               ✅ Clear ${epNum}/${secTotal} &amp; Next: ${epNum + 1} (${nextTopic.epCode}) ➡️
              </button>
            </div>`
         : `<div class="next-ep-bar">
              <button class="next-ep-btn" onclick="clearAndNextEpisode('${d.id}', null)">
-               🏆 Clear Final Episode (${epNum}/24)!
+               🏆 Clear Final Topic (${epNum}/${secTotal})!
              </button>
            </div>`;
 
@@ -2771,9 +2864,10 @@ function render() {
         <div class="card-head" onclick="toggleCard('${d.id}')">
           <div>
             <div class="badges">
-              <span class="badge b-ep">EP ${epNum}/24</span>
+              <span class="badge b-ep">${sec === 'manglish' ? '🗣️' : 'EP'} ${epNum}/${secTotal}</span>
               <span class="badge b-mark">${d.marks}</span>
               ${d.imp ? '<span class="badge b-imp">⭐ IMPORTANT</span>' : '<span class="badge b-full">📚 FULL PORTION</span>'}
+              ${sec === 'manglish' ? '<span class="badge b-manglish">MANGLISH</span>' : ''}
               ${d.diag ? '<span class="badge b-graph">📊 GRAPH</span>' : ''}
               ${(d.nums && d.nums.length) ? '<span class="badge b-num">🧮 NUMERICAL</span>' : ''}
               ${d.quiz ? '<span class="badge b-quiz">🧠 QUIZ</span>' : ''}
@@ -2787,19 +2881,11 @@ function render() {
         <div class="card-body">
           <div class="card-toolbar">
             <button class="pill-btn ${isMastered ? 'mint' : ''}" onclick="toggleMastered('${d.id}', event)">
-              ${isMastered ? '✅ Episode Cleared (+15 XP)' : '☑️ Mark Episode Cleared'}
+              ${isMastered ? '✅ Cleared (+15 XP)' : '☑️ Mark Cleared'}
             </button>
             <button class="pill-btn purple" onclick="openBattleModal('quiz')">⚔️ Open Exam Blitz</button>
           </div>
-          ${recapBlock}
-          ${theoryBlock}
-          ${eqBlock}
-          ${diagBlock}
-          ${tblBlock}
-          ${numBlock}
-          ${ptsBlock}
-          ${tipBlock}
-          ${quizBlock}
+          ${orderedBodyHtml}
           ${nextEpFooter}
         </div>
       `;
